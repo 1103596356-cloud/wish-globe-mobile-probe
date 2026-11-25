@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>任务02 · 云端愿望游客查询</title>
+<style>
+body{font:16px/1.7 system-ui,sans-serif;max-width:760px;margin:auto;padding:24px;color:#182c40;background:#f4f7fb}h1{font-size:1.5rem}section,article{background:white;padding:18px;border:1px solid #d4dee8;border-radius:12px;margin:16px 0}label{display:block;margin:12px 0}input,select,button{font:inherit;max-width:100%;box-sizing:border-box;padding:10px}input{width:100%}button{background:#174f82;color:white;border:0;border-radius:6px;margin:4px 8px 4px 0}button:disabled{opacity:.5}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.id{overflow-wrap:anywhere;font-size:14px}#status{font-weight:600}[data-state=fail]{color:#a51c30}[data-state=pass]{color:#08653d}
+</style>
+<h1>任务02 · 云端愿望游客查询</h1>
+<p>当前身份：<strong>游客（未登录）</strong>。这是独立测试入口，由本站服务器查询同一个 Supabase 云端数据库。没有模拟愿望、登录入口或短信发送功能。</p>
+<p id="status" role="status" aria-live="polite">网页已加载，准备连接云端…</p>
+<section id="serverResults"><!--SERVER_RESULTS--></section>
+<section><h2>公开愿望</h2><label>模糊区域<select id="region"><option value="">全部区域</option></select></label><button id="refresh">刷新列表</button><div id="list"></div><button id="more" disabled>加载下一页</button></section>
+<section><h2>按 ID 查看</h2><label>愿望 ID<input id="wishId" autocomplete="off" placeholder="完整愿望 UUID"></label><button id="lookup">查询云端详情</button><pre id="detail"></pre></section>
+<p>这里只能读取已公开的测试愿望，不能发布、修改或删除。请核对 ID、文字与区域是否和另一台设备一致。</p>
+<script src="/wish-regions.js?v=2"></script><script src="/public.js?v=2"></script></html>
