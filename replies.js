@@ -18,6 +18,16 @@
  $('state').textContent='等待数据库确认回柬关联…';const {reply}=await post('/api/replies',{wish_id:wish,photo_id:photo.id,request_id:pending.request_id,text:$('text').value.trim(),taken_on:$('taken').value,visibility:$('visibility').value});$('saved').textContent=JSON.stringify(reply,null,2);$('state').textContent='服务器已保存回柬 ID：'+reply.id;note('reply_saved',{reply_id:reply.id,wish_id:reply.wish_id,photo_id:reply.photo_id,taken_on:reply.taken_on,visibility:reply.photo_visibility});await list();
  }catch(e){$('state').textContent=e.message+'。未判定成功；请先刷新查询，必要时清理未绑定照片。';}finally{busy=false;$('submit').disabled=!user;}};
  $('cleanup').onclick=async()=>{try{const d=await(await api('/api/photos/pending')).json();for(const p of d.rows)await api('/api/photos/'+p.id,{method:'DELETE'});$('cleanupResult').textContent='清理完成：'+d.rows.length+' 条未绑定临时照片';note('pending_cleanup',{count:d.rows.length});}catch(e){$('cleanupResult').textContent='清理未完成：'+e.message;}};
+
+ const rules=document.createElement('button');rules.type='button';rules.textContent='验证当前账号服务端拒绝规则（不上传、不发短信）';$('evidence').before(rules);
+ rules.onclick=async()=>{if(!user||busy)return;rules.disabled=true;try{
+ const payload={wish_id:$('wish').value.trim(),photo_id:crypto.randomUUID(),request_id:crypto.randomUUID(),text:'rule-denial-check',taken_on:new Date().toISOString().slice(0,10),visibility:'private'};
+ const results=await Promise.allSettled([post('/api/replies',payload),post('/api/replies',{...payload,request_id:crypto.randomUUID()})]);
+ const messages=results.map(r=>r.status==='rejected'?r.reason.message:'UNEXPECTED_SUCCESS');
+ const self=messages.every(s=>s.includes('SELF_REPLY_FORBIDDEN')),weekly=messages.every(s=>s.includes('REPLY_TOO_FREQUENT'));
+ note('concurrent_rule_denial',{self_reply_denied:self,seven_day_denied:weekly,messages});
+ $('state').textContent=self?'当前身份被服务器拒绝自回柬（两个并发请求均拒绝）':weekly?'当前身份被服务器拒绝7天内再次回柬（两个不同请求ID均拒绝）':'未获得预期拒绝结果，请查看脱敏证据；没有因此标记通过';
+ }catch(e){$('state').textContent=e.message;}finally{rules.disabled=false;}};
  $('export').onclick=()=>{const href=URL.createObjectURL(new Blob([JSON.stringify({stage:'task03',origin:location.origin,user_id:user?.id||null,events},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=href;a.download='task03-evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(href),1000);};
  const wish=new URLSearchParams(location.search).get('wish');if(wish)$('wish').value=wish;$('taken').max=new Date().toISOString().slice(0,10);init().then(()=>{if(wish)lookup().catch(e=>$('state').textContent=e.message);}).catch(()=>$('identity').textContent='会话核验失败，请打开现有登录页');
 })();

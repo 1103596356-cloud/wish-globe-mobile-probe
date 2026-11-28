@@ -18,5 +18,6 @@ const handler=require('../api/wishes.js');
   await handler({method:'POST',url:'/api/wishes'},res);assert.equal(res.code,405);assert.equal(res.body.error,'READ_ONLY');
   await handler({method:'GET',url:'/api/wishes?select=*'},res);assert.equal(res.code,400);
   if(require.main===module)await require('node:util').promisify(require('node:child_process').execFile)(process.execPath,[require('node:path').join(__dirname,'replies.cjs')]);
+  if(require.main===module)await require('node:util').promisify(require('node:child_process').execFile)(process.execPath,[require('node:path').join(__dirname,'trusted-upload.cjs')]);
   console.log('PASS: fixed upstream, anonymous public projection, strict query allowlist, GET-only');
 })().catch(e=>{console.error(e);process.exitCode=1;});
