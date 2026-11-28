@@ -1,1 +1,16 @@
-{"name":"wish-task02-public-access","private":true,"version":"0.0.2","type":"commonjs","engines":{"node":"24.x"},"scripts":{"start":"node server.cjs","test":"node tests/proxy.cjs"}}
+{
+  "name": "wish-task02-public-access",
+  "private": true,
+  "version": "0.0.3",
+  "type": "commonjs",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node tests/proxy.cjs && node tests/replies.cjs"
+  },
+  "dependencies": {
+    "sharp": "0.35.5"
+  }
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>任务 03 · 真实回柬测试登录</title>
+  <link rel="stylesheet" href="test.css">
+  <script defer src="vendor/supabase-2.119.0.js"></script>
+  <script defer src="config.js"></script>
+  
+  <script defer src="/reply-auth.js"></script>
+  <script defer src="test.js"></script>
+</head>
+<body>
+<main><p><a href="/replies.html">返回回柬测试</a></p>
+  <header><p class="eyebrow">请帮我看一眼 / TASK 02</p><h1>回柬测试 · 复用现有手机号登录</h1><p>中国大陆 +86 真实号码。与正式网站、演示信箱和本地愿望数据隔离。</p></header>
+  <noscript>请启用 JavaScript 后测试。当前没有任何服务测试结果。</noscript>
+  <section aria-labelledby="environmentTitle">
+    <h2 id="environmentTitle">独立测试环境</h2>
+    <dl><dt>项目</dt><dd id="projectName">尚未配置</dd><dt>服务地址</dt><dd id="projectUrl">尚未配置</dd></dl>
+    <p id="configuration" role="status">正在检查配置；尚未连接服务。</p>
+    <p><a href="https://supabase.com/dashboard/project/fpxihvyjajswouvztwwa" target="_blank" rel="noopener noreferrer">测试项目管理入口 ↗</a></p>
+  </section>
+  <section aria-labelledby="loginTitle">
+    <h2 id="loginTitle">1. 手机验证码注册 / 登录</h2>
+    <p>首次验证自动注册，再次登录使用原账号。只有你实际收到短信并通过 Supabase 验证，才算登录通过。</p>
+    <p id="smsSetup" role="status">短信通道待配置，尚未验证送达。不会使用测试号码或固定验证码。</p>
+    <form id="sendForm">
+      <label for="phone">中国大陆手机号码</label>
+      <div class="phone-field"><span aria-label="国家区号">+86</span><input id="phone" type="tel" autocomplete="tel-national" inputmode="numeric" pattern="1[3-9][0-9]{9}" maxlength="11" required placeholder="输入 11 位手机号" aria-describedby="phonePrivacy"></div>
+      <p id="phonePrivacy" class="note">仅在发送和验证时提交给 Supabase 及已配置的短信服务商。测试日志不保存完整手机号或验证码。</p>
+      <div id="captcha"></div><p id="captchaStatus" class="note">人机验证待配置；未配置时不开放短信发送。</p>
+      <button id="sendCode" type="submit" disabled>发送验证码 / 注册</button>
+    </form>
+    <form id="verifyForm">
+      <label for="otp">短信中的验证码</label>
+      <input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="输入收到的 6 位验证码">
+      <button id="verifyCode" type="submit" disabled>验证并登录</button>
+    </form>
+    <details class="note"><summary>配置测试接收范围（仅配置时使用）</summary><p>先在上方填写本人手机号，再生成本机接收标识。这不会发送短信，也不是验证码。将标识直接填入 Supabase 服务端 Secret「SMS_ALLOWED_PHONE_SHA256」；两个号码的标识以英文逗号分隔。</p><button id="recipientHashButton" type="button">生成本机测试接收标识</button><p id="recipientHashOutput" role="status">尚未生成。</p></details>
+    <p class="note">每次发送后至少间隔 60 秒，验证码以服务端配置的有效期为准。请勿连续重试；发送请求受理不代表短信送达。</p>
+    <div class="session"><strong id="sessionStatus">尚未登录</strong><p id="userId">用户 UUID：—</p><p id="sessionPhone"></p></div>
+    <div class="actions"><button id="recheck" type="button" disabled>向服务端核验当前会话</button><button id="signOut" type="button" disabled>退出本机测试会话</button></div>
+  </section>
+  <section aria-labelledby="checksTitle">
+    <h2 id="checksTitle">2. 实际服务验证</h2>
+    <p>只有请求成功并符合预期才显示“已通过”。测试图片是本页生成的小 PNG，不读取相册。</p>
+    <ul class="checks">
+      <li><strong>Auth API</strong><span id="apiState" data-state="pending">未测试</span></li>
+      <li><strong>短信请求</strong><span id="smsState" data-state="pending">未发送；尚未验证真实送达</span></li>
+      <li><strong>服务端身份</strong><span id="authState" data-state="pending">未登录</span></li>
+      <li><strong>数据库 RPC</strong><span id="dbState" data-state="pending">未测试</span></li>
+      <li><strong>Storage 上传 / 下载 / 清理</strong><span id="storageState" data-state="pending">未测试</span></li>
+      <li><strong>刷新后会话恢复</strong><span id="restoreState" data-state="pending">登录后请刷新本页验证</span></li>
+      <li><strong>退出本机会话</strong><span id="logoutState" data-state="pending">尚未验证</span></li>
+    </ul>
+    <div class="actions"><button id="checkApi" type="button" disabled>检查 Auth API</button><button id="checkDb" type="button" disabled>检查数据库</button><button id="checkStorage" type="button" disabled>检查私有图片 Storage</button></div>
+    <button id="cleanup" type="button" disabled>清理本机遗留的测试图片</button>
+    <p id="cleanupStatus" class="note">测试图片会在验证完成后自动清理。清理失败会明确提示，不会标记为全部通过。</p>
+    <img id="probePreview" hidden alt="从真实 Supabase Storage 下载的测试图片" width="32" height="32">
+  </section>
+  <section aria-labelledby="resultsTitle">
+    <h2 id="resultsTitle">3. 两台手机验收</h2>
+    <ol><li>先检查 Auth API。通道启用后，完成人机验证，用本人手机号获取真实短信。</li><li>在本机输入短信验证码，确认显示服务端核验的用户 UUID。</li><li>刷新页面，确认会话恢复通过且 UUID 保持一致。</li><li>退出后刷新，确认尚未登录；重新获取短信登录，UUID 应与首次一致。</li><li>退出后手动输入一个错误验证码；过期验证码也应被服务端拒绝。这两项需分别实际测试。</li><li>手机 B 使用另一个本人持有的号码，确认 UUID 与 A 不同。不要使用同一浏览器角色切换。</li><li>需要时检查数据库、Storage，并各自导出本机结果，分别标注手机 A / B。</li></ol>
+    <p>本页不汇总其他用户结果，也不会凭本机通过就宣称“两台手机通过”。</p>
+    <button id="export" type="button">导出本机结果 JSON</button>
+    <p class="note">导出包含用户 UUID、时间、测试状态及错误码；不包含完整手机号、验证码或会话令牌。首次注册、无重复账号、双账号及过期码拒绝还需结合服务端记录验收。</p>
+    <pre id="events" aria-live="polite">尚无测试记录。</pre>
+  </section>
+  <footer>仅隔离测试；沿用任务 01 登录。不自动发送短信。</footer>
+</main>
+</body>
+</html>

@@ -1,4 +1,7 @@
 'use strict';
+// Preserve the existing Render build command. Install exact locked dependencies
+// at build time only; no npm process is launched on a request path.
+if(require.main===module){try{require.resolve('sharp');}catch{require('node:child_process').execFileSync('npm',['ci','--ignore-scripts','--no-audit','--no-fund'],{cwd:require('node:path').join(__dirname,'..'),stdio:'inherit'});}}
 const assert=require('node:assert/strict');
 const {params,read}=require('../lib/cloud.cjs');
 const handler=require('../api/wishes.js');
@@ -14,5 +17,6 @@ const handler=require('../api/wishes.js');
   const res={setHeader(){},status(code){this.code=code;return this;},json(body){this.body=body;return this;}};
   await handler({method:'POST',url:'/api/wishes'},res);assert.equal(res.code,405);assert.equal(res.body.error,'READ_ONLY');
   await handler({method:'GET',url:'/api/wishes?select=*'},res);assert.equal(res.code,400);
+  if(require.main===module)await require('node:util').promisify(require('node:child_process').execFile)(process.execPath,[require('node:path').join(__dirname,'replies.cjs')]);
   console.log('PASS: fixed upstream, anonymous public projection, strict query allowlist, GET-only');
 })().catch(e=>{console.error(e);process.exitCode=1;});
