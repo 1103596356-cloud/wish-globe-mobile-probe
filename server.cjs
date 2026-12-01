@@ -2,6 +2,7 @@
 // Existing anonymous wishes route is unchanged. Task03 adds caller-JWT routes only.
 const http=require('node:http');const fs=require('node:fs');const path=require('node:path');
 const replies=require('./lib/replies.cjs');
+const smsRelay=require('./lib/sms-relay.cjs');
 const page=require('./api/page.js');const wishes=require('./api/wishes.js');
 process.chdir(__dirname);
 const port=Number(process.env.PORT||8080);
@@ -18,6 +19,10 @@ const server=http.createServer(async(req,res)=>{
   try{
     if(req.url.length>2048)return res.status(414).end('URL too long');
     const pathname=new URL(req.url,'https://local.invalid').pathname;
+    if(pathname==='/internal/sms-relay'){
+      if(!rate(req,'signed-sms-relay',20))return res.status(429).json({Code:'SMS_RELAY_LIMIT',Success:false});
+      return await smsRelay.handle(req,res);
+    }
     const origin=req.headers.origin;
     const trustedOrigin='https://wish-globe-backend-test-01.slopedclout1.chatgpt.site';
     if(origin===trustedOrigin&&pathname.startsWith('/api/')){res.setHeader('Access-Control-Allow-Origin',trustedOrigin);res.setHeader('Vary','Origin');res.setHeader('Access-Control-Allow-Headers','Authorization, Content-Type');res.setHeader('Access-Control-Allow-Methods','GET, POST, DELETE, OPTIONS');if(req.method==='OPTIONS')return res.status(204).end();}
