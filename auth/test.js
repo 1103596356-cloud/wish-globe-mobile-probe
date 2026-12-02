@@ -6,6 +6,7 @@
   const events = [];
   let client = null, user = null, previewUrl = null;
   let sending=false, verifying=false, phoneEnabled=false, captchaToken='', captchaWidget=null;
+  let authChecked=false, phoneCheck='pending';
   const busy = new Set();
   const root = cfg?.supabaseUrl || '';
   const ns = 'wish-task01-phone-' + (cfg?.projectRef || 'unconfigured');
@@ -54,13 +55,32 @@
     $('sessionPhone').textContent = '';
   }
   const cooldown=()=>Math.max(0,Math.ceil((Number(read(localStorage,cooldownKey,0))-Date.now())/1000));
-  function readyToSend(){return !!client&&cfg.smsReady===true&&phoneEnabled&&!!cfg.captchaSiteKey&&!!captchaToken&&!user;}
+  function readyToSend(){return !!client&&cfg.smsReady===true&&phoneEnabled&&!!cfg.captchaSiteKey&&!!captchaToken&&!user&&authChecked&&/^1[3-9]\d{9}$/.test($('phone').value.trim());}
   function buttons() {
     const available = !!client;
     for (const id of actions) $(id).disabled = !available;
     const seconds=cooldown();
     $('sendCode').disabled = !readyToSend() || seconds>0 || sending;
-    $('sendCode').textContent=seconds>0?'等待 '+seconds+' 秒后可重发':'获取短信验证码';
+    $('sendCode').textContent=user?'当前已登录':seconds>0?'等待 '+seconds+' 秒后可重发':'获取短信验证码';
+    let reason='';
+    if(!available)reason='认证页面尚未就绪，请查看下方配置状态。';
+    else if(user)reason='当前会话已由 Supabase 核验，无需再次获取验证码；请直接返回回柬页。';
+    else if(sending)reason='正在提交本次短信请求，请勿重复点击。';
+    else if(phoneCheck==='pending'||phoneCheck==='checking')reason='正在检查认证服务；检查完成前暂不发送短信。';
+    else if(!phoneEnabled)reason=phoneCheck==='disabled'?'测试项目尚未启用手机号认证，未开放发送。':'认证服务检查失败，不能发送短信。请点击下方“重新检查认证服务”，该操作不发短信。';
+    else if(!authChecked)reason='正在恢复并核验现有登录会话，请稍候；尚未发送短信。';
+    else if(cfg.smsReady!==true)reason='测试站短信发送配置未就绪。';
+    else if(seconds>0)reason='发送冷却中，还需等待 '+seconds+' 秒。';
+    else if(!/^1[3-9]\d{9}$/.test($('phone').value.trim()))reason='请填写有效的 11 位中国大陆手机号。';
+    else if(!cfg.captchaSiteKey||!captchaToken)reason='请完成人机验证；过期后需重新验证。';
+    else reason='发送条件已满足；点击后才会请求真实短信。';
+    $('sendStatus').textContent=reason;
+    $('sendCode').setAttribute('aria-describedby','sendStatus');
+    $('sendRetry').hidden=!!user||!['failed','disabled'].includes(phoneCheck);
+    $('sendRetry').disabled=busy.has('checkApi');
+    $('sendReturn').hidden=!user;
+    $('sendReturn').href=$('replyReturn').getAttribute('href')||'/replies.html';
+    if(user)$('captchaStatus').textContent='当前会话已登录，无需重复人机验证或发送短信。';
     $('verifyCode').disabled=!available||!phoneEnabled||cfg.smsReady!==true||verifying||!!user;
     for (const id of ['signOut','checkDb','checkStorage','cleanup']) $(id).disabled = !available || !user;
     for(const id of busy)$(id).disabled=true;
@@ -161,14 +181,19 @@
     }).finally(()=>{verifying=false;buttons();});
   });
   async function checkPhoneApi() {
-    const response=await request(root+'/auth/v1/settings',{headers:{apikey:cfg.publishableKey},cache:'no-store'});
-    if(!response.ok)throw Object.assign(new Error('Auth API 请求失败'),{status:response.status});
-    const body=await response.json();
-    if(!body.external||typeof body.external.phone!=='boolean')throw new Error('响应不是预期的 Supabase Auth 设置');
-    phoneEnabled=body.external.phone;buttons();
-    if(!phoneEnabled)throw new Error('Auth API 可达，但项目的 Phone Auth 尚未启用；不能发送短信');
-    record('apiState','pass','已通过：真实 Auth API 可达且 Phone Auth 开启；不代表短信已送达');
+    phoneCheck='checking';buttons();
+    try {
+      const response=await request(root+'/auth/v1/settings',{headers:{apikey:cfg.publishableKey},cache:'no-store'});
+      if(!response.ok)throw Object.assign(new Error('Auth API 请求失败'),{status:response.status});
+      const body=await timeout(response.json());
+      if(!body.external||typeof body.external.phone!=='boolean')throw new Error('响应不是预期的 Supabase Auth 设置');
+      phoneEnabled=body.external.phone;phoneCheck=phoneEnabled?'ready':'disabled';
+      if(!phoneEnabled)throw new Error('Auth API 可达，但项目的 Phone Auth 尚未启用；不能发送短信');
+      record('apiState','pass','已通过：真实 Auth API 可达且 Phone Auth 开启；不代表短信已送达');
+    }catch(e){phoneEnabled=false;if(phoneCheck!=='disabled')phoneCheck='failed';throw e;}finally{buttons();}
   }
+  $('phone').addEventListener('input',buttons);
+  $('sendRetry').addEventListener('click',()=>$('checkApi').click());
   $('checkApi').addEventListener('click',() => client&&run('apiState',$('checkApi'),checkPhoneApi));
   $('recheck').addEventListener('click',() => client&&run('authState',$('recheck'),async () => {await validateUser(false);}));
   $('checkDb').addEventListener('click',() => client&&run('dbState',$('checkDb'),async () => {
@@ -257,7 +282,7 @@
     window.addEventListener('storage',event=>{if(event.key===cooldownKey)buttons();});
     buttons();
     await run('apiState',$('checkApi'),checkPhoneApi);
-    try {await validateUser(true);}catch(e){record('authState','fail','会话核验未通过：'+(e.message||e.name));record('restoreState','fail','未完成服务端会话恢复验证');}
+    try {await validateUser(true);}catch(e){record('authState','fail','会话核验未通过：'+(e.message||e.name));record('restoreState','fail','未完成服务端会话恢复验证');}finally{authChecked=true;buttons();}
   }
   init().catch(e=>{$('configuration').textContent='初始化失败：'+sanitize(e.message);buttons();});
 })();

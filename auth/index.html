@@ -33,6 +33,9 @@
       <div id="captcha"></div><p id="captchaStatus" class="note">人机验证待配置；未配置时不开放短信发送。</p>
       <button id="sendCode" type="submit" disabled>发送验证码 / 注册</button>
     </form>
+    <p id="sendStatus" role="status" aria-live="polite">正在检查认证服务及现有登录会话，尚未发送短信。</p>
+    <p><a id="sendReturn" href="/replies.html" hidden>返回当前愿望并读取回柬</a></p>
+    <button id="sendRetry" type="button" hidden>重新检查认证服务（不发短信）</button>
     <form id="verifyForm">
       <label for="otp">短信中的验证码</label>
       <input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="输入收到的 6 位验证码">
