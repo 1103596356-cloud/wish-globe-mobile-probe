@@ -3,6 +3,7 @@
 const http=require('node:http');const fs=require('node:fs');const path=require('node:path');
 const replies=require('./lib/replies.cjs');
 const smsRelay=require('./lib/sms-relay.cjs');
+const mailbox=require('./lib/mailbox.cjs');
 const page=require('./api/page.js');const wishes=require('./api/wishes.js');
 process.chdir(__dirname);
 const port=Number(process.env.PORT||8080);
@@ -10,7 +11,7 @@ if(!Number.isInteger(port)||port<1||port>65535)throw new Error('Invalid PORT');
 const files=new Map([['/health.html',['health.html','text/html; charset=utf-8']],['/public.js',['public.js','application/javascript; charset=utf-8']],['/wish-regions.js',['wish-regions.js','application/javascript; charset=utf-8']]]);
 const rates=new Map();
 function rate(req,group,limit){const key=group+':'+(req.socket.remoteAddress||'unknown');const now=Date.now();let v=rates.get(key);if(!v||v.until<now){v={n:0,until:now+60000};rates.set(key,v);}if(rates.size>5000)for(const [k,v] of rates)if(v.until<now)rates.delete(k);return ++v.n<=limit;}
-for(const f of ['replies.html','replies.js','reply-auth.js'])files.set('/'+f,[f,f.endsWith('.html')?'text/html; charset=utf-8':'application/javascript; charset=utf-8']);
+for(const f of ['replies.html','replies.js','reply-auth.js','mailbox.html','mailbox.js','mailbox.css'])files.set('/'+f,[f,f.endsWith('.html')?'text/html; charset=utf-8':f.endsWith('.css')?'text/css; charset=utf-8':'application/javascript; charset=utf-8']);
 for(const f of ['index.html','config.js','test.js','test.css','vendor/supabase-2.119.0.js'])files.set('/auth/'+f,['auth/'+f,f.endsWith('.html')?'text/html; charset=utf-8':f.endsWith('.css')?'text/css; charset=utf-8':'application/javascript; charset=utf-8']);
 const server=http.createServer(async(req,res)=>{
   res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');
@@ -26,10 +27,11 @@ const server=http.createServer(async(req,res)=>{
     const origin=req.headers.origin;
     const trustedOrigin='https://wish-globe-backend-test-01.slopedclout1.chatgpt.site';
     if(origin===trustedOrigin&&pathname.startsWith('/api/')){res.setHeader('Access-Control-Allow-Origin',trustedOrigin);res.setHeader('Vary','Origin');res.setHeader('Access-Control-Allow-Headers','Authorization, Content-Type');res.setHeader('Access-Control-Allow-Methods','GET, POST, DELETE, OPTIONS');if(req.method==='OPTIONS')return res.status(204).end();}
-    if(pathname.startsWith('/api/photos')||pathname==='/api/replies'||pathname.startsWith('/supabase/')){
+    if(pathname.startsWith('/api/mailbox')||pathname.startsWith('/api/photos')||pathname==='/api/replies'||pathname.startsWith('/supabase/')){
       if(!rate(req,'api',60))return res.status(429).json({error:'RATE_LIMIT'});
       if(req.method!=='GET'&&req.headers.origin&&req.headers.origin!==trustedOrigin&&req.headers.origin!=='https://wish-globe-public-read.onrender.com'&&!/^http:\/\/127\.0\.0\.1(?::[0-9]+)?$/.test(req.headers.origin))return res.status(403).json({error:'ORIGIN_DENIED'});
       if(pathname.startsWith('/supabase/')){if(pathname.endsWith('/otp')&&!rate(req,'sms',2))return res.status(429).json({error:'SMS_RATE_LIMIT'});return await replies.authProxy(req,res,pathname.slice(9));}
+      if(pathname.startsWith('/api/mailbox'))return await mailbox.handle(req,res,pathname);
       return await replies.handle(req,res,pathname);
     }
     if(pathname==='/'||pathname==='/api/page')return await page(req,res);

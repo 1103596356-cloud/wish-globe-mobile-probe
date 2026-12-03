@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>我的信箱 · 此刻</title><link rel="stylesheet" href="/auth/test.css"><link rel="stylesheet" href="/mailbox.css"><script defer src="/auth/vendor/supabase-2.119.0.js"></script><script defer src="/auth/config.js"></script><script defer src="/wish-regions.js"></script><script defer src="/mailbox.js"></script></head>
+<body><main>
+<header><nav aria-label="测试站导航"><a href="/">云端愿望</a><a href="/replies.html">照片回柬</a><a id="loginLink" href="/auth/index.html?return_to=mailbox">现有手机号登录</a></nav><h1>我的信箱</h1><p id="identity" role="status">正在核验登录会话…</p><p class="unread-total">未读回柬 <strong id="unreadCount">—</strong></p></header>
+<div id="mailboxView">
+<div class="tabs" role="tablist" aria-label="我的信箱分类"><button id="tab-sent" role="tab" aria-selected="true" aria-controls="mailboxPanel" data-tab="sent">我寄出的</button><button id="tab-received" role="tab" aria-selected="false" aria-controls="mailboxPanel" tabindex="-1" data-tab="received">我收到的</button><button id="tab-replied" role="tab" aria-selected="false" aria-controls="mailboxPanel" tabindex="-1" data-tab="replied">我回过的</button></div>
+<div class="toolbar"><button id="refresh" type="button" disabled>刷新信箱</button><button id="clearWish" type="button" hidden>查看全部收到的回柬</button></div>
+<section id="mailboxPanel" role="tabpanel" aria-labelledby="tab-sent"><p id="listStatus" role="status" aria-live="polite">登录后查看云端信箱。</p><div id="entries"></div><button id="loadMore" type="button" hidden>加载更多</button></section>
+</div>
+<section id="detailView" hidden aria-labelledby="detailTitle"><button id="back" type="button">返回信箱</button><h2 id="detailTitle">回柬详情</h2><p id="detailStatus" role="status" aria-live="polite"></p><div id="detailContent"></div><button id="retryDetail" type="button" hidden>重新加载详情</button></section>
+<p class="note">本页是云端信箱测试入口。旧的自回柬测试记录保留在云端，不计入真实信箱与未读数。</p>
+</main></body></html>
