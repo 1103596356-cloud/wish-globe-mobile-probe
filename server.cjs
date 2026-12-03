@@ -4,6 +4,7 @@ const http=require('node:http');const fs=require('node:fs');const path=require('
 const replies=require('./lib/replies.cjs');
 const smsRelay=require('./lib/sms-relay.cjs');
 const mailbox=require('./lib/mailbox.cjs');
+const v1=require('./lib/v1.cjs');
 const page=require('./api/page.js');const wishes=require('./api/wishes.js');
 process.chdir(__dirname);
 const port=Number(process.env.PORT||8080);
@@ -27,6 +28,15 @@ const server=http.createServer(async(req,res)=>{
     const origin=req.headers.origin;
     const trustedOrigin='https://wish-globe-backend-test-01.slopedclout1.chatgpt.site';
     if(origin===trustedOrigin&&pathname.startsWith('/api/')){res.setHeader('Access-Control-Allow-Origin',trustedOrigin);res.setHeader('Vary','Origin');res.setHeader('Access-Control-Allow-Headers','Authorization, Content-Type');res.setHeader('Access-Control-Allow-Methods','GET, POST, DELETE, OPTIONS');if(req.method==='OPTIONS')return res.status(204).end();}
+    if(pathname==='/api/v1'||pathname.startsWith('/api/v1/')){
+      const allowed=new Set(['https://wish-globe-public-read.onrender.com',...(process.env.FRONTEND_ORIGINS||'').split(',').map(x=>x.trim()).filter(Boolean)]);
+      if(origin&&!allowed.has(origin))return res.status(403).json({data:null,error:{code:'ORIGIN_DENIED',message:'ORIGIN_DENIED'},meta:{api_version:'1'}});
+      if(origin){res.setHeader('Access-Control-Allow-Origin',origin);res.setHeader('Vary','Origin');res.setHeader('Access-Control-Allow-Headers','Authorization, Content-Type, apikey, x-client-info, x-supabase-api-version');res.setHeader('Access-Control-Allow-Methods','GET, POST, PATCH, DELETE, OPTIONS');res.setHeader('Access-Control-Expose-Headers','X-Request-Id');}
+      if(req.method==='OPTIONS')return res.status(204).end();
+      if(!rate(req,'api-v1',120))return res.status(429).json({data:null,error:{code:'RATE_LIMIT',message:'RATE_LIMIT'},meta:{api_version:'1'}});
+      if(pathname==='/api/v1/auth/otp'&&!rate(req,'sms',2))return res.status(429).json({data:null,error:{code:'SMS_RATE_LIMIT',message:'SMS_RATE_LIMIT'},meta:{api_version:'1'}});
+      return await v1.handle(req,res);
+    }
     if(pathname.startsWith('/api/mailbox')||pathname.startsWith('/api/photos')||pathname==='/api/replies'||pathname.startsWith('/supabase/')){
       if(!rate(req,'api',60))return res.status(429).json({error:'RATE_LIMIT'});
       if(req.method!=='GET'&&req.headers.origin&&req.headers.origin!==trustedOrigin&&req.headers.origin!=='https://wish-globe-public-read.onrender.com'&&!/^http:\/\/127\.0\.0\.1(?::[0-9]+)?$/.test(req.headers.origin))return res.status(403).json({error:'ORIGIN_DENIED'});

@@ -22,5 +22,6 @@ const handler=require('../api/wishes.js');
   if(require.main===module)await require('node:util').promisify(require('node:child_process').execFile)(process.execPath,[require('node:path').join(__dirname,'sms-relay.cjs')]);
   if(require.main===module)await require('node:util').promisify(require('node:child_process').execFile)(process.execPath,[require('node:path').join(__dirname,'reply-context.cjs')]);
   if(require.main===module)await require('node:util').promisify(require('node:child_process').execFile)(process.execPath,[require('node:path').join(__dirname,'mailbox.cjs')]);
+  if(require.main===module)await require('node:util').promisify(require('node:child_process').execFile)(process.execPath,[require('node:path').join(__dirname,'v1.cjs')]);
   console.log('PASS: fixed upstream, anonymous public projection, strict query allowlist, GET-only');
 })().catch(e=>{console.error(e);process.exitCode=1;});

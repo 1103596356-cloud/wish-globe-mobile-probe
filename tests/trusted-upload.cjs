@@ -11,6 +11,7 @@ const {handle,photoProof}=require('../lib/replies.cjs');
  let object=null,confirm=0,attack=false,removed=false;
  global.fetch=async(url,opts={})=>{
  const p=new URL(url).pathname; const json=d=>new Response(JSON.stringify(d),{status:200,headers:{'Content-Type':'application/json'}});
+ if(p==='/rest/v1/rpc/mvp_session_check')return json({valid:true});
  if(p==='/auth/v1/user')return json({id:uid,phone_confirmed_at:'2026-01-01T00:00:00Z'});
  if(p==='/rest/v1/photos')return json([{id,object_path:path,status:'pending',uploader_id:uid}]);
  if(p.includes('/storage/v1/object/')&&opts.method==='POST'){object=Buffer.from(opts.body);return json({});}

@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('node:assert/strict'),net=require('node:net'),{spawn}=require('node:child_process'),path=require('node:path');
+(async()=>{const probe=net.createServer();await new Promise(r=>probe.listen(0,'127.0.0.1',r));const port=probe.address().port;await new Promise(r=>probe.close(r));const child=spawn(process.execPath,[path.join(__dirname,'../server.cjs')],{env:{...process.env,PORT:String(port)},stdio:['ignore','pipe','pipe']});try{await new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('server start timeout')),10000);child.stdout.once('data',()=>{clearTimeout(t);resolve();});child.once('exit',code=>reject(Error('server exit '+code)));});const base='http://127.0.0.1:'+port;
+ let r=await fetch(base+'/api/v1/health',{headers:{Origin:'https://wish-globe-public-read.onrender.com'}});assert.equal(r.status,200);assert.equal((await r.json()).meta.api_version,'1');assert.equal(r.headers.get('access-control-allow-origin'),'https://wish-globe-public-read.onrender.com');
+ r=await fetch(base+'/api/v1/auth/token?grant_type=refresh_token',{method:'OPTIONS',headers:{Origin:'https://wish-globe-public-read.onrender.com','Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'authorization,apikey,x-client-info,x-supabase-api-version,content-type'}});assert.equal(r.status,204);for(const h of ['apikey','x-client-info','x-supabase-api-version'])assert(r.headers.get('access-control-allow-headers').includes(h));
+ r=await fetch(base+'/api/v1/health',{headers:{Origin:'https://untrusted.invalid'}});assert.equal(r.status,403);assert.equal(r.headers.get('access-control-allow-origin'),null);
+ r=await fetch(base+'/api/v1/not-a-route');assert.equal(r.status,404);assert.equal((await r.json()).error.code,'API_ROUTE_NOT_FOUND');
+ r=await fetch(base+'/lib/v1.cjs');assert.equal(r.status,404);
+ console.log('PASS actual local Node HTTP: V1 envelope, native SDK CORS preflight, foreign Origin denial, unknown route and source file denial');
+ }finally{child.kill('SIGTERM');}})().catch(e=>{console.error(e);process.exitCode=1;});
