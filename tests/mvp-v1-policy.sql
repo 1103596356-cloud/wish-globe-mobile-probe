@@ -69,9 +69,12 @@ insert into fixture values('publication',(public.mvp_prepare_publication('045000
 select pg_temp.ok('pending_not_public',public.mvp_public_replies()='[]'::jsonb);
 select pg_temp.denied('forged_processing_proof_denied',$q$select public.mvp_confirm_publication((select v::uuid from fixture where k='publication'),repeat('a',64),100,repeat('0',64))$q$,'PUBLICATION_PROOF_INVALID');
 reset role;
-create temporary table trusted_public_proof as select p.id,p.object_path,encode(extensions.hmac('public-reply-v1|'||p.author_id::text||'|'||p.reply_id::text||'|'||p.id::text||'|'||repeat('a',64)||'|100|'||p.people_policy,k.secret,'sha256'),'hex') proof from mvp_private.publications p cross join task03_private.photo_processor_key k where p.id=(select v::uuid from fixture where k='publication');grant select on trusted_public_proof to authenticated;
+create temporary table old_public_proof as select p.id,encode(extensions.hmac('public-reply-v1|'||p.author_id::text||'|'||p.reply_id::text||'|'||p.id::text||'|'||repeat('a',64)||'|100|'||p.people_policy,k.secret,'sha256'),'hex') proof from mvp_private.publications p cross join task03_private.photo_processor_key k where p.id=(select v::uuid from fixture where k='publication');grant select on old_public_proof to authenticated;
+create temporary table trusted_public_proof as select p.id,p.object_path,encode(extensions.hmac('public-reply-v2|2|'||p.author_id::text||'|'||p.reply_id::text||'|'||p.id::text||'|'||repeat('a',64)||'|100|'||p.people_policy,k.secret,'sha256'),'hex') proof from mvp_private.publications p cross join task03_private.photo_processor_key k where p.id=(select v::uuid from fixture where k='publication');grant select on trusted_public_proof to authenticated;
 insert into storage.objects(id,bucket_id,name,metadata) select gen_random_uuid(),'task03-reply-photos',object_path,'{"mimetype":"image/jpeg","size":100}'::jsonb from trusted_public_proof;
 select pg_temp.claim('B');set local role authenticated;
+select pg_temp.denied('client_cannot_read_attestation_key',$q$select public.mvp_confirm_publication((select id from trusted_public_proof),repeat('a',64),100,(select encode(extensions.hmac('public-reply-v1|'||p.author_id::text||'|'||p.reply_id::text||'|'||p.id::text||'|'||repeat('a',64)||'|100|'||p.people_policy,k.secret,'sha256'),'hex') from mvp_private.publications p cross join task03_private.photo_processor_key k where p.id=(select id from trusted_public_proof)))$q$,'permission denied');
+select pg_temp.denied('old_processor_hmac_denied',$q$select public.mvp_confirm_publication((select id from old_public_proof),repeat('a',64),100,(select proof from old_public_proof))$q$,'PUBLICATION_PROOF_INVALID');
 select pg_temp.ok('trusted_derivative_confirmed',public.mvp_confirm_publication((select id from trusted_public_proof),repeat('a',64),100,(select proof from trusted_public_proof))->>'state'='published');
 select pg_temp.ok('public_record_no_identity_or_original_path',not(public.mvp_public_replies()->0 ?| array['author_id','owner_id','photo_id','object_path','idempotency_key','reply_id']));
 select pg_temp.ok('public_list_has_explicit_publication_id',public.mvp_public_replies()->0->>'id'=(select v from fixture where k='publication'));
@@ -81,6 +84,11 @@ select pg_temp.ok('anon_original_photo_not_visible',not exists(select 1 from sto
 select pg_temp.ok('anonymous_storage_metadata_closed_even_when_published',count(*)=0) from storage.objects where name like 'public-derivatives/%';
 select pg_temp.denied('anon_publication_write_denied',$q$select public.mvp_prepare_publication('04500000-0000-4000-8000-000000000011',gen_random_uuid(),'no_people',true)$q$,'permission denied');
 select pg_temp.denied('anon_owner_fields_denied','select owner_id from public.wishes','permission denied');
+reset role;update mvp_private.publications set trusted_processor_version=null where id=(select v::uuid from fixture where k='publication');select set_config('p0_test.publication',(select v from fixture where k='publication'),true);
+select set_config('request.jwt.claims','{"role":"anon"}',true);set local role anon;
+select pg_temp.ok('historical_unversioned_excluded_from_list',public.mvp_public_replies()='[]'::jsonb);
+select pg_temp.denied('historical_unversioned_media_denied',$q$select public.mvp_publication_media(current_setting('p0_test.publication')::uuid)$q$,'PUBLICATION_NOT_PUBLIC');
+reset role;update mvp_private.publications set trusted_processor_version=2 where id=(select v::uuid from fixture where k='publication');
 reset role;select pg_temp.claim('B');set local role authenticated;
 select public.mvp_reply_visibility('04500000-0000-4000-8000-000000000011','private');
 select pg_temp.ok('revoke_removes_public_list',public.mvp_public_replies()='[]'::jsonb);
