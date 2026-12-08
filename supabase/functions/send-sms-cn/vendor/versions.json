@@ -1,0 +1,19 @@
+{
+  "buildTool": "esbuild 0.25.12",
+  "packages": [
+    {
+      "package": "standardwebhooks",
+      "version": "1.0.0"
+    },
+    {
+      "package": "@stablelib/base64",
+      "version": "1.0.1"
+    },
+    {
+      "package": "fast-sha256",
+      "version": "1.3.0"
+    }
+  ],
+  "source": "official npm registry; tarball integrity verified before bundling",
+  "bundleSha256": "79720e8cdf44adb6e858d263fecbdcb84a547c604541ed4462c31063f89d0e2b"
+}

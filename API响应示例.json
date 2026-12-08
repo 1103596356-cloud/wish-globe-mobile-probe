@@ -1,0 +1,2523 @@
+{
+  "title": "《某刻 MOWINK》API V1.0逐接口请求与响应示例",
+  "version": "1.0.0",
+  "source_review_date": "2026-12-07",
+  "base_url": "https://wish-globe-public-read.onrender.com",
+  "scope": "32个纯合成契约示例，不是实际HTTP/手机/身份测试证据。所有UUID为占位，不含真实手机号、验证码、access/refresh token。",
+  "placeholders": "91000000系列UUID均为合成占位示例；角括号内容为说明，禁止原样作为凭证调用；所有/api/v1路径可代理为正式前端同域路径。",
+  "response_envelope_exceptions": [
+    "Auth为Supabase原生结构；有些成功无正文，如logout 204",
+    "图片为JPEG二进制",
+    "外围Origin/限流错误可能没有request_id"
+  ],
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/v1/health",
+      "auth": "游客",
+      "request": null,
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": {
+            "status": "up"
+          },
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090"
+          },
+          "error": null
+        }
+      },
+      "errors": [],
+      "pagination": "不分页",
+      "notes": "仅应用进程健康，不代表 Auth/Storage/Database 均健康。",
+      "response_schema": {
+        "$ref": "#/components/schemas/HealthResponse"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/settings",
+      "auth": "游客",
+      "request": null,
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "external": {
+            "phone": true
+          },
+          "disable_signup": false
+        },
+        "native_supabase_auth": true,
+        "example_is_partial": true
+      },
+      "errors": [],
+      "pagination": "不分页",
+      "notes": "原生 Supabase Auth 设置，只列相关字段；其余字段按上游原样透传。",
+      "native_protocol": true,
+      "response_schema": {
+        "$ref": "#/components/schemas/AuthSettings"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/otp",
+      "auth": "游客，需生产 CAPTCHA 与允许手机号",
+      "request": {
+        "phone": "<允许的+86手机号，仅在真实页面填写>",
+        "create_user": false,
+        "gotrue_meta_security": {
+          "captcha_token": "<本次真人挑战令牌，不记录>"
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {},
+        "native_supabase_auth": true,
+        "example_is_partial": false
+      },
+      "errors": [],
+      "pagination": "不分页",
+      "notes": "原生HTTP请求形状；SDK应调用 signInWithOtp({phone,options:{captchaToken}})。HTTP200仅表示请求受理，不代表短信已送达。此文件不含可执行号码、验证码或CAPTCHA令牌。",
+      "native_protocol": true,
+      "response_schema": {
+        "$ref": "#/components/schemas/AuthOk"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/verify",
+      "auth": "游客，持本人短信验证码",
+      "request": {
+        "phone": "<同上，仅在真实页面填写>",
+        "token": "<本人收到的验证码，只填网页>",
+        "type": "sms"
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "access_token": "<敏感值，仅SDK内存/受保护会话存储，不出日志>",
+          "token_type": "bearer",
+          "expires_in": 3600,
+          "refresh_token": "<敏感值，仅SDK管理>",
+          "user": {
+            "id": "91000000-0000-4000-8000-000000000006",
+            "is_anonymous": false,
+            "phone_confirmed_at": "2026-12-03T06:00:00.000Z"
+          }
+        },
+        "native_supabase_auth": true,
+        "example_is_partial": true
+      },
+      "errors": [],
+      "pagination": "不分页",
+      "notes": "所有凭证字段均为不可执行占位说明，不是真实令牌。原生错误按上游code/error_code/msg处理；不能套业务封装。",
+      "native_protocol": true,
+      "response_schema": {
+        "$ref": "#/components/schemas/AuthSession"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/token?grant_type=refresh_token",
+      "auth": "持有效refresh_token",
+      "request": {
+        "refresh_token": "<仅SDK管理，不记录>"
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "access_token": "<仅SDK管理>",
+          "token_type": "bearer",
+          "expires_in": 3600,
+          "refresh_token": "<仅SDK管理>",
+          "user": {
+            "id": "91000000-0000-4000-8000-000000000006"
+          }
+        },
+        "native_supabase_auth": true,
+        "example_is_partial": true
+      },
+      "errors": [],
+      "pagination": "不分页",
+      "notes": "由SDK刷新，禁止无界重试。",
+      "native_protocol": true,
+      "response_schema": {
+        "$ref": "#/components/schemas/AuthSession"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/user",
+      "auth": "真实登录，Bearer",
+      "request": null,
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "id": "91000000-0000-4000-8000-000000000006",
+          "is_anonymous": false,
+          "phone_confirmed_at": "2026-12-03T06:00:00.000Z"
+        },
+        "native_supabase_auth": true,
+        "example_is_partial": true
+      },
+      "errors": [],
+      "pagination": "不分页",
+      "notes": "原生本人User可能包含本人手机号/邮箱；只用于身份核验，不进入公开列表和日志。本例省略账号信息。",
+      "native_protocol": true,
+      "response_schema": {
+        "$ref": "#/components/schemas/AuthUser"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout?scope=local",
+      "auth": "真实登录，Bearer",
+      "request": {},
+      "response": {
+        "status": 204,
+        "content_type": "application/json",
+        "native_supabase_auth": true,
+        "example_is_partial": false,
+        "body_description": "无响应正文"
+      },
+      "errors": [],
+      "pagination": "不分页",
+      "notes": "安全默认scope=local，global/others拒绝。SDK仍显式signOut({scope:local})；已失效session再次注销可原生401/403，不伪装新测试通过。",
+      "native_protocol": true,
+      "response_schema": null,
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wishes",
+      "auth": "游客",
+      "request": {
+        "query": {
+          "region": "cn/shandong",
+          "limit": 20
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": [
+            {
+              "id": "91000000-0000-4000-8000-000000000001",
+              "text": "示例：想看看青岛今天的天空",
+              "region_code": "cn/shandong/qingdao/shinan",
+              "status": "published",
+              "reply_limit": 5,
+              "receive_days": 30,
+              "expires_at": "2027-01-06T06:00:00.000Z",
+              "accepting_replies": true,
+              "created_at": "2026-12-07T06:00:00.000Z",
+              "updated_at": "2026-12-07T06:00:00.000Z",
+              "public_reply_count": 0,
+              "discovery_state": "open",
+              "can_receive_replies": true,
+              "first_published_at": "2026-12-07T06:00:00.000Z",
+              "receive_started_at": "2026-12-07T06:00:00.000Z",
+              "publication_time_basis": "verified",
+              "deleted_at": null
+            }
+          ],
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090",
+            "has_more": false,
+            "next_cursor": null
+          },
+          "error": null
+        }
+      },
+      "errors": [
+        {
+          "status": 400,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "INVALID_QUERY",
+              "message": "INVALID_QUERY",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 400,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "INVALID_CURSOR",
+              "message": "INVALID_CURSOR",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        }
+      ],
+      "pagination": "请求 limit=1..50；使用上次 meta.next_cursor 原样续取；created_at,id 倒序",
+      "response_schema": {
+        "$ref": "#/components/schemas/WishListResponse"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/wishes",
+      "auth": "真实登录",
+      "request": {
+        "json": {
+          "request_id": "91000000-0000-4000-8000-000000000005",
+          "text": "示例：想看看青岛今天的天空",
+          "region_code": "cn/shandong/qingdao/shinan",
+          "status": "published",
+          "reply_limit": 5,
+          "receive_days": 30
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": {
+            "id": "91000000-0000-4000-8000-000000000001",
+            "text": "示例：想看看青岛今天的天空",
+            "region_code": "cn/shandong/qingdao/shinan",
+            "status": "published",
+            "reply_limit": 5,
+            "receive_days": 30,
+            "expires_at": "2027-01-06T06:00:00.000Z",
+            "accepting_replies": true,
+            "created_at": "2026-12-07T06:00:00.000Z",
+            "updated_at": "2026-12-07T06:00:00.000Z",
+            "public_reply_count": 0,
+            "discovery_state": "open",
+            "can_receive_replies": true,
+            "first_published_at": "2026-12-07T06:00:00.000Z",
+            "receive_started_at": "2026-12-07T06:00:00.000Z",
+            "publication_time_basis": "verified",
+            "deleted_at": null
+          },
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090"
+          },
+          "error": null
+        }
+      },
+      "errors": [
+        {
+          "status": 401,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "LOGIN_REQUIRED",
+              "message": "LOGIN_REQUIRED",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 400,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "INVALID_ARGUMENT",
+              "message": "INVALID_ARGUMENT",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 409,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "REQUEST_CONFLICT",
+              "message": "REQUEST_CONFLICT",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        }
+      ],
+      "pagination": "不分页",
+      "notes": "wish text经ECMAScript trim后按Unicode码点<=500，不NFC、不静默截断；U+0000/lone surrogate拒绝。first_published_at等可信字段不能传入。",
+      "response_schema": {
+        "$ref": "#/components/schemas/WishResponse"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/wishes",
+      "auth": "真实登录",
+      "request": {
+        "query": {
+          "limit": 20
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": [
+            {
+              "id": "91000000-0000-4000-8000-000000000001",
+              "text": "示例：想看看青岛今天的天空",
+              "region_code": "cn/shandong/qingdao/shinan",
+              "status": "published",
+              "reply_limit": 5,
+              "receive_days": 30,
+              "expires_at": "2027-01-06T06:00:00.000Z",
+              "accepting_replies": true,
+              "created_at": "2026-12-07T06:00:00.000Z",
+              "updated_at": "2026-12-07T06:00:00.000Z",
+              "public_reply_count": 0,
+              "discovery_state": "open",
+              "can_receive_replies": true,
+              "first_published_at": "2026-12-07T06:00:00.000Z",
+              "receive_started_at": "2026-12-07T06:00:00.000Z",
+              "publication_time_basis": "verified",
+              "deleted_at": null
+            }
+          ],
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090",
+            "has_more": false,
+            "next_cursor": null
+          },
+          "error": null
+        }
+      },
+      "errors": [
+        {
+          "status": 401,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "LOGIN_REQUIRED",
+              "message": "LOGIN_REQUIRED",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 400,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "INVALID_CURSOR",
+              "message": "INVALID_CURSOR",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        }
+      ],
+      "pagination": "请求 limit=1..50；使用上次 meta.next_cursor 原样续取；created_at,id 倒序",
+      "notes": "含本人草稿与撤回；无owner_id和idempotency_key。",
+      "response_schema": {
+        "$ref": "#/components/schemas/WishListResponse"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/wishes/{wish_id}",
+      "auth": "愿望主人",
+      "request": null,
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": {
+            "id": "91000000-0000-4000-8000-000000000001",
+            "text": "示例：想看看青岛今天的天空",
+            "region_code": "cn/shandong/qingdao/shinan",
+            "status": "published",
+            "reply_limit": 5,
+            "receive_days": 30,
+            "expires_at": "2027-01-06T06:00:00.000Z",
+            "accepting_replies": true,
+            "created_at": "2026-12-07T06:00:00.000Z",
+            "updated_at": "2026-12-07T06:00:00.000Z",
+            "public_reply_count": 0,
+            "discovery_state": "open",
+            "can_receive_replies": true,
+            "first_published_at": "2026-12-07T06:00:00.000Z",
+            "receive_started_at": "2026-12-07T06:00:00.000Z",
+            "publication_time_basis": "verified",
+            "deleted_at": null
+          },
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090"
+          },
+          "error": null
+        }
+      },
+      "errors": [
+        {
+          "status": 401,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "LOGIN_REQUIRED",
+              "message": "LOGIN_REQUIRED",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 403,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "WISH_NOT_OWN",
+              "message": "WISH_NOT_OWN",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        }
+      ],
+      "pagination": "不分页",
+      "response_schema": {
+        "$ref": "#/components/schemas/WishResponse"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/me/wishes/{wish_id}",
+      "auth": "愿望主人",
+      "request": {
+        "json": {
+          "accepting_replies": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": {
+            "id": "91000000-0000-4000-8000-000000000001",
+            "text": "示例：想看看青岛今天的天空",
+            "region_code": "cn/shandong/qingdao/shinan",
+            "status": "published",
+            "reply_limit": 5,
+            "receive_days": 30,
+            "expires_at": "2027-01-06T06:00:00.000Z",
+            "accepting_replies": true,
+            "created_at": "2026-12-07T06:00:00.000Z",
+            "updated_at": "2026-12-07T06:00:00.000Z",
+            "public_reply_count": 0,
+            "discovery_state": "open",
+            "can_receive_replies": true,
+            "first_published_at": "2026-12-07T06:00:00.000Z",
+            "receive_started_at": "2026-12-07T06:00:00.000Z",
+            "publication_time_basis": "verified",
+            "deleted_at": null
+          },
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090"
+          },
+          "error": null
+        }
+      },
+      "errors": [
+        {
+          "status": 401,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "LOGIN_REQUIRED",
+              "message": "LOGIN_REQUIRED",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 403,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "WISH_NOT_OWN",
+              "message": "WISH_NOT_OWN",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 400,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "INVALID_ARGUMENT",
+              "message": "INVALID_ARGUMENT",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        }
+      ],
+      "pagination": "不分页",
+      "notes": "wish text经ECMAScript trim后按Unicode码点<=500，不NFC、不静默截断；U+0000/lone surrogate拒绝。first_published_at等可信字段不能传入。",
+      "response_schema": {
+        "$ref": "#/components/schemas/WishResponse"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/me/wishes/{wish_id}",
+      "auth": "愿望主人",
+      "request": null,
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": {
+            "id": "91000000-0000-4000-8000-000000000001",
+            "status": "deleted",
+            "deleted_at": "2026-12-07T06:00:00.000Z",
+            "public_derivative_cleanup_required": false,
+            "public_derivative_cleanup": "complete"
+          },
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090"
+          },
+          "error": null
+        }
+      },
+      "errors": [
+        {
+          "status": 401,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "LOGIN_REQUIRED",
+              "message": "LOGIN_REQUIRED",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 403,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "WISH_NOT_OWN",
+              "message": "WISH_NOT_OWN",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        }
+      ],
+      "pagination": "不分页",
+      "notes": "DELETE语义从旧withdrawn改为不可恢复用户可见软删；重试ID/deleted_at保持，cleanup状态可改变；B原始照片保留。",
+      "response_schema": {
+        "$ref": "#/components/schemas/DeleteWishResponse"
+      },
+      "source": "synthetic contract example, not actual runtime result",
+      "variants": {
+        "cleanup_pending": {
+          "data": {
+            "id": "91000000-0000-4000-8000-000000000001",
+            "status": "deleted",
+            "deleted_at": "2026-12-07T06:00:00.000Z",
+            "public_derivative_cleanup_required": true,
+            "public_derivative_cleanup": "pending"
+          },
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090"
+          },
+          "error": null
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/regions",
+      "auth": "游客",
+      "request": {
+        "query": {
+          "parent": "cn/shandong/qingdao",
+          "level": "district",
+          "q": "市南",
+          "include_empty": "true",
+          "limit": 50
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": [
+            {
+              "region_code": "cn/shandong/qingdao/shinan",
+              "stable_id": "region:cn/shandong/qingdao/shinan",
+              "level": "district",
+              "parent_code": "cn/shandong/qingdao",
+              "display_name": "市南区",
+              "path": [
+                "global",
+                "cn",
+                "cn/shandong",
+                "cn/shandong/qingdao",
+                "cn/shandong/qingdao/shinan"
+              ],
+              "wish_count": 1
+            }
+          ],
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090",
+            "has_more": false,
+            "next_after": null
+          },
+          "error": null
+        }
+      },
+      "errors": [
+        {
+          "status": 400,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "INVALID_QUERY",
+              "message": "INVALID_QUERY",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        }
+      ],
+      "pagination": "请求 limit=1..100；after=上页meta.next_after；编码升序",
+      "notes": "parent只查询直接子节点；也可level=global/country/province/city/district。q最多80字符；无精确坐标。",
+      "response_schema": {
+        "$ref": "#/components/schemas/RegionsResponse"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/photos/prepare",
+      "auth": "真实回柬者，禁止自回柬",
+      "request": {
+        "json": {
+          "wish_id": "91000000-0000-4000-8000-000000000001",
+          "request_id": "91000000-0000-4000-8000-000000000005"
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": {
+            "photo": {
+              "id": "91000000-0000-4000-8000-000000000003",
+              "wish_id": "91000000-0000-4000-8000-000000000001",
+              "status": "pending",
+              "processing_status": "awaiting_upload",
+              "mime_type": "image/jpeg",
+              "byte_size": null,
+              "sha256": null,
+              "created_at": "2026-12-07T06:00:00.000Z",
+              "processed_at": null
+            }
+          },
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090"
+          },
+          "error": null
+        }
+      },
+      "errors": [
+        {
+          "status": 401,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "LOGIN_REQUIRED",
+              "message": "LOGIN_REQUIRED",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 403,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "SELF_REPLY_FORBIDDEN",
+              "message": "SELF_REPLY_FORBIDDEN",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 429,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "REPLY_TOO_FREQUENT",
+              "message": "REPLY_TOO_FREQUENT",
+              "request_id": "<server_request_uuid>",
+              "retryable": true
+            }
+          }
+        },
+        {
+          "status": 400,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "WISH_NOT_RECEIVING",
+              "message": "WISH_NOT_RECEIVING",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 502,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "UPSTREAM_UNAVAILABLE",
+              "request_id": "<server_request_uuid>",
+              "retryable": true
+            }
+          }
+        }
+      ],
+      "pagination": "不分页",
+      "notes": "当前兼容处理返回本人预留元数据，含内部上传路径。正式前端仅使用photo.id/status，不能将元数据公开，也不能绕过服务端上传；这不是公共照片API。",
+      "response_schema": {
+        "$ref": "#/components/schemas/PreparedResponse"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/photos/{photo_id}/upload",
+      "auth": "照片上传者",
+      "request": {
+        "content_type": "image/jpeg 或 image/png 或 image/webp",
+        "body_description": "真实选取文件的二进制，最大12MiB、40MP；非JSON/Base64"
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": {
+            "photo_id": "91000000-0000-4000-8000-000000000003",
+            "processed": true,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "bytes": 12345
+          },
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090"
+          },
+          "error": null
+        }
+      },
+      "errors": [
+        {
+          "status": 401,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "LOGIN_REQUIRED",
+              "message": "LOGIN_REQUIRED",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 415,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "INVALID_IMAGE",
+              "message": "INVALID_IMAGE",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 415,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "UNSUPPORTED_IMAGE",
+              "message": "UNSUPPORTED_IMAGE",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 413,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "FILE_TOO_LARGE",
+              "message": "FILE_TOO_LARGE",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 409,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "PHOTO_STORAGE_BYTES_MISMATCH",
+              "message": "PHOTO_STORAGE_BYTES_MISMATCH",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 503,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "PHOTO_PROCESSOR_NOT_READY",
+              "message": "PHOTO_PROCESSOR_NOT_READY",
+              "request_id": "<server_request_uuid>",
+              "retryable": true
+            }
+          }
+        },
+        {
+          "status": 502,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "UPSTREAM_UNAVAILABLE",
+              "request_id": "<server_request_uuid>",
+              "retryable": true
+            }
+          }
+        }
+      ],
+      "pagination": "不分页",
+      "notes": "正常输出JPEG ≤600KiB；须等待processed=true才允许绑定回柬。",
+      "response_schema": {
+        "$ref": "#/components/schemas/ProcessedResponse"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/photos/{photo_id}",
+      "auth": "照片上传者或原愿望主人",
+      "request": null,
+      "response": {
+        "status": 200,
+        "content_type": "image/jpeg",
+        "body_description": "经过可信服务端处理的 JPEG 二进制；不是 JSON；成功后使用 Blob / createImageBitmap 解码；禁止交付私人字节",
+        "binary_note": "JPEG binary, not JSON; do not embed private bytes in this file."
+      },
+      "errors": [
+        {
+          "status": 401,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "LOGIN_REQUIRED",
+              "message": "LOGIN_REQUIRED",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 404,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "PHOTO_NOT_FOUND",
+              "message": "PHOTO_NOT_FOUND",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 502,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "UPSTREAM_UNAVAILABLE",
+              "request_id": "<server_request_uuid>",
+              "retryable": true
+            }
+          }
+        }
+      ],
+      "pagination": "不分页",
+      "notes": "Authorization通过fetch传入；Blob对象URL在关闭/退出/换号时revoke。",
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/photos/{photo_id}",
+      "auth": "照片上传者且照片尚未绑定",
+      "request": null,
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": {
+            "removed": true
+          },
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090"
+          },
+          "error": null
+        }
+      },
+      "errors": [
+        {
+          "status": 401,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "LOGIN_REQUIRED",
+              "message": "LOGIN_REQUIRED",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 403,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "PHOTO_BOUND_OR_NOT_OWN",
+              "message": "PHOTO_BOUND_OR_NOT_OWN",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 400,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "STORAGE_DELETE_REQUIRED",
+              "message": "STORAGE_DELETE_REQUIRED",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 502,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "UPSTREAM_UNAVAILABLE",
+              "request_id": "<server_request_uuid>",
+              "retryable": true
+            }
+          }
+        }
+      ],
+      "pagination": "不分页",
+      "notes": "先标删除，再删除Storage，再确认清除预留；可重试；不删除已绑定照片。",
+      "response_schema": {
+        "$ref": "#/components/schemas/RemovedResponse"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/photos/pending",
+      "auth": "真实登录",
+      "request": {
+        "query": {
+          "limit": 20
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": [
+            {
+              "id": "91000000-0000-4000-8000-000000000003",
+              "status": "pending",
+              "processing_status": "awaiting_upload",
+              "created_at": "2026-12-07T06:00:00.000Z"
+            }
+          ],
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090",
+            "has_more": false,
+            "next_cursor": null
+          },
+          "error": null
+        }
+      },
+      "errors": [
+        {
+          "status": 401,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "LOGIN_REQUIRED",
+              "message": "LOGIN_REQUIRED",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 400,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "INVALID_CURSOR",
+              "message": "INVALID_CURSOR",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 502,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "UPSTREAM_UNAVAILABLE",
+              "request_id": "<server_request_uuid>",
+              "retryable": true
+            }
+          }
+        }
+      ],
+      "pagination": "请求 limit=1..50；使用上次 meta.next_cursor 原样续取；created_at,id 倒序",
+      "notes": "只列本人pending/deleting或父愿望已不存在的待清理照片；空态data=[]。",
+      "response_schema": {
+        "$ref": "#/components/schemas/PendingResponse"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/replies",
+      "auth": "真实回柬者",
+      "request": {
+        "json": {
+          "wish_id": "91000000-0000-4000-8000-000000000001",
+          "photo_id": "91000000-0000-4000-8000-000000000003",
+          "request_id": "91000000-0000-4000-8000-000000000005",
+          "text": "",
+          "taken_on": "2026-12-02",
+          "visibility": "private"
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": {
+            "id": "91000000-0000-4000-8000-000000000002",
+            "wish_id": "91000000-0000-4000-8000-000000000001",
+            "text": "",
+            "taken_on": "2026-12-07",
+            "photo_id": "91000000-0000-4000-8000-000000000003",
+            "created_at": "2026-12-07T06:00:00.000Z",
+            "display_title": "照片回柬",
+            "display_excerpt": "",
+            "anonymous_author_label": "一位路过的陌生人",
+            "photo_visibility": "private",
+            "legacy_test": false
+          },
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090"
+          },
+          "error": null
+        }
+      },
+      "errors": [
+        {
+          "status": 401,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "LOGIN_REQUIRED",
+              "message": "LOGIN_REQUIRED",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 403,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "SELF_REPLY_FORBIDDEN",
+              "message": "SELF_REPLY_FORBIDDEN",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 429,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "REPLY_TOO_FREQUENT",
+              "message": "REPLY_TOO_FREQUENT",
+              "request_id": "<server_request_uuid>",
+              "retryable": true
+            }
+          }
+        },
+        {
+          "status": 400,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "WISH_NOT_RECEIVING",
+              "message": "WISH_NOT_RECEIVING",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 400,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "REPLY_LIMIT_REACHED",
+              "message": "REPLY_LIMIT_REACHED",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 400,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "PHOTO_PROCESSING_UNVERIFIED",
+              "message": "PHOTO_PROCESSING_UNVERIFIED",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 409,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "REQUEST_CONFLICT",
+              "message": "REQUEST_CONFLICT",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 502,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "UPSTREAM_UNAVAILABLE",
+              "request_id": "<server_request_uuid>",
+              "retryable": true
+            }
+          }
+        }
+      ],
+      "pagination": "不分页",
+      "notes": "相同成功request_id返回原回柬，同键不同内容409 REQUEST_CONFLICT。返回真实回柬ID，排除author_id/idempotency_key。",
+      "response_schema": {
+        "$ref": "#/components/schemas/CreatedReplyResponse"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/replies",
+      "auth": "真实参与者",
+      "request": {
+        "query": {
+          "wish": "91000000-0000-4000-8000-000000000001",
+          "limit": 20
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": [
+            {
+              "id": "91000000-0000-4000-8000-000000000002",
+              "wish_id": "91000000-0000-4000-8000-000000000001",
+              "text": "",
+              "taken_on": "2026-12-07",
+              "photo_id": "91000000-0000-4000-8000-000000000003",
+              "created_at": "2026-12-07T06:00:00.000Z",
+              "display_title": "照片回柬",
+              "display_excerpt": "",
+              "anonymous_author_label": "一位路过的陌生人",
+              "photo_visibility": "private",
+              "is_recipient": true,
+              "wish_deleted": false,
+              "wish_status": "published",
+              "wish_text": "示例：想看看青岛今天的天空"
+            }
+          ],
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090",
+            "has_more": false,
+            "next_cursor": null
+          },
+          "error": null
+        }
+      },
+      "errors": [
+        {
+          "status": 401,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "LOGIN_REQUIRED",
+              "message": "LOGIN_REQUIRED",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 400,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "INVALID_QUERY",
+              "message": "INVALID_QUERY",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 400,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "INVALID_CURSOR",
+              "message": "INVALID_CURSOR",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 502,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "UPSTREAM_UNAVAILABLE",
+              "message": "UPSTREAM_UNAVAILABLE",
+              "request_id": "<server_request_uuid>",
+              "retryable": true
+            }
+          }
+        }
+      ],
+      "pagination": "请求 limit=1..50；使用上次 meta.next_cursor 原样续取；created_at,id 倒序",
+      "notes": "无权查看父愿望回柬时为空列表；legacy排除。",
+      "response_schema": {
+        "$ref": "#/components/schemas/PrivateRepliesResponse"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/replies/{reply_id}",
+      "auth": "真实双方",
+      "request": null,
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": {
+            "id": "91000000-0000-4000-8000-000000000002",
+            "wish_id": "91000000-0000-4000-8000-000000000001",
+            "text": "",
+            "taken_on": "2026-12-07",
+            "photo_id": "91000000-0000-4000-8000-000000000003",
+            "created_at": "2026-12-07T06:00:00.000Z",
+            "display_title": "照片回柬",
+            "display_excerpt": "",
+            "anonymous_author_label": "一位路过的陌生人",
+            "wish_text": "示例：想看看青岛今天的天空",
+            "wish_deleted": false,
+            "wish_status": "published",
+            "region_code": "cn/shandong/qingdao/shinan",
+            "is_recipient": true,
+            "read_at": null
+          },
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090"
+          },
+          "error": null
+        }
+      },
+      "errors": [
+        {
+          "status": 401,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "LOGIN_REQUIRED",
+              "message": "LOGIN_REQUIRED",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 404,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "MAILBOX_REPLY_NOT_FOUND",
+              "message": "MAILBOX_REPLY_NOT_FOUND",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        }
+      ],
+      "pagination": "不分页",
+      "notes": "等同信箱详情；不会仅因GET而标已读。发送者响应不含read_at。",
+      "response_schema": {
+        "$ref": "#/components/schemas/DetailResponse"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/replies/{reply_id}/visibility",
+      "auth": "回柬者",
+      "request": {
+        "json": {
+          "visibility": "public_authorized"
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": {
+            "reply_id": "91000000-0000-4000-8000-000000000002",
+            "visibility": "private"
+          },
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090"
+          },
+          "error": null
+        }
+      },
+      "errors": [
+        {
+          "status": 401,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "LOGIN_REQUIRED",
+              "message": "LOGIN_REQUIRED",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 403,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "REPLY_NOT_OWN",
+              "message": "REPLY_NOT_OWN",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 400,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "INVALID_VISIBILITY",
+              "message": "INVALID_VISIBILITY",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        }
+      ],
+      "pagination": "不分页",
+      "notes": "只改意向不直接公开。改private立即撤销已有有效公开资格，但衍生对象可后续DELETE publication清理。",
+      "response_schema": {
+        "$ref": "#/components/schemas/VisibilityResponse"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/replies/{reply_id}/publication",
+      "auth": "回柬者且明确确认公开权利",
+      "request": {
+        "json": {
+          "request_id": "91000000-0000-4000-8000-000000000005",
+          "people_policy": "no_people",
+          "rights_confirmed": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": {
+            "publication_id": "91000000-0000-4000-8000-000000000004",
+            "state": "published",
+            "published_at": "2026-12-07T06:00:00.000Z"
+          },
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090"
+          },
+          "error": null
+        }
+      },
+      "errors": [
+        {
+          "status": 401,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "LOGIN_REQUIRED",
+              "message": "LOGIN_REQUIRED",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 403,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "REPLY_NOT_OWN",
+              "message": "REPLY_NOT_OWN",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 400,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "PUBLIC_CONSENT_REQUIRED",
+              "message": "PUBLIC_CONSENT_REQUIRED",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 409,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "PUBLICATION_ALREADY_EXISTS",
+              "message": "PUBLICATION_ALREADY_EXISTS",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 429,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "PUBLIC_PROCESSOR_BUSY",
+              "message": "PUBLIC_PROCESSOR_BUSY",
+              "request_id": "<server_request_uuid>",
+              "retryable": true
+            }
+          }
+        },
+        {
+          "http": 422,
+          "code": "PUBLIC_PRIVACY_UNSAFE",
+          "retryable": false,
+          "meaning": "拒绝公开并恢复private，不能降级原图或旧遮蔽"
+        }
+      ],
+      "pagination": "不分页",
+      "notes": "先标public_authorized，再逐次确认no_people/consented/blur_all；可信二次处理、上传回读、HMAC才发布；旧历史授权不自动转公开。",
+      "response_schema": {
+        "$ref": "#/components/schemas/PublishedResponse"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/replies/{reply_id}/publication",
+      "auth": "回柬者",
+      "request": null,
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": {
+            "publication_id": "91000000-0000-4000-8000-000000000004",
+            "state": "published",
+            "people_policy": "no_people",
+            "published_at": "2026-12-07T06:00:00.000Z"
+          },
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090"
+          },
+          "error": null
+        }
+      },
+      "errors": [
+        {
+          "status": 401,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "LOGIN_REQUIRED",
+              "message": "LOGIN_REQUIRED",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 403,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "REPLY_NOT_OWN",
+              "message": "REPLY_NOT_OWN",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        }
+      ],
+      "pagination": "不分页",
+      "notes": "从未申请过返回data:null；可返回pending/published/revoked。",
+      "response_schema": {
+        "$ref": "#/components/schemas/OwnPublicationResponse"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/replies/{reply_id}/publication",
+      "auth": "回柬者",
+      "request": null,
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": {
+            "publication_id": "91000000-0000-4000-8000-000000000004",
+            "state": "revoked",
+            "storage_cleanup": true
+          },
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090"
+          },
+          "error": null
+        }
+      },
+      "errors": [
+        {
+          "status": 401,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "LOGIN_REQUIRED",
+              "message": "LOGIN_REQUIRED",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 403,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "REPLY_NOT_OWN",
+              "message": "REPLY_NOT_OWN",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        }
+      ],
+      "pagination": "不分页",
+      "notes": "先撤销读取资格，再删除衍生文件。storage_cleanup=false需重试；从未发布返回{state:not_published,storage_cleanup:true}。",
+      "response_schema": {
+        "$ref": "#/components/schemas/RevokedResponse"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/public-replies",
+      "auth": "游客",
+      "request": {
+        "query": {
+          "region": "cn/shandong",
+          "wish": "91000000-0000-4000-8000-000000000001",
+          "limit": 20
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": [
+            {
+              "id": "91000000-0000-4000-8000-000000000004",
+              "wish_id": "91000000-0000-4000-8000-000000000001",
+              "text": "",
+              "taken_on": "2026-12-07",
+              "region_code": "cn/shandong/qingdao/shinan",
+              "created_at": "2026-12-07T06:00:00.000Z",
+              "photo_url": "/api/v1/public-replies/91000000-0000-4000-8000-000000000004/photo",
+              "display_title": "照片回柬",
+              "display_excerpt": "",
+              "anonymous_author_label": "一位路过的陌生人"
+            }
+          ],
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090",
+            "has_more": false,
+            "next_cursor": null,
+            "total_count": 1
+          },
+          "error": null
+        }
+      },
+      "errors": [
+        {
+          "status": 400,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "INVALID_QUERY",
+              "message": "INVALID_QUERY",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 400,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "INVALID_CURSOR",
+              "message": "INVALID_CURSOR",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        }
+      ],
+      "pagination": "不透明cursor；total_count为region/wish过滤全集，不受cursor影响",
+      "notes": "id是publication_id；绝不返回原reply_id/用户ID/private photo_id/原图路径。只列显式新授权且父愿望仍可发现的内容。",
+      "response_schema": {
+        "$ref": "#/components/schemas/PublicRepliesResponse"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/public-replies/{publication_id}/photo",
+      "auth": "游客",
+      "request": null,
+      "response": {
+        "status": 200,
+        "content_type": "image/jpeg",
+        "body_description": "经过可信服务端处理的 JPEG 二进制；不是 JSON；成功后使用 Blob / createImageBitmap 解码；禁止交付私人字节",
+        "binary_note": "JPEG binary, not JSON; do not embed private bytes in this file."
+      },
+      "errors": [
+        {
+          "status": 404,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "PUBLICATION_NOT_PUBLIC",
+              "message": "PUBLICATION_NOT_PUBLIC",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 404,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "PUBLIC_MEDIA_UNAVAILABLE",
+              "message": "PUBLIC_MEDIA_UNAVAILABLE",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        }
+      ],
+      "pagination": "不分页",
+      "notes": "只读可信衍生图；Storage桶仍私有。撤销/未授权/不可发现父愿望均不可下载。",
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mailbox",
+      "auth": "真实登录",
+      "request": {
+        "query": {
+          "tab": "received",
+          "unread_only": "true",
+          "limit": 10
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": [
+            {
+              "id": "91000000-0000-4000-8000-000000000002",
+              "wish_id": "91000000-0000-4000-8000-000000000001",
+              "text": "",
+              "taken_on": "2026-12-07",
+              "photo_id": "91000000-0000-4000-8000-000000000003",
+              "created_at": "2026-12-07T06:00:00.000Z",
+              "display_title": "照片回柬",
+              "display_excerpt": "",
+              "anonymous_author_label": "一位路过的陌生人",
+              "wish_text": "示例：想看看青岛今天的天空",
+              "wish_deleted": false,
+              "wish_status": "published",
+              "region_code": "cn/shandong/qingdao/shinan",
+              "read_at": null
+            }
+          ],
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090",
+            "has_more": false,
+            "next_cursor": null,
+            "total_count": 1,
+            "unread_count": 1
+          },
+          "error": null
+        }
+      },
+      "errors": [
+        {
+          "status": 401,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "LOGIN_REQUIRED",
+              "message": "LOGIN_REQUIRED",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 400,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "INVALID_MAILBOX_QUERY",
+              "message": "INVALID_MAILBOX_QUERY",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 400,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "INVALID_MAILBOX_CURSOR",
+              "message": "INVALID_MAILBOX_CURSOR",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        }
+      ],
+      "pagination": "按sent_at/id倒序的不透明游标，total_count为筛选全集；旧sent游标清空",
+      "notes": "sent按sent_at,id倒序；升级清空旧sent cursor。received支持wish/unread_only，total_count不随cursor缩小，replied不含read_at。",
+      "response_schema": {
+        "$ref": "#/components/schemas/MailboxResponse"
+      },
+      "source": "synthetic contract example, not actual runtime result",
+      "variants": {
+        "sent": {
+          "data": [
+            {
+              "id": "91000000-0000-4000-8000-000000000001",
+              "text": "示例：想看看青岛今天的天空",
+              "region_code": "cn/shandong/qingdao/shinan",
+              "status": "published",
+              "created_at": "2026-12-07T06:00:00.000Z",
+              "first_published_at": "2026-12-07T06:00:00.000Z",
+              "receive_started_at": "2026-12-07T06:00:00.000Z",
+              "publication_time_basis": "verified",
+              "expires_at": "2027-01-06T06:00:00.000Z",
+              "discovery_state": "open",
+              "can_receive_replies": true,
+              "public_reply_count": 0,
+              "sent_at": "2026-12-07T06:00:00.000Z",
+              "reply_count": 1,
+              "unread_count": 1
+            }
+          ],
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090",
+            "has_more": false,
+            "next_cursor": null,
+            "total_count": 1,
+            "unread_count": 1
+          },
+          "error": null
+        },
+        "received_empty": {
+          "data": [],
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090",
+            "has_more": false,
+            "next_cursor": null,
+            "total_count": 0,
+            "unread_count": 0
+          },
+          "error": null
+        },
+        "replied_parent_deleted": {
+          "data": [
+            {
+              "id": "91000000-0000-4000-8000-000000000002",
+              "wish_id": "91000000-0000-4000-8000-000000000001",
+              "text": "",
+              "taken_on": "2026-12-07",
+              "photo_id": "91000000-0000-4000-8000-000000000003",
+              "created_at": "2026-12-07T06:00:00.000Z",
+              "display_title": "照片回柬",
+              "display_excerpt": "",
+              "anonymous_author_label": "一位路过的陌生人",
+              "wish_text": null,
+              "wish_deleted": true,
+              "wish_status": "deleted",
+              "region_code": "cn/shandong/qingdao/shinan"
+            }
+          ],
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090",
+            "has_more": false,
+            "next_cursor": null,
+            "total_count": 1,
+            "unread_count": 0
+          },
+          "error": null
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mailbox/summary",
+      "auth": "真实登录",
+      "request": null,
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": {
+            "unread_count": 1,
+            "unread_reply_count": 1,
+            "unread_sender_count": 1,
+            "latest_unread_reply_id": "91000000-0000-4000-8000-000000000002",
+            "sent_count": 1,
+            "received_count": 1,
+            "replied_count": 0
+          },
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090"
+          },
+          "error": null
+        }
+      },
+      "errors": [
+        {
+          "status": 401,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "LOGIN_REQUIRED",
+              "message": "LOGIN_REQUIRED",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        }
+      ],
+      "pagination": "不分页",
+      "notes": "服务器计算，不依赖localStorage未读缓存。",
+      "response_schema": {
+        "$ref": "#/components/schemas/SummaryResponse"
+      },
+      "source": "synthetic contract example, not actual runtime result",
+      "variants": {
+        "empty": {
+          "data": {
+            "unread_count": 0,
+            "unread_reply_count": 0,
+            "unread_sender_count": 0,
+            "latest_unread_reply_id": null,
+            "sent_count": 0,
+            "received_count": 0,
+            "replied_count": 0
+          },
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090"
+          },
+          "error": null
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mailbox/replies/{reply_id}",
+      "auth": "真实双方",
+      "request": null,
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": {
+            "id": "91000000-0000-4000-8000-000000000002",
+            "wish_id": "91000000-0000-4000-8000-000000000001",
+            "text": "",
+            "taken_on": "2026-12-07",
+            "photo_id": "91000000-0000-4000-8000-000000000003",
+            "created_at": "2026-12-07T06:00:00.000Z",
+            "display_title": "照片回柬",
+            "display_excerpt": "",
+            "anonymous_author_label": "一位路过的陌生人",
+            "wish_text": "示例：想看看青岛今天的天空",
+            "wish_deleted": false,
+            "wish_status": "published",
+            "region_code": "cn/shandong/qingdao/shinan",
+            "is_recipient": true,
+            "read_at": null
+          },
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090"
+          },
+          "error": null
+        }
+      },
+      "errors": [
+        {
+          "status": 401,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "LOGIN_REQUIRED",
+              "message": "LOGIN_REQUIRED",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 404,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "MAILBOX_REPLY_NOT_FOUND",
+              "message": "MAILBOX_REPLY_NOT_FOUND",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        }
+      ],
+      "pagination": "不分页",
+      "notes": "is_recipient=false时不返回read_at。只查详情不标已读。",
+      "response_schema": {
+        "$ref": "#/components/schemas/DetailResponse"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/mailbox/replies/{reply_id}/read",
+      "auth": "仅愿望主人（收件人）",
+      "request": {
+        "json": {}
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": {
+            "reply_id": "91000000-0000-4000-8000-000000000002",
+            "read_at": "2026-12-07T06:00:00.000Z",
+            "unread_count": 0
+          },
+          "meta": {
+            "api_version": "1",
+            "request_id": "91000000-0000-4000-8000-000000000090"
+          },
+          "error": null
+        }
+      },
+      "errors": [
+        {
+          "status": 401,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "LOGIN_REQUIRED",
+              "message": "LOGIN_REQUIRED",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 403,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "MAILBOX_READ_FORBIDDEN",
+              "message": "MAILBOX_READ_FORBIDDEN",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        },
+        {
+          "status": 400,
+          "body": {
+            "data": null,
+            "meta": {
+              "api_version": "1",
+              "request_id": "<server_request_uuid>"
+            },
+            "error": {
+              "code": "INVALID_MAILBOX_BODY",
+              "message": "INVALID_MAILBOX_BODY",
+              "request_id": "<server_request_uuid>",
+              "retryable": false
+            }
+          }
+        }
+      ],
+      "pagination": "不分页",
+      "notes": "应在照片成功读取和解码后调用；重复调用保留首个read_at；发送者不可代标。",
+      "response_schema": {
+        "$ref": "#/components/schemas/ReadResponse"
+      },
+      "source": "synthetic contract example, not actual runtime result"
+    }
+  ],
+  "privacy_revision": "2026-12-07 v2: blur_all is strict uniform full-frame cover; unsafe input returns422 PUBLIC_PRIVACY_UNSAFE and restores private. Existing V1 shape is retained; full Figma coverage/freeze is not accepted.",
+  "compatibility_revision": "Task04.6: DELETE now soft-deletes irreversibly; sent sorting uses sent_at; clear old sent cursors. Unicode wish500/reply1000, true counts and unread sender count added. Default logout local; safe photo prepare DTO omits internal paths/IDs."
+}

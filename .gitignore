@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+coverage/
+*.tsbuildinfo
+sites/public-preview/
+
+# Real-user local E2E sessions: never commit or package
+.local-private/
+**/*.auth-state.json
+**/playwright/.auth/
