@@ -1,0 +1,15 @@
+begin;
+-- Isolated non-login SQL identity C, removed with only its own fixtures at teardown.
+insert into auth.users(id,phone,phone_confirmed_at,role,aud,created_at,updated_at)values('04712000-0000-4000-8000-000000000003','TEST_ONLY_R1_CONCURRENCY_C_NOT_A_PHONE',now(),'authenticated','authenticated',now(),now());
+insert into auth.sessions(id,user_id,created_at,updated_at)values('04712100-0000-4000-8000-000000000003','04712000-0000-4000-8000-000000000003',now(),now());
+select set_config('request.jwt.claims','{"sub":"e40975cd-c2cc-4a21-8c39-6768638291a0","role":"authenticated","is_anonymous":false}',true);
+insert into public.wishes(id,owner_id,text,region_code,status,idempotency_key,reply_limit,receive_days)select ('04713000-0000-4000-8000-'||lpad(i::text,12,'0'))::uuid,'e40975cd-c2cc-4a21-8c39-6768638291a0','TEST_ONLY R1 concurrency fixture '||i,'cn/shandong/qingdao/shinan','published',gen_random_uuid(),case when i=1 then 5 else 20 end,90 from generate_series(1,5)i;
+set local session_replication_role=replica;
+update public.wishes set created_at=statement_timestamp()-interval'61 days',updated_at=statement_timestamp()-interval'60 days',first_published_at=statement_timestamp()-interval'60 days',receive_started_at=statement_timestamp()-interval'60 days',expires_at=statement_timestamp()+interval'30 days'where id='04713000-0000-4000-8000-000000000001';
+set local session_replication_role=origin;
+insert into public.photos(id,uploader_id,wish_id,object_path,request_id,status,processing_status,sha256,byte_size,processed_at)select('04714000-0000-4000-8000-'||lpad(i::text,12,'0'))::uuid,'04712000-0000-4000-8000-000000000003','04713000-0000-4000-8000-000000000001','TEST_ONLY/R1/seed-'||i||'.jpg',gen_random_uuid(),'attached','verified',repeat('a',64),100,clock_timestamp()from generate_series(1,4)i;
+insert into public.replies(id,wish_id,author_id,text,taken_on,photo_id,photo_visibility,idempotency_key,created_at)select('04715000-0000-4000-8000-'||lpad(i::text,12,'0'))::uuid,'04713000-0000-4000-8000-000000000001','04712000-0000-4000-8000-000000000003','TEST_ONLY R1 historical capacity metadata fixture',current_date,('04714000-0000-4000-8000-'||lpad(i::text,12,'0'))::uuid,'private',gen_random_uuid(),clock_timestamp()-i*interval'8 days' from generate_series(1,4)i;
+insert into storage.objects(id,bucket_id,name,metadata)values('04716000-0000-4000-8000-000000000005','task03-reply-photos','TEST_ONLY/R1/competitor-c.jpg','{"mimetype":"image/jpeg","size":100}');
+insert into public.photos(id,uploader_id,wish_id,object_path,request_id,status,processing_status,sha256,byte_size,processed_at,verified_object_id)values('04714000-0000-4000-8000-000000000005','04712000-0000-4000-8000-000000000003','04713000-0000-4000-8000-000000000001','TEST_ONLY/R1/competitor-c.jpg',gen_random_uuid(),'pending','verified',repeat('a',64),100,clock_timestamp(),'04716000-0000-4000-8000-000000000005');
+select jsonb_build_object('test_parents',5,'committed_SQL_identity','synthetic C; NOT a real phone account','capacity_replies',4,'metadata_only_C_photo','not a real uploaded file') fixture_scope;
+commit;
