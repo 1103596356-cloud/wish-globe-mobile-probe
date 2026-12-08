@@ -1,6 +1,20 @@
 # 某刻 MOWINK｜正式前端 API 接口文档 V1.0
 
-规则冻结日期：2026-12-08。契约版本1.0.0，OpenAPI 3.1；运行结果以《任务04.6_最终验收报告.md》和本轮HTTP证据为准。本文可用于接口独立验收，不代表已接入正式Figma界面或达到公开上线标准。
+## 任务04.6-R1修订（2026-12-08，等待独立验收）
+
+本轮不宣称API最终冻结获批。新建仅draft/published；从未寄出draft不能withdrawn；published/withdrawn不能draft。删除只经DELETE，deleted不可恢复且重复删除幂等。paused/expired/full只由服务器计算。转换矩阵和本轮结果见《任务04.6-R1_状态转换矩阵与实测结果.md》。
+
+withdrawn→published保持既有合法恢复行为：必须有原接收起算锚点，保留first/receive锚点，仍受暂停、期限、数量和现有授权限制；不新增“绕过到期/满额”的恢复权限。历史legacy_created_at仍是兼容依据，不把它声称为核验过的真实首发。若产品以后要永久禁止撤回恢复，需要另行确认，本轮未作该改变。
+
+已有回柬的愿望，主人仍可修改非空正文和目录内模糊地区（保持既有权限）；回柬仍关联同一wish_id，列表/信箱/公开回柬按当前愿望正文和地区展示，聚合同步变更，原照片/日期/回柬文字和作者不改。没有新增历史正文/目标地区快照；不能向前端宣称历史目标不变。
+
+HTTP：有效字段的PATCH先核验资源归属/已删除状态，再校验目标和执行锁内转换；deleted返回410 WISH_DELETED。owner_id等禁止字段仍立即400 INVALID_ARGUMENT，不送数据库写入。非法状态转换400 INVALID_STATUS_TRANSITION；新建withdrawn/deleted/派生状态均拒绝。
+
+测试页保存/管理期间互斥，载入和列表带身份/请求版本；超时结果不确定时保留原请求键，禁止开始新愿望直到核对重试；登出和换号立即清理，迟到响应不能覆盖当前身份或编辑对象。
+
+
+
+R1候选规则日期：2026-12-08。契约版本1.0.1，OpenAPI 3.1；运行结果以《任务04.6_最终验收报告.md》和本轮HTTP证据为准。本文可用于接口独立验收，不代表已接入正式Figma界面或达到公开上线标准。
 
 ## 1. 唯一入口与认证
 
@@ -431,7 +445,7 @@ Safe DTO; no owner_id/idempotency_key. Ordinary lists exclude deleted.
 | text | 是 | WishWriteText |  |
 | region_code | 是 | LeafRegion |  |
 | request_id | 是 | UUID |  |
-| status | 否 | "draft" / "published" / "withdrawn" |  |
+| status | 否 | "draft" / "published" |  |
 | reply_limit | 否 | null / 5 / 20 |  |
 | receive_days | 否 | null / 30 / 90 |  |
 

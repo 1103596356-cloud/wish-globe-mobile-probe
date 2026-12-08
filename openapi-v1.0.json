@@ -3,8 +3,8 @@
   "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
   "info": {
     "title": "某刻 MOWINK MVP API",
-    "version": "1.0.0",
-    "description": "任务04.6前端契约；不等于执行证据/生产公开上线。Auth为原生JSON，图片为二进制例外。"
+    "version": "1.0.1",
+    "description": "Task04.6-R1状态机修复候选；等待独立验收，不是已批准最终冻结或公开上线声明。"
   },
   "servers": [
     {
@@ -1995,7 +1995,7 @@
       "get": {
         "operationId": "getOwnWish",
         "summary": "本人未删管理详情；已删除410",
-        "description": "本人未删管理详情；已删除410",
+        "description": "本人未删管理详情；已删除410 R1 source-aware transition matrix in x-wish-state-machine; deletion only by DELETE; no published-to-draft conversion.",
         "security": [
           {
             "BearerAuth": []
@@ -2199,7 +2199,7 @@
       "patch": {
         "operationId": "patchOwnWish",
         "summary": "本人白名单部分更新，不能改身份/时间/恢复deleted",
-        "description": "本人白名单部分更新，不能改身份/时间/恢复deleted",
+        "description": "本人白名单部分更新，不能改身份/时间/恢复deleted R1 source-aware transition matrix in x-wish-state-machine; deletion only by DELETE; no published-to-draft conversion.",
         "security": [
           {
             "BearerAuth": []
@@ -2413,7 +2413,7 @@
       "delete": {
         "operationId": "deleteOwnWish",
         "summary": "不可恢复用户可见软删，保留B自有内容，非withdrawn",
-        "description": "不可恢复用户可见软删，保留B自有内容，非withdrawn",
+        "description": "不可恢复用户可见软删，保留B自有内容，非withdrawn R1 source-aware transition matrix in x-wish-state-machine; deletion only by DELETE; no published-to-draft conversion.",
         "security": [
           {
             "BearerAuth": []
@@ -6808,8 +6808,7 @@
           "status": {
             "enum": [
               "draft",
-              "published",
-              "withdrawn"
+              "published"
             ],
             "default": "published"
           },
@@ -8800,5 +8799,51 @@
     "default_photo_visibility": "private",
     "delete_retention": "B retains own reply/photo; original wish body hidden",
     "sms_auto_retry": false
+  },
+  "x-wish-state-machine": {
+    "persisted": [
+      "draft",
+      "published",
+      "withdrawn",
+      "deleted"
+    ],
+    "derived": [
+      "draft",
+      "open",
+      "paused",
+      "expired",
+      "full",
+      "withdrawn",
+      "deleted"
+    ],
+    "transitions": {
+      "draft": [
+        "draft",
+        "published",
+        "deleted"
+      ],
+      "published": [
+        "published",
+        "withdrawn",
+        "deleted"
+      ],
+      "withdrawn": [
+        "published",
+        "withdrawn",
+        "deleted"
+      ],
+      "deleted": [
+        "deleted"
+      ]
+    },
+    "conditions": [
+      "New only draft or published",
+      "Every deletion through DELETE endpoint",
+      "withdrawn restore preserves existing publication anchor; must have publication history",
+      "paused expired full are server-derived, cannot be persisted",
+      "Invalid transitions: HTTP400 INVALID_STATUS_TRANSITION; deleted resources HTTP410 WISH_DELETED",
+      "PATCH checks owned resource/deleted state before validating the state payload; mutation RPC rechecks under row lock"
+    ],
+    "existing_reply_edit_rule": "Owner can still edit nonblank wish text and known broad region; existing replies use wish ID and current wish metadata; no historical snapshot added"
   }
 }

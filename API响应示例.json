@@ -1,14 +1,14 @@
 {
   "title": "《某刻 MOWINK》API V1.0逐接口请求与响应示例",
-  "version": "1.0.0",
-  "source_review_date": "2026-12-07",
+  "version": "1.0.1",
+  "source_review_date": "2026-12-08",
   "base_url": "https://wish-globe-public-read.onrender.com",
   "scope": "32个纯合成契约示例，不是实际HTTP/手机/身份测试证据。所有UUID为占位，不含真实手机号、验证码、access/refresh token。",
   "placeholders": "91000000系列UUID均为合成占位示例；角括号内容为说明，禁止原样作为凭证调用；所有/api/v1路径可代理为正式前端同域路径。",
   "response_envelope_exceptions": [
-    "Auth为Supabase原生结构；有些成功无正文，如logout 204",
+    "Auth保留Supabase原生结构，logout204无正文",
     "图片为JPEG二进制",
-    "外围Origin/限流错误可能没有request_id"
+    "业务Origin/限流错误也含request_id和retryable；基础设施冷启动HTML由客户端单独识别"
   ],
   "endpoints": [
     {
@@ -2519,5 +2519,17 @@
     }
   ],
   "privacy_revision": "2026-12-07 v2: blur_all is strict uniform full-frame cover; unsafe input returns422 PUBLIC_PRIVACY_UNSAFE and restores private. Existing V1 shape is retained; full Figma coverage/freeze is not accepted.",
-  "compatibility_revision": "Task04.6: DELETE now soft-deletes irreversibly; sent sorting uses sent_at; clear old sent cursors. Unicode wish500/reply1000, true counts and unread sender count added. Default logout local; safe photo prepare DTO omits internal paths/IDs."
+  "compatibility_revision": "Task04.6: DELETE now soft-deletes irreversibly; sent sorting uses sent_at; clear old sent cursors. Unicode wish500/reply1000, true counts and unread sender count added. Default logout local; safe photo prepare DTO omits internal paths/IDs. Task04.6-R1 candidate: new draft/published only; never-sent draft cannot withdraw; sent cannot return draft; controlled DELETE and source/history guards; final API freeze not yet approved.",
+  "state_error_examples": {
+    "invalid_transition": {
+      "http_status": 400,
+      "error_code": "INVALID_STATUS_TRANSITION",
+      "retryable": false
+    },
+    "deleted_resource": {
+      "http_status": 410,
+      "error_code": "WISH_DELETED",
+      "retryable": false
+    }
+  }
 }
