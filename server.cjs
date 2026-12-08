@@ -1,6 +1,6 @@
 'use strict';
 // Existing anonymous wishes route is unchanged. Task03 adds caller-JWT routes only.
-const http=require('node:http');const fs=require('node:fs');const path=require('node:path');
+const crypto=require('node:crypto');const http=require('node:http');const fs=require('node:fs');const path=require('node:path');
 const replies=require('./lib/replies.cjs');
 const smsRelay=require('./lib/sms-relay.cjs');
 const mailbox=require('./lib/mailbox.cjs');
@@ -12,7 +12,7 @@ if(!Number.isInteger(port)||port<1||port>65535)throw new Error('Invalid PORT');
 const files=new Map([['/health.html',['health.html','text/html; charset=utf-8']],['/public.js',['public.js','application/javascript; charset=utf-8']],['/wish-regions.js',['wish-regions.js','application/javascript; charset=utf-8']]]);
 const rates=new Map();
 function rate(req,group,limit){const key=group+':'+(req.socket.remoteAddress||'unknown');const now=Date.now();let v=rates.get(key);if(!v||v.until<now){v={n:0,until:now+60000};rates.set(key,v);}if(rates.size>5000)for(const [k,v] of rates)if(v.until<now)rates.delete(k);return ++v.n<=limit;}
-for(const f of ['replies.html','replies.js','reply-auth.js','mailbox.html','mailbox.js','mailbox.css'])files.set('/'+f,[f,f.endsWith('.html')?'text/html; charset=utf-8':f.endsWith('.css')?'text/css; charset=utf-8':'application/javascript; charset=utf-8']);
+for(const f of ['replies.html','replies.js','reply-auth.js','mailbox.html','mailbox.js','mailbox.css','wishes.html','wishes.js','client/rules.mjs','client/mvp-client.mjs'])files.set('/'+f,[f,f.endsWith('.html')?'text/html; charset=utf-8':f.endsWith('.css')?'text/css; charset=utf-8':'application/javascript; charset=utf-8']);
 for(const f of ['index.html','config.js','test.js','test.css','vendor/supabase-2.119.0.js'])files.set('/auth/'+f,['auth/'+f,f.endsWith('.html')?'text/html; charset=utf-8':f.endsWith('.css')?'text/css; charset=utf-8':'application/javascript; charset=utf-8']);
 const server=http.createServer(async(req,res)=>{
   res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');
@@ -29,12 +29,13 @@ const server=http.createServer(async(req,res)=>{
     const trustedOrigin='https://wish-globe-backend-test-01.slopedclout1.chatgpt.site';
     if(origin===trustedOrigin&&pathname.startsWith('/api/')){res.setHeader('Access-Control-Allow-Origin',trustedOrigin);res.setHeader('Vary','Origin');res.setHeader('Access-Control-Allow-Headers','Authorization, Content-Type');res.setHeader('Access-Control-Allow-Methods','GET, POST, DELETE, OPTIONS');if(req.method==='OPTIONS')return res.status(204).end();}
     if(pathname==='/api/v1'||pathname.startsWith('/api/v1/')){
+      const deny=(status,code,retryable)=>{const id=crypto.randomUUID();res.setHeader('X-Request-Id',id);return res.status(status).json({data:null,meta:{api_version:'1',request_id:id},error:{code,message:code,request_id:id,retryable}});};
       const allowed=new Set(['https://wish-globe-public-read.onrender.com',...(process.env.FRONTEND_ORIGINS||'').split(',').map(x=>x.trim()).filter(Boolean)]);
-      if(origin&&!allowed.has(origin))return res.status(403).json({data:null,error:{code:'ORIGIN_DENIED',message:'ORIGIN_DENIED'},meta:{api_version:'1'}});
+      if(origin&&!allowed.has(origin))return deny(403,'ORIGIN_DENIED',false);
       if(origin){res.setHeader('Access-Control-Allow-Origin',origin);res.setHeader('Vary','Origin');res.setHeader('Access-Control-Allow-Headers','Authorization, Content-Type, apikey, x-client-info, x-supabase-api-version');res.setHeader('Access-Control-Allow-Methods','GET, POST, PATCH, DELETE, OPTIONS');res.setHeader('Access-Control-Expose-Headers','X-Request-Id');}
       if(req.method==='OPTIONS')return res.status(204).end();
-      if(!rate(req,'api-v1',120))return res.status(429).json({data:null,error:{code:'RATE_LIMIT',message:'RATE_LIMIT'},meta:{api_version:'1'}});
-      if(pathname==='/api/v1/auth/otp'&&!rate(req,'sms',2))return res.status(429).json({data:null,error:{code:'SMS_RATE_LIMIT',message:'SMS_RATE_LIMIT'},meta:{api_version:'1'}});
+      if(!rate(req,'api-v1',120))return deny(429,'RATE_LIMIT',true);
+      if(pathname==='/api/v1/auth/otp'&&!rate(req,'sms',2))return deny(429,'SMS_RATE_LIMIT',false);
       return await v1.handle(req,res);
     }
     if(pathname.startsWith('/api/mailbox')||pathname.startsWith('/api/photos')||pathname==='/api/replies'||pathname.startsWith('/supabase/')){

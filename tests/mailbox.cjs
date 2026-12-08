@@ -7,7 +7,7 @@ const id='f0979edf-9577-48fa-bdb2-067628462dde';
  let calls=[];const handle=createHandler({identify:async()=>({token:'ISOLATED_TEST_ONLY'}),fetcher:async(url,opts)=>{calls.push({url,args:JSON.parse(opts.body)});return {ok:true,json:async()=>({rows:[],has_more:false,next_cursor:null,unread_count:0})};}});
  function req(method,url,body=''){const r=Readable.from([Buffer.from(body)]);r.method=method;r.url=url;return r;}
  const res={json(x){this.value=x;return this;}};
- await handle(req('GET','/api/mailbox?tab=replied&limit=10'),res,'/api/mailbox');assert.equal(calls[0].url,'https://fpxihvyjajswouvztwwa.supabase.co/rest/v1/rpc/task04_mailbox_list');assert.equal(calls[0].args.p_tab,'replied');
+ await handle(req('GET','/api/mailbox?tab=replied&limit=10'),res,'/api/mailbox');assert.equal(calls[0].url,'https://fpxihvyjajswouvztwwa.supabase.co/rest/v1/rpc/mvp_mailbox_list');assert.equal(calls[0].args.p_tab,'replied');
  await assert.rejects(handle(req('POST','/api/mailbox/replies/'+id+'/read','{"recipient_id":"spoof"}'),res,'/api/mailbox/replies/'+id+'/read'),e=>e.code==='INVALID_MAILBOX_BODY');
  await handle(req('POST','/api/mailbox/replies/'+id+'/read','{}'),res,'/api/mailbox/replies/'+id+'/read');assert.deepEqual(calls[1].args,{p_reply_id:id});
  const denied=createHandler({identify:async()=>{throw Object.assign(Error('LOGIN_REQUIRED'),{status:401});},fetcher:async()=>{throw Error('Must not fetch');}});await assert.rejects(denied(req('GET','/api/mailbox'),res,'/api/mailbox'),e=>e.status===401);
