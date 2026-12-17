@@ -1,5 +1,5 @@
 import {createMvpClient,createAuthFetch,validateWishText,countCodePoints} from '/client/mvp-client.mjs';
-import {mountGlobe} from './globe.mjs';
+import {mountGlobe,nearbyCity} from './globe.mjs';
 
 const app=document.querySelector('#app');
 const config=window.MVP_BACKEND_TEST;
@@ -152,7 +152,7 @@ async function search(epoch){
   const selected=current.q||history.state?.query||'';
   shell(top()+page(mode==='near'?'附近的愿望':'你想看看哪里？',mode==='near'?'按选择的城市探索附近愿望。':'',
     '<form id="search-form">'+label('搜索地点','<input class="search" name="q" type="search" placeholder="搜索国家、城市或地区" value="'+escape(selected)+'">')+
-    '</form>'+(mode==='near'?btn('尝试定位','id="locate"'):'')+feedback+'<div id="search-results" class="rows"></div>'+btn('更多地点','id="search-more" hidden')));
+    '</form>'+(mode==='near'?btn('尝试定位','id="locate"'):'')+feedback+'<div id="nearby-match"></div><div id="search-results" class="rows"></div>'+btn('更多地点','id="search-more" hidden')));
   let queryKey=0,after=null,resultQuery='';
   function consume(v,append=false){
     const choices=v.data.filter(x=>x.level!=='global');
@@ -178,7 +178,13 @@ async function search(epoch){
   bind('#search-more','click',()=>find(true));
   bind('#locate','click',()=>{
     if(!navigator.geolocation){setFeedback('此浏览器不支持定位，请手动选择城市。');return;}
-    navigator.geolocation.getCurrentPosition(()=>{if(ready(epoch))setFeedback('当前地区目录尚未接入自动识别，请手动确认城市。');},()=>{
+    setFeedback('正在本机匹配目录城市…');
+    navigator.geolocation.getCurrentPosition(position=>{
+      if(!ready(epoch))return;
+      const city=nearbyCity([...regions.values()].filter(r=>r.level==='city'),position.coords);
+      el('#nearby-match').innerHTML=city?row('查看 '+city.display_name,'按目录城市探索','data-region="'+city.region_code+'"'):'';
+      setFeedback(city?'已找到附近的目录城市，请确认。':'当前位置附近没有已收录城市，请手动选择。');
+    },()=>{
       if(ready(epoch))setFeedback('定位不可用，请手动选择城市。');
     },{enableHighAccuracy:false,timeout:5000,maximumAge:0});
   });
@@ -234,7 +240,7 @@ async function wish(epoch){
   });
 }
 function regionOptions(selected){
-  return '<option value="">请选择区县或街区</option>'+[...regions.values()].filter(r=>r.level==='district').map(r=>'<option value="'+escape(r.region_code)+'" '+(r.region_code===selected?'selected':'')+'>'+escape((r.path||[]).map?.(v=>typeof v==='string'?v:v.name).join(' · ')||r.display_name)+'</option>').join('');
+  return '<option value="">请选择区县或街区</option>'+[...regions.values()].filter(r=>r.level==='district').map(r=>'<option value="'+escape(r.region_code)+'" '+(r.region_code===selected?'selected':'')+'>'+escape((r.path||[]).filter(code=>code!=='global').map(regionName).join(' · ')||r.display_name)+'</option>').join('');
 }
 function options(values,selected){return values.map(([v,n])=>'<option value="'+v+'" '+(String(selected??'')===String(v)?'selected':'')+'>'+n+'</option>').join('');}
 function tomorrowLimit(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
@@ -292,7 +298,7 @@ async function reply(epoch){
   shell(top()+page('替远方的人，看看此刻。',w?.text||'可继续核对上次提交结果。',
     '<form id="reply">'+label('选择你拍摄的照片','<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"><small id="file-state"></small>')+
     '<figure class="photo" id="local-preview" hidden><img alt="你选择的本地照片"><figcaption>所选照片 · 尚未上载</figcaption></figure>'+
-    label('拍摄日期','<input type="date" name="taken" max="'+tomorrowLimit()+'" value="'+escape(saved.taken)+'">')+
+    label('拍摄日期','<input type="date" name="taken" min="1900-01-01" max="'+tomorrowLimit()+'" value="'+escape(saved.taken)+'">')+
     label('留下一句话 · 选填','<textarea class="reply" name="text" placeholder="天气、心情和发生的小事…">'+escape(saved.text)+'</textarea>')+
     label('谁可以看','<select name="visibility">'+options([['private','仅寄柬人可见'],['public_authorized','另行授权公开']],saved.visibility||'private')+'</select>')+
     '<section id="rights" hidden>'+label('公开场景','<select name="people">'+options([['no_people','无可识别人像'],['consented','已征得授权'],['blur_all','整张图片遮蔽']],saved.people||'no_people')+'</select>')+
@@ -325,7 +331,7 @@ async function reply(epoch){
     e.preventDefault();
     action(e.submitter,async()=>{
       const taken=f.taken.value,text=f.text.value,visibility=f.visibility.value,people=f.people.value;
-      if(!saved.file||!taken||taken>tomorrowLimit()||countCodePoints(text)>1000)throw {code:'INVALID_REPLY'};
+      if(!saved.file||!taken||taken>tomorrowLimit()||taken<'1900-01-01'||countCodePoints(text)>1000)throw {code:'INVALID_REPLY'};
       if(visibility!=='private'&&!f.rights.checked){setFeedback('请确认你拥有明确的公开授权。');return;}
       const signature=JSON.stringify([taken,text,visibility,people]);
       if(saved.uncertain&&signature!==saved.signature)throw {code:'REQUEST_CONFLICT'};
@@ -406,7 +412,7 @@ async function letter(epoch,thanks=false){
     '<p>'+escape(regionName(d.region_code))+' · '+escape(d.anonymous_author_label)+'</p>'+feedback+
     (d.is_recipient?btn(d.thanked_at?'已感谢':'感谢这封回柬','id="thank" '+(d.thanked_at?'disabled':''),'primary'):
       d.thanked_at?btn(d.accepted_at?'已收下感谢':'查看感谢','id="view-thanks"','primary'):'')+
-    (d.is_recipient||d.wish_deleted?'':btn('撤销公开照片','id="revoke-photo"'))+
+    (d.is_recipient||d.wish_deleted?'':btn('照片公开设置','id="publication-settings"'))+
     '<div class="actions">'+navButton('earth','看看我的地球','arrow')+'</div>'));
   function openThanks(){
     dialog('<span class="kicker">THANK YOU</span><h2>谢谢你回应我！</h2>'+feedback+
@@ -419,7 +425,29 @@ async function letter(epoch,thanks=false){
   bind('#view-thanks','click',openThanks);
   if(thanks)openThanks();
   bind('#thank','click',e=>{const b=e.currentTarget;action(b,()=>post(h5+'/reply/'+id+'/thank'),r=>{d.thanked_at=r.data.sent_at;b.textContent='已感谢';b.removeAttribute('id');b.setAttribute('aria-disabled','true');b.replaceWith(b.cloneNode(true));});});
-  bind('#revoke-photo','click',e=>{if(confirm('要撤销这张照片的公开展示吗？'))action(e.currentTarget,()=>remove('/replies/'+id+'/publication'),()=>setFeedback('公开展示已撤销。'));});
+  bind('#publication-settings','click',e=>action(e.currentTarget,()=>own('/replies/'+id+'/publication'),v=>{
+    const isPublic=v.data?.state==='published';
+    dialog('<h2>照片公开设置</h2><p>'+ (isPublic?'照片正在公开展示。':'当前照片尚未公开。')+'</p>'+
+      (isPublic?btn('撤销公开','id="revoke-photo"','primary'):
+        '<form id="publication-form">'+label('公开场景','<select name="policy">'+options([['no_people','无可识别人像'],['consented','已征得授权'],['blur_all','整张图片遮蔽']],'no_people')+'</select>')+
+        '<label class="field"><span class="check"><input type="checkbox" name="rights" required> 我有权授权公开这张照片</span></label>'+
+        '<p class="muted">整图遮蔽会将公开版本处理为均匀色块。</p><button class="btn primary" type="submit">确认授权</button></form>')+
+      '<p class="feedback" role="status"></p>'+btn('关闭','data-close'));
+    bind('#revoke-photo','click',event=>action(event.currentTarget,()=>remove('/replies/'+id+'/publication'),()=>{
+      el('dialog').close();setFeedback('公开展示已撤销。');
+    }));
+    let pending=null;
+    bind('#publication-form','submit',event=>{
+      event.preventDefault();
+      const form=event.currentTarget,policy=form.policy.value;
+      action(event.submitter,async()=>{
+        if(!form.rights.checked)return;
+        if(!pending||pending.policy!==policy)pending={policy,id:uid()};
+        await patch('/replies/'+id+'/visibility',{visibility:'public_authorized'});
+        return post('/replies/'+id+'/publication',{request_id:pending.id,rights_confirmed:true,people_policy:policy});
+      },r=>{if(r?.data.state==='published'){el('dialog').close();setFeedback('照片已公开。');}});
+    });
+  }));
   const displayed=d.photo_id?await presentPhoto('/photos/'+d.photo_id,true,epoch):d.wish_deleted;
   if(displayed&&d.is_recipient&&!d.read_at&&ready(epoch)){
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
@@ -503,7 +531,7 @@ async function earth(epoch,other=false){
   function openSettings(value=data.visible,preview=false){
     dialog(preview?'<span class="kicker">EARTH / PREVIEW</span><h2>某人的地球</h2>'+
       (value?stats(data.counts)+'<p>地球主题 · 原初</p>':'<p>对方暂未开放地球。</p>')+
-      btn('返回展示设置','id="preview-return','primary'):
+      btn('返回展示设置','id="preview-return"','primary'):
       '<span class="kicker">EARTH / DISPLAY</span><h2>展示我的地球</h2><p>开启后，其他人可从你的公开回应进入只读地球，只能查看主题和汇总数量。</p>'+
       '<label class="field"><span class="check"><input id="visible" type="checkbox" '+(value?'checked':'')+'> 允许展示主题与汇总数量</span></label>'+
       '<p class="feedback" role="status" data-modal-feedback></p><div class="actions">'+btn('保存设置','id="save-earth"','primary')+

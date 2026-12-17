@@ -15,6 +15,20 @@ const centers={
 const center=code=>centers[code?.split('/').at(-1)]||[18,38];
 const rad=Math.PI/180;
 let currentObserver;
+
+export function nearbyCity(cities,{longitude,latitude}){
+  let match=null,min=65;
+  for(const city of cities){
+    const coordinates=centers[city.region_code.split('/').at(-1)];
+    if(!coordinates)continue;
+    const [lon,lat]=coordinates;
+    const a=Math.sin((lat-latitude)*rad/2)**2+
+      Math.cos(lat*rad)*Math.cos(latitude*rad)*Math.sin((lon-longitude)*rad/2)**2;
+    const distance=12742*Math.asin(Math.min(1,Math.sqrt(a)));
+    if(distance<min){match=city;min=distance;}
+  }
+  return match;
+}
 export function mountGlobe(root,rows,{region='global',pose=null,onPose=()=>{},onChoose=()=>{}}={}){
   currentObserver?.disconnect();
   const canvas=root.querySelector('canvas'),markers=root.querySelector('.markers'),ctx=canvas.getContext('2d');
