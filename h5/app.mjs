@@ -48,7 +48,7 @@ const errors={
  REQUEST_CONFLICT:'上次请求的内容与当前不一致，请先检查已保存的记录。'
 };
 function message(err){return errors[err?.code]||'请求未完成，请检查网络或稍后重试。';}
-function setFeedback(text){const p=el('dialog [role=status]')||el('#feedback');if(p)p.textContent=text;}
+function setFeedback(text){const p=el('dialog[open] [role=status]')||el('#feedback');if(p)p.textContent=text;}
 function clearBlobs(){for(const url of media)URL.revokeObjectURL(url);media.clear();}
 function btn(text,attrs='',kind=''){return '<button type="button" class="btn '+kind+'" '+attrs+'>'+escape(text)+'</button>';}
 function row(title,sub,attr){return '<button type="button" class="row" '+attr+'><strong>'+escape(title)+'</strong><small>'+escape(sub)+'</small></button>';}
