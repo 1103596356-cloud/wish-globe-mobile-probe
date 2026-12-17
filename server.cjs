@@ -17,7 +17,10 @@ for(const f of ['index.html','config.js','test.js','test.css','vendor/supabase-2
 const h5Files={
  'index.html':'text/html; charset=utf-8','tokens.css':'text/css; charset=utf-8','styles.css':'text/css; charset=utf-8',
  'app.mjs':'application/javascript; charset=utf-8','globe.mjs':'application/javascript; charset=utf-8',
- 'grains.js':'application/javascript; charset=utf-8'
+ 'grains.js':'application/javascript; charset=utf-8',
+ 'fonts/serif.woff2':'font/woff2','fonts/sans.woff2':'font/woff2','fonts/inter.woff2':'font/woff2',
+ 'fonts/inter-OFL.txt':'text/plain; charset=utf-8','fonts/notosanssc-OFL.txt':'text/plain; charset=utf-8',
+ 'fonts/notoserifsc-OFL.txt':'text/plain; charset=utf-8'
 };
 for(const [name,type] of Object.entries(h5Files))files.set('/h5/'+name,['h5/'+name,type]);
 files.set('/h5/',['h5/index.html',h5Files['index.html']]);
