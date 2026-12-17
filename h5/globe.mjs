@@ -1,0 +1,69 @@
+// Public administrative centers from the existing globe prototype. Wish data comes from the API.
+const centers={
+ cn:[104.2,35.5],jp:[137,36],it:[12.5,42.9],fr:[2.2,46.6],gb:[-2,54.5],us:[-98,39],
+ shandong:[118,36.5],shanghai:[121.5,31.2],zhejiang:[120.2,29.3],kyoto:[135.77,35.01],
+ tokyo:[139.7,35.7],trentino:[11.95,46.5],lazio:[12.8,41.9],'ile-de-france':[2.35,48.85],
+ england:[-1.2,52.7],'new-york':[-74,40.7],qingdao:[120.4,36.1],rizhao:[119.5,35.43],
+ hangzhou:[120.16,30.25],bolzano:[11.35,46.5],rome:[12.5,41.9],paris:[2.35,48.85],london:[-.12,51.5],
+ shinan:[120.4,36.06],shibei:[120.35,36.11],licang:[120.44,36.18],donggang:[119.53,35.44],
+ lanshan:[119.35,35.14],pudong:[121.6,31.22],xuhui:[121.43,31.18],xihu:[120.13,30.24],
+ shangcheng:[120.2,30.23],higashiyama:[135.79,34.99],sakyo:[135.79,35.08],nakagyo:[135.76,35.01],
+ shibuya:[139.7,35.66],shinjuku:[139.7,35.69],taito:[139.78,35.71],'old-town':[11.34,46.5],
+ valley:[11.37,46.55],'historic-centre':[12.5,41.9],tiber:[12.46,41.9],3:[2.36,48.86],5:[2.34,48.85],
+ 18:[2.34,48.89],westminster:[-.13,51.5],shoreditch:[-.08,51.53],manhattan:[-73.98,40.77],brooklyn:[-73.95,40.67]
+};
+const center=code=>centers[code?.split('/').at(-1)]||[18,38];
+const rad=Math.PI/180;
+let currentObserver;
+export function mountGlobe(root,rows,{region='global',pose=null,onPose=()=>{},onChoose=()=>{}}={}){
+  currentObserver?.disconnect();
+  const canvas=root.querySelector('canvas'),markers=root.querySelector('.markers'),ctx=canvas.getContext('2d');
+  const [baseLon,baseLat]=center(region);
+  let [lon,lat,zoom]=pose||[baseLon,baseLat,region==='global'?1:Math.min(3.8,1+region.split('/').length*.65)];
+  let down=null;
+  function draw(){
+    const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(2,devicePixelRatio);
+    canvas.width=w*dpr;canvas.height=h*dpr;
+    ctx.scale(dpr,dpr);
+    const R=Math.min(w,h)*.45*zoom,phi=lat*rad;
+    function project(v){
+      const l=(v[0]-lon)*rad,p=v[1]*rad;
+      return [w/2+R*Math.cos(p)*Math.sin(l),h/2-R*(Math.sin(p)*Math.cos(phi)-Math.cos(p)*Math.cos(l)*Math.sin(phi)),Math.sin(phi)*Math.sin(p)+Math.cos(phi)*Math.cos(p)*Math.cos(l)];
+    }
+    for(const g of window.GLOBE_GRAINS||[]){
+      const [x,y,d]=project(g);
+      if(d<.02||x<0||x>w||y<0||y>h)continue;
+      ctx.fillStyle='rgba(224,222,216,'+(.10+d*(g[2]?.55:.32)) +')';
+      ctx.beginPath();ctx.arc(x,y,g[2]?1.2:.85,0,Math.PI*2);ctx.fill();
+    }
+    markers.replaceChildren();
+    const placed=[];
+    for(const row of rows){
+      const c=centers[row.region_code.split('/').at(-1)];
+      if(!c)continue;
+      let [x,y,depth]=project(c);
+      if(depth<=0||x<24||x>w-24||y<24||y>h-24)continue;
+      let n=0;while(placed.some(v=>Math.hypot(v[0]-x,v[1]-y)<34)&&n++<5)y+=36;
+      if(y>h-14)continue;
+      placed.push([x,y]);
+      const btn=document.createElement('button'),label=document.createElement('span');
+      btn.type='button';btn.style.left=x+'px';btn.style.top=y+'px';
+      label.textContent=row.display_name+' '+row.count;
+      btn.append(label);btn.addEventListener('click',()=>onChoose(row.region_code));markers.append(btn);
+    }
+  }
+  function save(){onPose([lon,lat,zoom]);}
+  canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);});
+  canvas.addEventListener('pointermove',e=>{
+    if(!down)return;
+    lon-=(e.clientX-down[0])*.6;lat=Math.max(-75,Math.min(75,lat+(e.clientY-down[1])*.4));
+    down=[e.clientX,e.clientY];draw();
+  });
+  for(const name of ['pointerup','pointercancel'])canvas.addEventListener(name,()=>{down=null;save();});
+  canvas.addEventListener('wheel',e=>{
+    if(!e.ctrlKey)return;
+    e.preventDefault();zoom=Math.max(.8,Math.min(6,zoom-e.deltaY*.01));draw();save();
+  },{passive:false});
+  currentObserver=new ResizeObserver(draw);
+  currentObserver.observe(canvas);draw();
+}

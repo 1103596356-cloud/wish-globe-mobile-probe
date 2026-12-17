@@ -14,6 +14,13 @@ const rates=new Map();
 function rate(req,group,limit){const key=group+':'+(req.socket.remoteAddress||'unknown');const now=Date.now();let v=rates.get(key);if(!v||v.until<now){v={n:0,until:now+60000};rates.set(key,v);}if(rates.size>5000)for(const [k,v] of rates)if(v.until<now)rates.delete(k);return ++v.n<=limit;}
 for(const f of ['replies.html','replies.js','reply-auth.js','mailbox.html','mailbox.js','mailbox.css','wishes.html','wishes.js','client/rules.mjs','client/mvp-client.mjs'])files.set('/'+f,[f,f.endsWith('.html')?'text/html; charset=utf-8':f.endsWith('.css')?'text/css; charset=utf-8':'application/javascript; charset=utf-8']);
 for(const f of ['index.html','config.js','test.js','test.css','vendor/supabase-2.119.0.js'])files.set('/auth/'+f,['auth/'+f,f.endsWith('.html')?'text/html; charset=utf-8':f.endsWith('.css')?'text/css; charset=utf-8':'application/javascript; charset=utf-8']);
+const h5Files={
+ 'index.html':'text/html; charset=utf-8','tokens.css':'text/css; charset=utf-8','styles.css':'text/css; charset=utf-8',
+ 'app.mjs':'application/javascript; charset=utf-8','globe.mjs':'application/javascript; charset=utf-8',
+ 'grains.js':'application/javascript; charset=utf-8'
+};
+for(const [name,type] of Object.entries(h5Files))files.set('/h5/'+name,['h5/'+name,type]);
+files.set('/h5/',['h5/index.html',h5Files['index.html']]);
 const server=http.createServer(async(req,res)=>{
   res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');
   res.status=code=>{res.statusCode=code;return res;};
@@ -47,9 +54,12 @@ const server=http.createServer(async(req,res)=>{
     }
     if(pathname==='/'||pathname==='/api/page')return await page(req,res);
     if(pathname==='/api/wishes')return await wishes(req,res);
+    if(pathname==='/h5')return res.status(308).setHeader('Location','/h5/').end();
     if(files.has(pathname)){
       if(!['GET','HEAD'].includes(req.method)){res.setHeader('Allow','GET, HEAD');return res.status(405).end('Read only');}
-      const [name,type]=files.get(pathname);res.setHeader('Content-Type',type);return res.end(req.method==='HEAD'?'':fs.readFileSync(path.join(__dirname,name)));
+      const [name,type]=files.get(pathname);
+      if(name.startsWith('h5/'))res.setHeader('X-Robots-Tag','noindex, nofollow');
+      res.setHeader('Content-Type',type);return res.end(req.method==='HEAD'?'':fs.readFileSync(path.join(__dirname,name)));
     }
     res.status(404).end('Not found');
   }catch(e){if(!res.headersSent)res.status(e.status||502).json({error:e.code||'REQUEST_FAILED'});else res.end();}
