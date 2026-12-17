@@ -33,7 +33,7 @@ p{line-height:1.6}
 .hero{text-align:center}
 .globe{position:relative;width:100%;aspect-ratio:1.07;margin:4px 0}
 .globe canvas{width:100%;height:100%;display:block;touch-action:pan-y}
-.globe button{position:absolute;translate:-50% -50%;min-width:44px;min-height:44px;background:none;border:0;color:var(--ink);font-size:10px;display:grid;place-content:center;gap:6px;max-width:94px;white-space:nowrap}
+.globe button{position:absolute;translate:-50% -50%;min-width:44px;min-height:44px;background:none;border:0;color:var(--ink);font-size:10px;display:grid;place-content:center;gap:6px;width:88px;max-width:88px;white-space:normal;overflow-wrap:anywhere}
 .globe button::before{content:'';height:6px;width:6px;margin:auto;background:var(--accent);box-shadow:0 0 8px 2px #ef9b5b;border-radius:2px}
 .globe button span{background:#181818cc;padding:2px 4px}
 .page{padding-top:20px}

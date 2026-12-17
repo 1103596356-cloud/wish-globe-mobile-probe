@@ -61,7 +61,7 @@ export function mountGlobe(root,rows,{region='global',pose=null,onPose=()=>{},on
       if(y>h-14)continue;
       placed.push([x,y]);
       const btn=document.createElement('button'),label=document.createElement('span');
-      btn.type='button';btn.style.left=x+'px';btn.style.top=y+'px';
+      btn.type='button';btn.style.left=Math.max(46,Math.min(w-46,x))+'px';btn.style.top=y+'px';
       label.textContent=row.display_name+' '+row.count;
       btn.append(label);btn.addEventListener('click',()=>onChoose(row.region_code));markers.append(btn);
     }
