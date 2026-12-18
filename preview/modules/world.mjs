@@ -123,6 +123,7 @@ async function wishSheet(route,epoch,region){
   const replies=await read('/public-replies?wish='+wish.id+'&limit=20',{privateData:false});
   const count=replies.meta.total_count||0;
   const ui=await draw(owned?'850:1226':count===0?'850:982':count===1?'850:1052':'850:1124',{epoch});if(!ui)return;
+  if(count>0)ui.label('还没有陌生人留下照片','来自不同时刻的某刻');
   runtime.selectedWish=wish;
   if(owned){for(const n of ui.textNodes('这是我寄出的愿望'))ui.view.elements.get(ui.control(n).id)?.setAttribute('aria-disabled','true');}
   ui.label('意大利 · 南蒂罗尔一带',regionPath(wish.region_code));

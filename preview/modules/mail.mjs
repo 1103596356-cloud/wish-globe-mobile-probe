@@ -70,6 +70,7 @@ export async function own(route,epoch){
   if(n.name==='wish-title'||n.name==='wish'||n.text==='想再看看那条种满梧桐的老街。')ui.view.text(n.id,wish.text);
   if(/^共 \d+ 封$/.test(n.text))ui.view.text(n.id,'共 '+responses.length+' 封');
  }
+ if(!route.overlay)backdrop(ui,back);
  ui.action('管理此愿望',()=>navigate({...route,overlay:'manage'},{force:true}));
  for(const [index,node]of imageNodes(ui).entries()){const item=responses[index%Math.max(1,responses.length)];if(item?.photo_id)photo(ui,node,'/photos/'+item.photo_id,{epoch});else{const element=ui.view.elements.get(node.id);if(element?.isConnected)for(const img of element.querySelectorAll(':scope > img'))img.remove();}}
  const nativeReply=ui.model.nodes.find(n=>/^Card \/ (Reply Postcard|Postcard Surface|Earth Reply Thumbnail)$/.test(n.name));

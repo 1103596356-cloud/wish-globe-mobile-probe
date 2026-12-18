@@ -60,7 +60,6 @@ export async function draw(id,{epoch=runtime.epoch}={}){
   runtime.ui.layer(/^Header \/ Action$/,()=>navigate({page:'mail'}),'我的信箱');
   runtime.ui.layer(/^Icon Button \/ Mailbox$/,()=>navigate({page:'mail'}),'我的信箱');
   if(runtime.summary)unreadIndicator(runtime.ui,runtime.summary);
-  document.querySelector('#app').setAttribute('aria-busy','false');
   return runtime.ui;
 }
 export async function summary(){
