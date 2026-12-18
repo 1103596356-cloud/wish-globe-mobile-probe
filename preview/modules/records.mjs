@@ -14,7 +14,7 @@ export function cardStrip(ui,{match,records,bind,gap=10,vertical=false}){
   const template=cached?.template||original.cloneNode(true);
   if(!cached){for(const sibling of siblings)ui.view.elements.get(sibling.id)?.remove();ui.stripTemplates.set(prototype.id,{template,container});}
   for(const child of container.querySelectorAll(':scope > .record-card,:scope > [data-strip-spacer]'))child.remove();
-  container.classList.toggle('record-strip',!vertical);if(vertical){container.style.overflowY='auto';container.style.overflowX='hidden';}
+  container.classList.toggle('record-strip',!vertical);if(vertical){container.classList.add('design-scroll');container.style.overflowY='auto';container.style.overflowX='hidden';}
   const width=prototype.bounds[2],height=prototype.bounds[3],x=prototype.bounds[0];
   const cards=[];
   for(const [index,record] of records.entries()){

@@ -81,7 +81,7 @@ export async function search(route,epoch){
       const parent=prototype?ui.view.elements.get(prototype.parent):null;
       if(parent){
         parent.querySelector('[data-strip-spacer]')?.remove();
-        parent.classList.remove('record-strip');parent.style.overflow='auto';runtime.searchPositions??=new Map();const key=searchContext+' '+query;parent.scrollTop=runtime.searchPositions.get(key)||0;parent.onscroll=()=>runtime.searchPositions.set(key,parent.scrollTop);
+        parent.classList.remove('record-strip');parent.classList.add('design-scroll');parent.style.overflow='auto';runtime.searchPositions??=new Map();const key=searchContext+' '+query;parent.scrollTop=runtime.searchPositions.get(key)||0;parent.onscroll=()=>runtime.searchPositions.set(key,parent.scrollTop);
         [...parent.querySelectorAll(':scope > .record-card')].forEach((card,index)=>{card.style.left='0';card.style.top=1+index*82+'px';});
       }
       if(!items.length)ui.label('相关地点','没有找到这个地点');

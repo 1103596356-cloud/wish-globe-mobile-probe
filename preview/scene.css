@@ -29,3 +29,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 
 .native-border::after{content:"";position:absolute;inset:var(--native-inset,0);border-style:solid;border-color:var(--native-stroke);border-width:var(--native-edges);border-radius:inherit;pointer-events:none}
 .privacy-overlay{position:fixed;inset:0;z-index:80;max-width:540px;margin:auto}.privacy-backdrop{position:absolute;inset:0;background:#0008}.privacy-sheet{position:absolute;left:0;right:0;bottom:0}.privacy-dialog{position:absolute;left:50%;top:50%;width:340px;max-width:calc(100% - 50px);transform:translate(-50%,-50%)}
+/* Native decorative layers must not intercept controls beneath their transparent bounds. */
+.design-layer{pointer-events:none}
+[role=button],[role=radio],[role=checkbox],.design-input,.design-scroll,.record-strip,.globe-native{pointer-events:auto}
