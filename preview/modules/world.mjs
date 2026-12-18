@@ -119,10 +119,12 @@ async function wishSheet(route,epoch,region){
   const response=await read('/wishes?id='+encodeURIComponent(route.wish),{privateData:false});
   const wish=response.data[0];
   if(!wish){navigate({page:'world',region:route.region||'global'},{replace:true});return;}
+  let owned=false;if(runtime.user){try{await read('/me/wishes/'+wish.id);owned=true;}catch(error){if(![403,404].includes(error.status))throw error;}}
   const replies=await read('/public-replies?wish='+wish.id+'&limit=20',{privateData:false});
   const count=replies.meta.total_count||0;
-  const ui=await draw(count===0?'850:982':count===1?'850:1052':'850:1124',{epoch});if(!ui)return;
+  const ui=await draw(owned?'850:1226':count===0?'850:982':count===1?'850:1052':'850:1124',{epoch});if(!ui)return;
   runtime.selectedWish=wish;
+  if(owned){for(const n of ui.textNodes('这是我寄出的愿望'))ui.view.elements.get(ui.control(n).id)?.setAttribute('aria-disabled','true');}
   ui.label('意大利 · 南蒂罗尔一带',regionPath(wish.region_code));
   ui.label('想再看看那座湖，如今是什么颜色。',wish.text);
   for(const n of ui.model.nodes){
