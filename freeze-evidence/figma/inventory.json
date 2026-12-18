@@ -1,0 +1,2809 @@
+{
+  "readAt": "2026-12-17T07:05:56.945Z",
+  "pages": [
+    {
+      "id": "844:201",
+      "name": "01 · CORE LOOP｜核心玩法闭环",
+      "sections": [
+        {
+          "id": "844:202",
+          "name": "00 · Design System",
+          "type": "SECTION",
+          "children": [
+            {
+              "id": "844:203",
+              "name": "Design System / 已提取规范与待验收事项",
+              "type": "FRAME",
+              "width": 760,
+              "height": 820,
+              "count": 27
+            },
+            {
+              "id": "844:233",
+              "name": "某刻·MOWINK",
+              "type": "TEXT",
+              "width": 192,
+              "height": 30,
+              "count": 0
+            },
+            {
+              "id": "844:237",
+              "name": "搜索国家、城市或地区",
+              "type": "TEXT",
+              "width": 277,
+              "height": 18,
+              "count": 0
+            },
+            {
+              "id": "848:345",
+              "name": "展示设置",
+              "type": "FRAME",
+              "width": 26.953125,
+              "height": 40.5,
+              "count": 4
+            },
+            {
+              "id": "848:336",
+              "name": "Frame 19",
+              "type": "FRAME",
+              "width": 190,
+              "height": 89,
+              "count": 8
+            },
+            {
+              "id": "848:320",
+              "name": "上方提醒条",
+              "type": "FRAME",
+              "width": 340,
+              "height": 45,
+              "count": 1
+            },
+            {
+              "id": "848:326",
+              "name": "次级按钮",
+              "type": "FRAME",
+              "width": 340,
+              "height": 49,
+              "count": 1
+            },
+            {
+              "id": "848:353",
+              "name": "数量/期限选择按钮",
+              "type": "COMPONENT_SET",
+              "width": 410,
+              "height": 191.5,
+              "count": 6
+            },
+            {
+              "id": "848:334",
+              "name": "次级按钮2",
+              "type": "FRAME",
+              "width": 338,
+              "height": 43,
+              "count": 1
+            },
+            {
+              "id": "848:239",
+              "name": "applogo",
+              "type": "FRAME",
+              "width": 256,
+              "height": 256,
+              "count": 4
+            },
+            {
+              "id": "848:322",
+              "name": "主按钮1",
+              "type": "FRAME",
+              "width": 338,
+              "height": 56,
+              "count": 3
+            },
+            {
+              "id": "848:354",
+              "name": "主按钮2",
+              "type": "FRAME",
+              "width": 338,
+              "height": 56,
+              "count": 1
+            },
+            {
+              "id": "848:301",
+              "name": "三级按钮",
+              "type": "FRAME",
+              "width": 232,
+              "height": 39,
+              "count": 3
+            },
+            {
+              "id": "848:316",
+              "name": "定位icon",
+              "type": "FRAME",
+              "width": 37,
+              "height": 37,
+              "count": 3
+            },
+            {
+              "id": "848:311",
+              "name": "快捷寄信icon",
+              "type": "FRAME",
+              "width": 40,
+              "height": 40,
+              "count": 4
+            },
+            {
+              "id": "848:297",
+              "name": "我的记录icon",
+              "type": "FRAME",
+              "width": 40,
+              "height": 40,
+              "count": 3
+            },
+            {
+              "id": "850:17",
+              "name": "我的信箱",
+              "type": "COMPONENT_SET",
+              "width": 66.953125,
+              "height": 141,
+              "count": 12
+            },
+            {
+              "id": "850:1212",
+              "name": "回柬弹窗照片icon",
+              "type": "COMPONENT_SET",
+              "width": 205,
+              "height": 110.60869598388672,
+              "count": 9
+            },
+            {
+              "id": "862:2218",
+              "name": "草稿箱icon",
+              "type": "FRAME",
+              "width": 26.953125,
+              "height": 40.5,
+              "count": 5
+            },
+            {
+              "id": "862:2226",
+              "name": "这个icon忘记是干什么用的了，你看看还有用吗",
+              "type": "TEXT",
+              "width": 252,
+              "height": 15,
+              "count": 0
+            },
+            {
+              "id": "862:2227",
+              "name": "Arrow 1",
+              "type": "VECTOR",
+              "width": 25.942243576049805,
+              "height": 0,
+              "count": 0
+            },
+            {
+              "id": "862:2323",
+              "name": "回柬照片预览明信片，可轻触拖动体验立体倾斜",
+              "type": "FRAME",
+              "width": 338,
+              "height": 269.359375,
+              "count": 8
+            },
+            {
+              "id": "862:3091",
+              "name": "谢谢陌生人图标-点亮",
+              "type": "FRAME",
+              "width": 31,
+              "height": 31,
+              "count": 1
+            },
+            {
+              "id": "862:3093",
+              "name": "谢谢陌生人图标-点亮",
+              "type": "FRAME",
+              "width": 31,
+              "height": 31,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "850:981",
+          "name": "01·EXPLORE & SEARCH｜地球探索与地点搜索",
+          "type": "SECTION",
+          "children": [
+            {
+              "id": "850:135",
+              "name": "Main Content (S001 探索 / 全球)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 46
+            },
+            {
+              "id": "850:214",
+              "name": "Main Content (S003 探索 / 省级)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 49
+            },
+            {
+              "id": "850:325",
+              "name": "Main Content (S004 探索 / 城市级)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 49
+            },
+            {
+              "id": "850:260",
+              "name": "Main Content (S002 探索 / 国家级)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 51
+            },
+            {
+              "id": "850:372",
+              "name": "Main Content (S006 搜索 / 匹配结果)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 105
+            },
+            {
+              "id": "850:537",
+              "name": "N02-01_附近愿望_首次未开启定位-引导开定位",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 53
+            },
+            {
+              "id": "850:593",
+              "name": "N02-01_附近愿望_点击定位图标_选择城市引导",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 43
+            },
+            {
+              "id": "850:640",
+              "name": "N02-02_附近愿望_有数据列表",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 107
+            },
+            {
+              "id": "850:773",
+              "name": "N02-02_附近愿望_有数据列表",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 68
+            },
+            {
+              "id": "850:843",
+              "name": "N04-01_城市选择_全部地点",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 105
+            }
+          ]
+        },
+        {
+          "id": "850:1296",
+          "name": "02·WISH DETAIL｜愿望详情",
+          "type": "SECTION",
+          "children": [
+            {
+              "id": "850:982",
+              "name": "N05-01_附近愿望_无回柬详情 1",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 69
+            },
+            {
+              "id": "850:1052",
+              "name": "N05-04_附近愿望_有1封回柬",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 72
+            },
+            {
+              "id": "850:1124",
+              "name": "N05-04_附近愿望_有多封回柬",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 75
+            },
+            {
+              "id": "850:1226",
+              "name": "Main Content 本人查看自己愿望",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 69
+            }
+          ]
+        },
+        {
+          "id": "850:2150",
+          "name": "03·CREATE A WISH｜寄出愿望",
+          "type": "SECTION",
+          "children": [
+            {
+              "id": "850:1297",
+              "name": "Main Content (S013 寄柬 / 默认编辑)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 81
+            },
+            {
+              "id": "850:1382",
+              "name": "Main Content (S014 寄柬 / 回柬数量选项)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 97
+            },
+            {
+              "id": "850:1479",
+              "name": "Main Content (S015 寄柬 / 开放期限选项)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 96
+            },
+            {
+              "id": "850:1575",
+              "name": "Main Content (S014 寄柬 / 回柬数量选项/选项选中反馈)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 100
+            },
+            {
+              "id": "850:1673",
+              "name": "Main Content (S015 寄柬 / 开放期限选项)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 99
+            },
+            {
+              "id": "850:1771",
+              "name": "Main Content (S016 寄柬 / 愿望为空提示)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 83
+            },
+            {
+              "id": "850:2041",
+              "name": "Main Content (S016 寄柬 / 地点为空提示)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 83
+            },
+            {
+              "id": "850:1856",
+              "name": "Main Content (S017 寄柬 / 按钮按下及提交中)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 81
+            },
+            {
+              "id": "850:1939",
+              "name": "Main Content (S018 寄柬 / 愿望寄出成功)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 102
+            }
+          ]
+        },
+        {
+          "id": "862:2618",
+          "name": "04 · SEND A REPLY｜回应愿望",
+          "type": "SECTION",
+          "children": [
+            {
+              "id": "862:2151",
+              "name": "Main Content (S019 示例照片初始)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 65
+            },
+            {
+              "id": "862:2256",
+              "name": "Main Content (S020 本地照片已选)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 65
+            },
+            {
+              "id": "862:2333",
+              "name": "Main Content (S021 仅寄柬人可见)/未选择照片",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 67
+            },
+            {
+              "id": "862:2401",
+              "name": "Main Content (S024 拍摄日期校验提示)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 67
+            },
+            {
+              "id": "862:2470",
+              "name": "Main Content (S025 回柬提交中)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 68
+            },
+            {
+              "id": "862:2539",
+              "name": "Main Content (S026 回柬寄出成功)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 79
+            }
+          ]
+        },
+        {
+          "id": "862:3477",
+          "name": "05 · RECEIVED LETTERS｜我的记录与收到的回应",
+          "type": "SECTION",
+          "children": [
+            {
+              "id": "862:2619",
+              "name": "Main Content (S031 我收到的 / 有数据)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 74
+            },
+            {
+              "id": "862:2691",
+              "name": "Main Content (S032 我收到的 / 空状态)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 58
+            },
+            {
+              "id": "862:2746",
+              "name": "Main Content (S027 湖泊回柬详情)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 69
+            },
+            {
+              "id": "862:2818",
+              "name": "Main Content (S027 湖泊回柬详情/下滑后)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 58
+            },
+            {
+              "id": "862:2881",
+              "name": "Main Content (S028 京都回柬详情)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 68
+            },
+            {
+              "id": "862:2952",
+              "name": "Main Content (S028 京都回柬详情/下滑后)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 57
+            },
+            {
+              "id": "862:3014",
+              "name": "Main Content (S029 多照片及切换)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 68
+            },
+            {
+              "id": "862:3096",
+              "name": "T01-01b_收到的回柬_可感谢按钮下滑状态",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 94
+            },
+            {
+              "id": "862:3192",
+              "name": "T01-01b_收到的回柬_已感谢按钮下滑状态",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 94
+            },
+            {
+              "id": "862:3288",
+              "name": "T02-01_我回过的_新感谢未读",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 89
+            },
+            {
+              "id": "862:3369",
+              "name": "T02-01_我回过的_新感谢未读弹窗",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 107
+            }
+          ]
+        },
+        {
+          "id": "862:3585",
+          "name": "06 · AUTHENTICATION｜手机号登录注册",
+          "type": "SECTION",
+          "children": [
+            {
+              "id": "862:3478",
+              "name": "Main Content (S054 登录 / 默认邮箱输入)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 52
+            },
+            {
+              "id": "862:3530",
+              "name": "Main Content (S055 登录 / 提交占位反馈)",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 54
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1008:26",
+      "name": "02 · MAILBOX & MANAGEMENT",
+      "sections": [
+        {
+          "id": "1009:715",
+          "name": "01 · MAILBOX NAVIGATION",
+          "type": "SECTION",
+          "children": [
+            {
+              "id": "1008:32",
+              "name": "M01_我寄出的_有数据",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 86
+            },
+            {
+              "id": "1008:116",
+              "name": "M02_我寄出的_空状态",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 58
+            },
+            {
+              "id": "1008:171",
+              "name": "M04_我收到的_全部已读",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 75
+            },
+            {
+              "id": "1008:243",
+              "name": "M03_我收到的_有未读回应",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 80
+            },
+            {
+              "id": "1008:395",
+              "name": "M05_我收到的_空状态",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 58
+            },
+            {
+              "id": "1008:463",
+              "name": "M07_我回应的_有未读感谢",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 89
+            },
+            {
+              "id": "1009:556",
+              "name": "M06_我回应的_无未读感谢",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 86
+            },
+            {
+              "id": "1009:643",
+              "name": "M08_我回应的_空状态",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 58
+            }
+          ]
+        },
+        {
+          "id": "1053:772",
+          "name": "02 · WISH MANAGEMENT｜愿望管理",
+          "type": "SECTION",
+          "children": [
+            {
+              "id": "1053:773",
+              "name": "W01_本人愿望详情_无回柬",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 117
+            },
+            {
+              "id": "1053:874",
+              "name": "W02_本人愿望详情_有1封回柬",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 120
+            },
+            {
+              "id": "1053:978",
+              "name": "W03_本人愿望详情_有多封回柬",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 123
+            },
+            {
+              "id": "1053:1085",
+              "name": "W04_本人愿望详情_已暂停接收",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 123
+            },
+            {
+              "id": "1053:1191",
+              "name": "W05_本人愿望详情_接收数量已满",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 123
+            },
+            {
+              "id": "1053:1297",
+              "name": "W06_本人愿望详情_接收期限已到",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 123
+            },
+            {
+              "id": "1053:1403",
+              "name": "W07_管理愿望_默认状态",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 122
+            },
+            {
+              "id": "1053:1508",
+              "name": "W08_管理愿望_设置已修改",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 122
+            },
+            {
+              "id": "1053:1616",
+              "name": "W09_回柬数量选择",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 139
+            },
+            {
+              "id": "1053:1738",
+              "name": "W10_开放期限选择",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 139
+            },
+            {
+              "id": "1053:1860",
+              "name": "W11_接收状态选择",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 137
+            },
+            {
+              "id": "1074:3271",
+              "name": "W12_删除正式愿望_确认",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 132
+            },
+            {
+              "id": "1074:3302",
+              "name": "W13_删除正式愿望_成功",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 88
+            }
+          ]
+        },
+        {
+          "id": "1059:2008",
+          "name": "03 · DRAFTS｜草稿管理",
+          "type": "SECTION",
+          "children": [
+            {
+              "id": "1059:2009",
+              "name": "D01_草稿箱_有草稿",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 68
+            },
+            {
+              "id": "1059:2085",
+              "name": "D02_草稿箱_空状态",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 37
+            },
+            {
+              "id": "1059:2130",
+              "name": "D03_继续编辑_恢复草稿",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 79
+            },
+            {
+              "id": "1059:2215",
+              "name": "D04_未保存修改_离开确认",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 88
+            },
+            {
+              "id": "1059:2269",
+              "name": "D05_草稿保存成功_反馈",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 70
+            },
+            {
+              "id": "1059:2282",
+              "name": "D06_删除草稿_确认",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 78
+            },
+            {
+              "id": "1060:2312",
+              "name": "D07_删除草稿后_剩余1封",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 54
+            }
+          ]
+        },
+        {
+          "id": "1064:2377",
+          "name": "04 · GRATITUDE｜感谢机制",
+          "type": "SECTION",
+          "children": [
+            {
+              "id": "1064:2378",
+              "name": "G01_收到的回柬_可感谢",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 96
+            },
+            {
+              "id": "1064:2476",
+              "name": "G02_感谢发送成功_已感谢",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 96
+            },
+            {
+              "id": "1064:2574",
+              "name": "G03_感谢发送失败_可重试",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 98
+            },
+            {
+              "id": "1064:2674",
+              "name": "G04_我回应的_收到新感谢",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 89
+            },
+            {
+              "id": "1064:2766",
+              "name": "G06_收下感谢后_已读",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 86
+            },
+            {
+              "id": "1064:2857",
+              "name": "G05_收到感谢弹窗",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 107
+            }
+          ]
+        },
+        {
+          "id": "1067:4638",
+          "name": "05 · IN-APP NOTIFICATIONS｜站内提醒",
+          "type": "SECTION",
+          "children": [
+            {
+              "id": "1067:4639",
+              "name": "N01_首页_单封新回柬提醒",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 63
+            },
+            {
+              "id": "1067:4703",
+              "name": "N02_首页_多封回柬合并提醒",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 63
+            },
+            {
+              "id": "1067:4767",
+              "name": "N03_暂时关闭提醒_未读保留",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 47
+            },
+            {
+              "id": "1067:4815",
+              "name": "N04_信箱_3封未读",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 80
+            },
+            {
+              "id": "1067:4897",
+              "name": "N05_打开最新回柬_仍有未读",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 69
+            },
+            {
+              "id": "1067:4979",
+              "name": "N06_阅读1封后_剩余2封未读",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 80
+            },
+            {
+              "id": "1067:5061",
+              "name": "N07_全部回柬已读",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 75
+            },
+            {
+              "id": "1067:5140",
+              "name": "N08_回柬与感谢同时未读",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 82
+            },
+            {
+              "id": "1067:5224",
+              "name": "N09_信箱内_明信片预览提醒",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 96
+            },
+            {
+              "id": "1068:3209",
+              "name": "N10_回柬已读_感谢仍未读",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 78
+            }
+          ]
+        },
+        {
+          "id": "1072:3271",
+          "name": "06 · NAVIGATION｜跨模块跳转",
+          "type": "SECTION",
+          "children": [
+            {
+              "id": "1072:3272",
+              "name": "NAV 01 · 地球探索与登录拦截",
+              "type": "FRAME",
+              "width": 700,
+              "height": 798,
+              "count": 22
+            },
+            {
+              "id": "1072:3295",
+              "name": "NAV 02 · 寄柬、回柬与成功返回",
+              "type": "FRAME",
+              "width": 700,
+              "height": 777,
+              "count": 22
+            },
+            {
+              "id": "1072:3318",
+              "name": "NAV 03 · 信箱与本人愿望管理",
+              "type": "FRAME",
+              "width": 700,
+              "height": 861,
+              "count": 22
+            },
+            {
+              "id": "1072:3341",
+              "name": "NAV 04 · 草稿与编辑状态恢复",
+              "type": "FRAME",
+              "width": 700,
+              "height": 840,
+              "count": 22
+            },
+            {
+              "id": "1072:3364",
+              "name": "NAV 05 · 新回柬、感谢与未读状态",
+              "type": "FRAME",
+              "width": 700,
+              "height": 1032,
+              "count": 26
+            },
+            {
+              "id": "1072:3391",
+              "name": "NAV 06 · 统一返回规则与交付边界",
+              "type": "FRAME",
+              "width": 700,
+              "height": 1116,
+              "count": 26
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1077:2143",
+      "name": "03 · MY EARTH｜我的地球",
+      "sections": [
+        {
+          "id": "1080:8666",
+          "name": "05 · NAVIGATION｜个人地球开发规范",
+          "type": "SECTION",
+          "children": [
+            {
+              "id": "1080:8667",
+              "name": "NAV 07 · 我的地球与公开展示",
+              "type": "FRAME",
+              "width": 700,
+              "height": 1137,
+              "count": 26
+            }
+          ]
+        },
+        {
+          "id": "1084:859",
+          "name": "04 · ENTRY｜入口状态",
+          "type": "SECTION",
+          "children": [
+            {
+              "id": "1084:860",
+              "name": "EB01_信箱空状态_查看我的地球入口",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 62
+            },
+            {
+              "id": "1084:875",
+              "name": "EB02_我收到的有数据_查看我的地球入口",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 82
+            },
+            {
+              "id": "1084:902",
+              "name": "EB03_我寄出的有数据_查看我的地球入口",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 88
+            },
+            {
+              "id": "1091:1682",
+              "name": "EB04_回柬成功_查看我的地球",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 79
+            },
+            {
+              "id": "1092:5032",
+              "name": "EB05_我收到的_全部已读_个人地球入口",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 77
+            },
+            {
+              "id": "1092:5057",
+              "name": "EB06_我收到的_空状态_个人地球入口",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 62
+            },
+            {
+              "id": "1092:5072",
+              "name": "EB07_我回应的_空状态_个人地球入口",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 62
+            }
+          ]
+        },
+        {
+          "id": "1091:578",
+          "name": "01 · MY EARTH｜个人地球",
+          "type": "SECTION",
+          "children": [
+            {
+              "id": "1091:581",
+              "name": "E01_我的地球_初始空状态",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 52
+            },
+            {
+              "id": "1091:641",
+              "name": "E02_我的地球_有光点及互动统计",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 45
+            },
+            {
+              "id": "1091:695",
+              "name": "E03_城市光点_单封回应",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 63
+            },
+            {
+              "id": "1091:770",
+              "name": "E04_城市光点_多封回应",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 57
+            },
+            {
+              "id": "1091:837",
+              "name": "E05_城市光点_展开回应详情",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 65
+            },
+            {
+              "id": "1091:908",
+              "name": "E06_我的地球_数据加载中",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 39
+            },
+            {
+              "id": "1091:955",
+              "name": "E07_我的地球_加载失败",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 48
+            }
+          ]
+        },
+        {
+          "id": "1091:579",
+          "name": "02 · EARTH DISPLAY｜展示设置",
+          "type": "SECTION",
+          "children": [
+            {
+              "id": "1091:1011",
+              "name": "V01_展示设置_关闭状态",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 57
+            },
+            {
+              "id": "1091:1078",
+              "name": "V02_展示设置_勾选未保存",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 58
+            },
+            {
+              "id": "1091:1147",
+              "name": "V03_展示设置_已开启",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 58
+            },
+            {
+              "id": "1091:1216",
+              "name": "V04_展示设置_取消勾选未保存",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 57
+            },
+            {
+              "id": "1091:1283",
+              "name": "V05_展示设置_保存成功",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 47
+            },
+            {
+              "id": "1091:1339",
+              "name": "V06_展示设置_保存失败",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 60
+            },
+            {
+              "id": "1091:1410",
+              "name": "V07_公开预览_拟开启展示",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 36
+            },
+            {
+              "id": "1091:1455",
+              "name": "V08_公开预览_拟关闭展示",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 36
+            },
+            {
+              "id": "1093:1490",
+              "name": "V09_展示设置_保存中",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 58
+            }
+          ]
+        },
+        {
+          "id": "1091:580",
+          "name": "03 · OTHER'S EARTH｜他人的地球",
+          "type": "SECTION",
+          "children": [
+            {
+              "id": "1091:1500",
+              "name": "O01_他人的地球_匿名只读展示",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 40
+            },
+            {
+              "id": "1091:1549",
+              "name": "O02_对方暂未开放地球",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 33
+            },
+            {
+              "id": "1091:1641",
+              "name": "O04_他人的地球_加载失败",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 33
+            },
+            {
+              "id": "1092:4964",
+              "name": "O03_返回原回柬详情",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 65
+            }
+          ]
+        },
+        {
+          "id": "1093:1517",
+          "name": "REFERENCE · 用户原稿 E02（仅参考）",
+          "type": "SECTION",
+          "children": [
+            {
+              "id": "1081:7829",
+              "name": "E02_我的地球_有光点及互动统计",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 53
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1100:406",
+      "name": "04 · EXTERNAL NOTIFICATIONS｜系统通知",
+      "sections": [
+        {
+          "id": "1100:407",
+          "name": "01 · EXTERNAL BANNER｜App外顶部通知",
+          "type": "SECTION",
+          "children": [
+            {
+              "id": "1100:408",
+              "name": "PN01_App外顶部通知_单封可预览",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 39
+            },
+            {
+              "id": "1100:448",
+              "name": "PN02_App外顶部通知_隐藏内容预览",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 37
+            },
+            {
+              "id": "1100:486",
+              "name": "PN03_App外顶部通知_多封合并",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 39
+            }
+          ]
+        },
+        {
+          "id": "1100:526",
+          "name": "02 · LOCK SCREEN｜锁屏通知",
+          "type": "SECTION",
+          "children": [
+            {
+              "id": "1100:527",
+              "name": "PN04_锁屏未解锁_隐藏内容",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 33
+            },
+            {
+              "id": "1100:561",
+              "name": "PN05_锁屏已解锁_允许内容预览",
+              "type": "FRAME",
+              "width": 390,
+              "height": 844,
+              "count": 38
+            }
+          ]
+        },
+        {
+          "id": "1100:600",
+          "name": "03 · NAVIGATION｜系统通知开发规范",
+          "type": "SECTION",
+          "children": [
+            {
+              "id": "1100:601",
+              "name": "NAV 08 · 系统通知与隐私",
+              "type": "FRAME",
+              "width": 700,
+              "height": 1095,
+              "count": 26
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "boards": [
+    {
+      "id": "850:135",
+      "name": "Main Content (S001 探索 / 全球)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 46,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "850:981",
+      "sectionName": "01·EXPLORE & SEARCH｜地球探索与地点搜索"
+    },
+    {
+      "id": "850:214",
+      "name": "Main Content (S003 探索 / 省级)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 49,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "850:981",
+      "sectionName": "01·EXPLORE & SEARCH｜地球探索与地点搜索"
+    },
+    {
+      "id": "850:325",
+      "name": "Main Content (S004 探索 / 城市级)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 49,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "850:981",
+      "sectionName": "01·EXPLORE & SEARCH｜地球探索与地点搜索"
+    },
+    {
+      "id": "850:260",
+      "name": "Main Content (S002 探索 / 国家级)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 51,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "850:981",
+      "sectionName": "01·EXPLORE & SEARCH｜地球探索与地点搜索"
+    },
+    {
+      "id": "850:372",
+      "name": "Main Content (S006 搜索 / 匹配结果)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 105,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "850:981",
+      "sectionName": "01·EXPLORE & SEARCH｜地球探索与地点搜索"
+    },
+    {
+      "id": "850:537",
+      "name": "N02-01_附近愿望_首次未开启定位-引导开定位",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 53,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "850:981",
+      "sectionName": "01·EXPLORE & SEARCH｜地球探索与地点搜索"
+    },
+    {
+      "id": "850:593",
+      "name": "N02-01_附近愿望_点击定位图标_选择城市引导",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 43,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "850:981",
+      "sectionName": "01·EXPLORE & SEARCH｜地球探索与地点搜索"
+    },
+    {
+      "id": "850:640",
+      "name": "N02-02_附近愿望_有数据列表",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 107,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "850:981",
+      "sectionName": "01·EXPLORE & SEARCH｜地球探索与地点搜索"
+    },
+    {
+      "id": "850:773",
+      "name": "N02-02_附近愿望_有数据列表",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 68,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "850:981",
+      "sectionName": "01·EXPLORE & SEARCH｜地球探索与地点搜索"
+    },
+    {
+      "id": "850:843",
+      "name": "N04-01_城市选择_全部地点",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 105,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "850:981",
+      "sectionName": "01·EXPLORE & SEARCH｜地球探索与地点搜索"
+    },
+    {
+      "id": "850:982",
+      "name": "N05-01_附近愿望_无回柬详情 1",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 69,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "850:1296",
+      "sectionName": "02·WISH DETAIL｜愿望详情"
+    },
+    {
+      "id": "850:1052",
+      "name": "N05-04_附近愿望_有1封回柬",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 72,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "850:1296",
+      "sectionName": "02·WISH DETAIL｜愿望详情"
+    },
+    {
+      "id": "850:1124",
+      "name": "N05-04_附近愿望_有多封回柬",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 75,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "850:1296",
+      "sectionName": "02·WISH DETAIL｜愿望详情"
+    },
+    {
+      "id": "850:1226",
+      "name": "Main Content 本人查看自己愿望",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 69,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "850:1296",
+      "sectionName": "02·WISH DETAIL｜愿望详情"
+    },
+    {
+      "id": "850:1297",
+      "name": "Main Content (S013 寄柬 / 默认编辑)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 81,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "850:2150",
+      "sectionName": "03·CREATE A WISH｜寄出愿望"
+    },
+    {
+      "id": "850:1382",
+      "name": "Main Content (S014 寄柬 / 回柬数量选项)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 97,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "850:2150",
+      "sectionName": "03·CREATE A WISH｜寄出愿望"
+    },
+    {
+      "id": "850:1479",
+      "name": "Main Content (S015 寄柬 / 开放期限选项)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 96,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "850:2150",
+      "sectionName": "03·CREATE A WISH｜寄出愿望"
+    },
+    {
+      "id": "850:1575",
+      "name": "Main Content (S014 寄柬 / 回柬数量选项/选项选中反馈)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 100,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "850:2150",
+      "sectionName": "03·CREATE A WISH｜寄出愿望"
+    },
+    {
+      "id": "850:1673",
+      "name": "Main Content (S015 寄柬 / 开放期限选项)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 99,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "850:2150",
+      "sectionName": "03·CREATE A WISH｜寄出愿望"
+    },
+    {
+      "id": "850:1771",
+      "name": "Main Content (S016 寄柬 / 愿望为空提示)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 83,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "850:2150",
+      "sectionName": "03·CREATE A WISH｜寄出愿望"
+    },
+    {
+      "id": "850:2041",
+      "name": "Main Content (S016 寄柬 / 地点为空提示)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 83,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "850:2150",
+      "sectionName": "03·CREATE A WISH｜寄出愿望"
+    },
+    {
+      "id": "850:1856",
+      "name": "Main Content (S017 寄柬 / 按钮按下及提交中)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 81,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "850:2150",
+      "sectionName": "03·CREATE A WISH｜寄出愿望"
+    },
+    {
+      "id": "850:1939",
+      "name": "Main Content (S018 寄柬 / 愿望寄出成功)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 102,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "850:2150",
+      "sectionName": "03·CREATE A WISH｜寄出愿望"
+    },
+    {
+      "id": "862:2151",
+      "name": "Main Content (S019 示例照片初始)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 65,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "862:2618",
+      "sectionName": "04 · SEND A REPLY｜回应愿望"
+    },
+    {
+      "id": "862:2256",
+      "name": "Main Content (S020 本地照片已选)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 65,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "862:2618",
+      "sectionName": "04 · SEND A REPLY｜回应愿望"
+    },
+    {
+      "id": "862:2333",
+      "name": "Main Content (S021 仅寄柬人可见)/未选择照片",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 67,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "862:2618",
+      "sectionName": "04 · SEND A REPLY｜回应愿望"
+    },
+    {
+      "id": "862:2401",
+      "name": "Main Content (S024 拍摄日期校验提示)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 67,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "862:2618",
+      "sectionName": "04 · SEND A REPLY｜回应愿望"
+    },
+    {
+      "id": "862:2470",
+      "name": "Main Content (S025 回柬提交中)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 68,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "862:2618",
+      "sectionName": "04 · SEND A REPLY｜回应愿望"
+    },
+    {
+      "id": "862:2539",
+      "name": "Main Content (S026 回柬寄出成功)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 79,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "862:2618",
+      "sectionName": "04 · SEND A REPLY｜回应愿望"
+    },
+    {
+      "id": "862:2619",
+      "name": "Main Content (S031 我收到的 / 有数据)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 74,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "862:3477",
+      "sectionName": "05 · RECEIVED LETTERS｜我的记录与收到的回应"
+    },
+    {
+      "id": "862:2691",
+      "name": "Main Content (S032 我收到的 / 空状态)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 58,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "862:3477",
+      "sectionName": "05 · RECEIVED LETTERS｜我的记录与收到的回应"
+    },
+    {
+      "id": "862:2746",
+      "name": "Main Content (S027 湖泊回柬详情)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 69,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "862:3477",
+      "sectionName": "05 · RECEIVED LETTERS｜我的记录与收到的回应"
+    },
+    {
+      "id": "862:2818",
+      "name": "Main Content (S027 湖泊回柬详情/下滑后)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 58,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "862:3477",
+      "sectionName": "05 · RECEIVED LETTERS｜我的记录与收到的回应"
+    },
+    {
+      "id": "862:2881",
+      "name": "Main Content (S028 京都回柬详情)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 68,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "862:3477",
+      "sectionName": "05 · RECEIVED LETTERS｜我的记录与收到的回应"
+    },
+    {
+      "id": "862:2952",
+      "name": "Main Content (S028 京都回柬详情/下滑后)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 57,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "862:3477",
+      "sectionName": "05 · RECEIVED LETTERS｜我的记录与收到的回应"
+    },
+    {
+      "id": "862:3014",
+      "name": "Main Content (S029 多照片及切换)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 68,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "862:3477",
+      "sectionName": "05 · RECEIVED LETTERS｜我的记录与收到的回应"
+    },
+    {
+      "id": "862:3096",
+      "name": "T01-01b_收到的回柬_可感谢按钮下滑状态",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 94,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "862:3477",
+      "sectionName": "05 · RECEIVED LETTERS｜我的记录与收到的回应"
+    },
+    {
+      "id": "862:3192",
+      "name": "T01-01b_收到的回柬_已感谢按钮下滑状态",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 94,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "862:3477",
+      "sectionName": "05 · RECEIVED LETTERS｜我的记录与收到的回应"
+    },
+    {
+      "id": "862:3288",
+      "name": "T02-01_我回过的_新感谢未读",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 89,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "862:3477",
+      "sectionName": "05 · RECEIVED LETTERS｜我的记录与收到的回应"
+    },
+    {
+      "id": "862:3369",
+      "name": "T02-01_我回过的_新感谢未读弹窗",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 107,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "862:3477",
+      "sectionName": "05 · RECEIVED LETTERS｜我的记录与收到的回应"
+    },
+    {
+      "id": "862:3478",
+      "name": "Main Content (S054 登录 / 默认邮箱输入)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 52,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "862:3585",
+      "sectionName": "06 · AUTHENTICATION｜手机号登录注册"
+    },
+    {
+      "id": "862:3530",
+      "name": "Main Content (S055 登录 / 提交占位反馈)",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 54,
+      "page": "844:201",
+      "pageName": "01 · CORE LOOP｜核心玩法闭环",
+      "section": "862:3585",
+      "sectionName": "06 · AUTHENTICATION｜手机号登录注册"
+    },
+    {
+      "id": "1008:32",
+      "name": "M01_我寄出的_有数据",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 86,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1009:715",
+      "sectionName": "01 · MAILBOX NAVIGATION"
+    },
+    {
+      "id": "1008:116",
+      "name": "M02_我寄出的_空状态",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 58,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1009:715",
+      "sectionName": "01 · MAILBOX NAVIGATION"
+    },
+    {
+      "id": "1008:171",
+      "name": "M04_我收到的_全部已读",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 75,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1009:715",
+      "sectionName": "01 · MAILBOX NAVIGATION"
+    },
+    {
+      "id": "1008:243",
+      "name": "M03_我收到的_有未读回应",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 80,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1009:715",
+      "sectionName": "01 · MAILBOX NAVIGATION"
+    },
+    {
+      "id": "1008:395",
+      "name": "M05_我收到的_空状态",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 58,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1009:715",
+      "sectionName": "01 · MAILBOX NAVIGATION"
+    },
+    {
+      "id": "1008:463",
+      "name": "M07_我回应的_有未读感谢",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 89,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1009:715",
+      "sectionName": "01 · MAILBOX NAVIGATION"
+    },
+    {
+      "id": "1009:556",
+      "name": "M06_我回应的_无未读感谢",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 86,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1009:715",
+      "sectionName": "01 · MAILBOX NAVIGATION"
+    },
+    {
+      "id": "1009:643",
+      "name": "M08_我回应的_空状态",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 58,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1009:715",
+      "sectionName": "01 · MAILBOX NAVIGATION"
+    },
+    {
+      "id": "1053:773",
+      "name": "W01_本人愿望详情_无回柬",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 117,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1053:772",
+      "sectionName": "02 · WISH MANAGEMENT｜愿望管理"
+    },
+    {
+      "id": "1053:874",
+      "name": "W02_本人愿望详情_有1封回柬",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 120,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1053:772",
+      "sectionName": "02 · WISH MANAGEMENT｜愿望管理"
+    },
+    {
+      "id": "1053:978",
+      "name": "W03_本人愿望详情_有多封回柬",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 123,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1053:772",
+      "sectionName": "02 · WISH MANAGEMENT｜愿望管理"
+    },
+    {
+      "id": "1053:1085",
+      "name": "W04_本人愿望详情_已暂停接收",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 123,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1053:772",
+      "sectionName": "02 · WISH MANAGEMENT｜愿望管理"
+    },
+    {
+      "id": "1053:1191",
+      "name": "W05_本人愿望详情_接收数量已满",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 123,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1053:772",
+      "sectionName": "02 · WISH MANAGEMENT｜愿望管理"
+    },
+    {
+      "id": "1053:1297",
+      "name": "W06_本人愿望详情_接收期限已到",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 123,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1053:772",
+      "sectionName": "02 · WISH MANAGEMENT｜愿望管理"
+    },
+    {
+      "id": "1053:1403",
+      "name": "W07_管理愿望_默认状态",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 122,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1053:772",
+      "sectionName": "02 · WISH MANAGEMENT｜愿望管理"
+    },
+    {
+      "id": "1053:1508",
+      "name": "W08_管理愿望_设置已修改",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 122,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1053:772",
+      "sectionName": "02 · WISH MANAGEMENT｜愿望管理"
+    },
+    {
+      "id": "1053:1616",
+      "name": "W09_回柬数量选择",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 139,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1053:772",
+      "sectionName": "02 · WISH MANAGEMENT｜愿望管理"
+    },
+    {
+      "id": "1053:1738",
+      "name": "W10_开放期限选择",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 139,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1053:772",
+      "sectionName": "02 · WISH MANAGEMENT｜愿望管理"
+    },
+    {
+      "id": "1053:1860",
+      "name": "W11_接收状态选择",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 137,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1053:772",
+      "sectionName": "02 · WISH MANAGEMENT｜愿望管理"
+    },
+    {
+      "id": "1074:3271",
+      "name": "W12_删除正式愿望_确认",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 132,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1053:772",
+      "sectionName": "02 · WISH MANAGEMENT｜愿望管理"
+    },
+    {
+      "id": "1074:3302",
+      "name": "W13_删除正式愿望_成功",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 88,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1053:772",
+      "sectionName": "02 · WISH MANAGEMENT｜愿望管理"
+    },
+    {
+      "id": "1059:2009",
+      "name": "D01_草稿箱_有草稿",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 68,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1059:2008",
+      "sectionName": "03 · DRAFTS｜草稿管理"
+    },
+    {
+      "id": "1059:2085",
+      "name": "D02_草稿箱_空状态",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 37,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1059:2008",
+      "sectionName": "03 · DRAFTS｜草稿管理"
+    },
+    {
+      "id": "1059:2130",
+      "name": "D03_继续编辑_恢复草稿",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 79,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1059:2008",
+      "sectionName": "03 · DRAFTS｜草稿管理"
+    },
+    {
+      "id": "1059:2215",
+      "name": "D04_未保存修改_离开确认",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 88,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1059:2008",
+      "sectionName": "03 · DRAFTS｜草稿管理"
+    },
+    {
+      "id": "1059:2269",
+      "name": "D05_草稿保存成功_反馈",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 70,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1059:2008",
+      "sectionName": "03 · DRAFTS｜草稿管理"
+    },
+    {
+      "id": "1059:2282",
+      "name": "D06_删除草稿_确认",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 78,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1059:2008",
+      "sectionName": "03 · DRAFTS｜草稿管理"
+    },
+    {
+      "id": "1060:2312",
+      "name": "D07_删除草稿后_剩余1封",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 54,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1059:2008",
+      "sectionName": "03 · DRAFTS｜草稿管理"
+    },
+    {
+      "id": "1064:2378",
+      "name": "G01_收到的回柬_可感谢",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 96,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1064:2377",
+      "sectionName": "04 · GRATITUDE｜感谢机制"
+    },
+    {
+      "id": "1064:2476",
+      "name": "G02_感谢发送成功_已感谢",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 96,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1064:2377",
+      "sectionName": "04 · GRATITUDE｜感谢机制"
+    },
+    {
+      "id": "1064:2574",
+      "name": "G03_感谢发送失败_可重试",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 98,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1064:2377",
+      "sectionName": "04 · GRATITUDE｜感谢机制"
+    },
+    {
+      "id": "1064:2674",
+      "name": "G04_我回应的_收到新感谢",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 89,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1064:2377",
+      "sectionName": "04 · GRATITUDE｜感谢机制"
+    },
+    {
+      "id": "1064:2766",
+      "name": "G06_收下感谢后_已读",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 86,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1064:2377",
+      "sectionName": "04 · GRATITUDE｜感谢机制"
+    },
+    {
+      "id": "1064:2857",
+      "name": "G05_收到感谢弹窗",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 107,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1064:2377",
+      "sectionName": "04 · GRATITUDE｜感谢机制"
+    },
+    {
+      "id": "1067:4639",
+      "name": "N01_首页_单封新回柬提醒",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 63,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1067:4638",
+      "sectionName": "05 · IN-APP NOTIFICATIONS｜站内提醒"
+    },
+    {
+      "id": "1067:4703",
+      "name": "N02_首页_多封回柬合并提醒",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 63,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1067:4638",
+      "sectionName": "05 · IN-APP NOTIFICATIONS｜站内提醒"
+    },
+    {
+      "id": "1067:4767",
+      "name": "N03_暂时关闭提醒_未读保留",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 47,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1067:4638",
+      "sectionName": "05 · IN-APP NOTIFICATIONS｜站内提醒"
+    },
+    {
+      "id": "1067:4815",
+      "name": "N04_信箱_3封未读",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 80,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1067:4638",
+      "sectionName": "05 · IN-APP NOTIFICATIONS｜站内提醒"
+    },
+    {
+      "id": "1067:4897",
+      "name": "N05_打开最新回柬_仍有未读",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 69,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1067:4638",
+      "sectionName": "05 · IN-APP NOTIFICATIONS｜站内提醒"
+    },
+    {
+      "id": "1067:4979",
+      "name": "N06_阅读1封后_剩余2封未读",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 80,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1067:4638",
+      "sectionName": "05 · IN-APP NOTIFICATIONS｜站内提醒"
+    },
+    {
+      "id": "1067:5061",
+      "name": "N07_全部回柬已读",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 75,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1067:4638",
+      "sectionName": "05 · IN-APP NOTIFICATIONS｜站内提醒"
+    },
+    {
+      "id": "1067:5140",
+      "name": "N08_回柬与感谢同时未读",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 82,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1067:4638",
+      "sectionName": "05 · IN-APP NOTIFICATIONS｜站内提醒"
+    },
+    {
+      "id": "1067:5224",
+      "name": "N09_信箱内_明信片预览提醒",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 96,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1067:4638",
+      "sectionName": "05 · IN-APP NOTIFICATIONS｜站内提醒"
+    },
+    {
+      "id": "1068:3209",
+      "name": "N10_回柬已读_感谢仍未读",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 78,
+      "page": "1008:26",
+      "pageName": "02 · MAILBOX & MANAGEMENT",
+      "section": "1067:4638",
+      "sectionName": "05 · IN-APP NOTIFICATIONS｜站内提醒"
+    },
+    {
+      "id": "1084:860",
+      "name": "EB01_信箱空状态_查看我的地球入口",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 62,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1084:859",
+      "sectionName": "04 · ENTRY｜入口状态"
+    },
+    {
+      "id": "1084:875",
+      "name": "EB02_我收到的有数据_查看我的地球入口",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 82,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1084:859",
+      "sectionName": "04 · ENTRY｜入口状态"
+    },
+    {
+      "id": "1084:902",
+      "name": "EB03_我寄出的有数据_查看我的地球入口",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 88,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1084:859",
+      "sectionName": "04 · ENTRY｜入口状态"
+    },
+    {
+      "id": "1091:1682",
+      "name": "EB04_回柬成功_查看我的地球",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 79,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1084:859",
+      "sectionName": "04 · ENTRY｜入口状态"
+    },
+    {
+      "id": "1092:5032",
+      "name": "EB05_我收到的_全部已读_个人地球入口",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 77,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1084:859",
+      "sectionName": "04 · ENTRY｜入口状态"
+    },
+    {
+      "id": "1092:5057",
+      "name": "EB06_我收到的_空状态_个人地球入口",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 62,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1084:859",
+      "sectionName": "04 · ENTRY｜入口状态"
+    },
+    {
+      "id": "1092:5072",
+      "name": "EB07_我回应的_空状态_个人地球入口",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 62,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1084:859",
+      "sectionName": "04 · ENTRY｜入口状态"
+    },
+    {
+      "id": "1091:581",
+      "name": "E01_我的地球_初始空状态",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 52,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1091:578",
+      "sectionName": "01 · MY EARTH｜个人地球"
+    },
+    {
+      "id": "1091:641",
+      "name": "E02_我的地球_有光点及互动统计",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 45,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1091:578",
+      "sectionName": "01 · MY EARTH｜个人地球"
+    },
+    {
+      "id": "1091:695",
+      "name": "E03_城市光点_单封回应",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 63,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1091:578",
+      "sectionName": "01 · MY EARTH｜个人地球"
+    },
+    {
+      "id": "1091:770",
+      "name": "E04_城市光点_多封回应",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 57,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1091:578",
+      "sectionName": "01 · MY EARTH｜个人地球"
+    },
+    {
+      "id": "1091:837",
+      "name": "E05_城市光点_展开回应详情",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 65,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1091:578",
+      "sectionName": "01 · MY EARTH｜个人地球"
+    },
+    {
+      "id": "1091:908",
+      "name": "E06_我的地球_数据加载中",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 39,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1091:578",
+      "sectionName": "01 · MY EARTH｜个人地球"
+    },
+    {
+      "id": "1091:955",
+      "name": "E07_我的地球_加载失败",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 48,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1091:578",
+      "sectionName": "01 · MY EARTH｜个人地球"
+    },
+    {
+      "id": "1091:1011",
+      "name": "V01_展示设置_关闭状态",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 57,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1091:579",
+      "sectionName": "02 · EARTH DISPLAY｜展示设置"
+    },
+    {
+      "id": "1091:1078",
+      "name": "V02_展示设置_勾选未保存",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 58,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1091:579",
+      "sectionName": "02 · EARTH DISPLAY｜展示设置"
+    },
+    {
+      "id": "1091:1147",
+      "name": "V03_展示设置_已开启",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 58,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1091:579",
+      "sectionName": "02 · EARTH DISPLAY｜展示设置"
+    },
+    {
+      "id": "1091:1216",
+      "name": "V04_展示设置_取消勾选未保存",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 57,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1091:579",
+      "sectionName": "02 · EARTH DISPLAY｜展示设置"
+    },
+    {
+      "id": "1091:1283",
+      "name": "V05_展示设置_保存成功",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 47,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1091:579",
+      "sectionName": "02 · EARTH DISPLAY｜展示设置"
+    },
+    {
+      "id": "1091:1339",
+      "name": "V06_展示设置_保存失败",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 60,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1091:579",
+      "sectionName": "02 · EARTH DISPLAY｜展示设置"
+    },
+    {
+      "id": "1091:1410",
+      "name": "V07_公开预览_拟开启展示",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 36,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1091:579",
+      "sectionName": "02 · EARTH DISPLAY｜展示设置"
+    },
+    {
+      "id": "1091:1455",
+      "name": "V08_公开预览_拟关闭展示",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 36,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1091:579",
+      "sectionName": "02 · EARTH DISPLAY｜展示设置"
+    },
+    {
+      "id": "1093:1490",
+      "name": "V09_展示设置_保存中",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 58,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1091:579",
+      "sectionName": "02 · EARTH DISPLAY｜展示设置"
+    },
+    {
+      "id": "1091:1500",
+      "name": "O01_他人的地球_匿名只读展示",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 40,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1091:580",
+      "sectionName": "03 · OTHER'S EARTH｜他人的地球"
+    },
+    {
+      "id": "1091:1549",
+      "name": "O02_对方暂未开放地球",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 33,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1091:580",
+      "sectionName": "03 · OTHER'S EARTH｜他人的地球"
+    },
+    {
+      "id": "1091:1641",
+      "name": "O04_他人的地球_加载失败",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 33,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1091:580",
+      "sectionName": "03 · OTHER'S EARTH｜他人的地球"
+    },
+    {
+      "id": "1092:4964",
+      "name": "O03_返回原回柬详情",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 65,
+      "page": "1077:2143",
+      "pageName": "03 · MY EARTH｜我的地球",
+      "section": "1091:580",
+      "sectionName": "03 · OTHER'S EARTH｜他人的地球"
+    },
+    {
+      "id": "1100:408",
+      "name": "PN01_App外顶部通知_单封可预览",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 39,
+      "page": "1100:406",
+      "pageName": "04 · EXTERNAL NOTIFICATIONS｜系统通知",
+      "section": "1100:407",
+      "sectionName": "01 · EXTERNAL BANNER｜App外顶部通知"
+    },
+    {
+      "id": "1100:448",
+      "name": "PN02_App外顶部通知_隐藏内容预览",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 37,
+      "page": "1100:406",
+      "pageName": "04 · EXTERNAL NOTIFICATIONS｜系统通知",
+      "section": "1100:407",
+      "sectionName": "01 · EXTERNAL BANNER｜App外顶部通知"
+    },
+    {
+      "id": "1100:486",
+      "name": "PN03_App外顶部通知_多封合并",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 39,
+      "page": "1100:406",
+      "pageName": "04 · EXTERNAL NOTIFICATIONS｜系统通知",
+      "section": "1100:407",
+      "sectionName": "01 · EXTERNAL BANNER｜App外顶部通知"
+    },
+    {
+      "id": "1100:527",
+      "name": "PN04_锁屏未解锁_隐藏内容",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 33,
+      "page": "1100:406",
+      "pageName": "04 · EXTERNAL NOTIFICATIONS｜系统通知",
+      "section": "1100:526",
+      "sectionName": "02 · LOCK SCREEN｜锁屏通知"
+    },
+    {
+      "id": "1100:561",
+      "name": "PN05_锁屏已解锁_允许内容预览",
+      "type": "FRAME",
+      "width": 390,
+      "height": 844,
+      "count": 38,
+      "page": "1100:406",
+      "pageName": "04 · EXTERNAL NOTIFICATIONS｜系统通知",
+      "section": "1100:526",
+      "sectionName": "02 · LOCK SCREEN｜锁屏通知"
+    }
+  ]
+}

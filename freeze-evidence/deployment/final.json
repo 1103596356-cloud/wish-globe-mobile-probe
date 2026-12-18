@@ -1,0 +1,13 @@
+{
+  "git": "c9a92266757ebdb0e94fd5299af3f2d900fbe67d",
+  "tree": "1f9e71187c7e1c437917e9e4d6fa5fcefac9a649",
+  "deploy": "dep-dcicll3l550s738ggbsg",
+  "status": "live",
+  "url": "https://wish-globe-public-read.onrender.com/h5-preview/",
+  "backend": "same existing Node API /api/v1, unchanged migrations and permissions",
+  "supabase_project": "fpxihvyjajswouvztwwa",
+  "migration": "20261217022517_mowink_h5",
+  "original_h5_unchanged": true,
+  "verified_resources": 174,
+  "test_scope": "Latest deployed frontend verified against real A/B business, navigation, back/cache and bounded cleanup; isolated fixtures separately labeled."
+}

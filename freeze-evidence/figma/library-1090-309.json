@@ -1,0 +1,73 @@
+{
+  "id": "1090:309",
+  "name": "MOWINK Components · Personal Earth",
+  "notes": [],
+  "components": [
+    {
+      "id": "1090:310",
+      "name": "Icon Button / Earth Display",
+      "type": "COMPONENT",
+      "parent": "1090:309"
+    },
+    {
+      "id": "1090:315",
+      "name": "Earth / Interaction Statistics",
+      "type": "COMPONENT",
+      "parent": "1090:309"
+    },
+    {
+      "id": "1090:322",
+      "name": "Earth / Globe Surface",
+      "type": "COMPONENT",
+      "parent": "1090:309"
+    },
+    {
+      "id": "1090:331",
+      "name": "Button / Secondary Navigation",
+      "type": "COMPONENT",
+      "parent": "1090:309"
+    },
+    {
+      "id": "1090:339",
+      "name": "Control / Earth Display Selection",
+      "type": "COMPONENT_SET",
+      "parent": "1090:309"
+    },
+    {
+      "id": "1090:334",
+      "name": "State=Unchecked",
+      "type": "COMPONENT",
+      "parent": "1090:339"
+    },
+    {
+      "id": "1090:336",
+      "name": "State=Checked",
+      "type": "COMPONENT",
+      "parent": "1090:339"
+    },
+    {
+      "id": "1090:340",
+      "name": "Sheet / Earth Display",
+      "type": "COMPONENT",
+      "parent": "1090:309"
+    },
+    {
+      "id": "1090:353",
+      "name": "Card / Earth Reply Thumbnail",
+      "type": "COMPONENT",
+      "parent": "1090:309"
+    },
+    {
+      "id": "1090:354",
+      "name": "Sheet / Earth Replies Multiple",
+      "type": "COMPONENT",
+      "parent": "1090:309"
+    },
+    {
+      "id": "1090:367",
+      "name": "Overlay / Earth Sheet Backdrop",
+      "type": "COMPONENT",
+      "parent": "1090:309"
+    }
+  ]
+}

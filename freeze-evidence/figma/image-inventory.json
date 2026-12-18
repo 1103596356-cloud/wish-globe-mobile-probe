@@ -1,0 +1,110 @@
+{
+  "5b1ab62c461b28596200e9d212568ab6aabfcd06": {
+    "id": "850:542",
+    "name": "Image",
+    "bounds": [
+      0,
+      0,
+      390,
+      844
+    ],
+    "frame": "850:537",
+    "file": "preview/design/850-537.json"
+  },
+  "15cdda6bbcdca2923b9894b85fbe0a105b1154d2": {
+    "id": "I1091:642;1090:323",
+    "name": "Image",
+    "bounds": [
+      0,
+      12,
+      390,
+      844
+    ],
+    "frame": "1091:641",
+    "file": "preview/design/1091-641.json"
+  },
+  "59f12a2a7e3060a9fcd171bb3b981f6fe68a5f23": {
+    "id": "850:987",
+    "name": "Image",
+    "bounds": [
+      0,
+      0,
+      390,
+      844
+    ],
+    "frame": "850:982",
+    "file": "preview/design/850-982.json"
+  },
+  "4c054cbff818b242c0d009ab1254d88655e88154": {
+    "id": "I1018:1321;1018:1058",
+    "name": "Image (用于界面排版演示的彩色地点照片)",
+    "bounds": [
+      9,
+      9,
+      306,
+      205
+    ],
+    "frame": "862:2952",
+    "file": "preview/design/862-2952.json"
+  },
+  "e341e12e2ffc1e3c334f3d06accc422bcfab7df8": {
+    "id": "I1039:2458;850:1206",
+    "name": "Image (第1封回柬缩略图)",
+    "bounds": [
+      0.9136,
+      0.9131,
+      94.0435,
+      92.2174
+    ],
+    "frame": "862:2952",
+    "file": "preview/design/862-2952.json"
+  },
+  "4a257237833077ce74e82a2e8dc9255f266f0265": {
+    "id": "I1064:2416;1035:252",
+    "name": "T01-01b_收到的回柬_可感谢按钮下滑状态 2",
+    "bounds": [
+      0,
+      0,
+      47,
+      55
+    ],
+    "frame": "1064:2378",
+    "file": "preview/design/1064-2378.json"
+  },
+  "5c4debd0eab9e888a964d216bb886dd9029796ea": {
+    "id": "850:219",
+    "name": "Image",
+    "bounds": [
+      0,
+      0,
+      390,
+      844
+    ],
+    "frame": "850:214",
+    "file": "preview/design/850-214.json"
+  },
+  "9ba0a0fe30a85cb2592a150a18cde2cda203a405": {
+    "id": "I1013:1088;1031:177;1018:1058",
+    "name": "Image (用于界面排版演示的彩色地点照片)",
+    "bounds": [
+      9,
+      9,
+      306,
+      205
+    ],
+    "frame": "862:2539",
+    "file": "preview/design/862-2539.json"
+  },
+  "d6ba8df25e6b472ff1a95be05a7e925b3bc297a4": {
+    "id": "850:370",
+    "name": "Image",
+    "bounds": [
+      0,
+      0,
+      390,
+      844
+    ],
+    "frame": "850:325",
+    "file": "preview/design/850-325.json"
+  }
+}

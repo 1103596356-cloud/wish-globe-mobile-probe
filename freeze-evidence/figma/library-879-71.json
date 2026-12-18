@@ -1,0 +1,283 @@
+{
+  "id": "879:71",
+  "name": "MOWINK Design System · Foundations",
+  "notes": [
+    {
+      "id": "879:72",
+      "text": "MOWINK / DESIGN SYSTEM / V1.0.4"
+    },
+    {
+      "id": "879:73",
+      "text": "某刻 MOWINK 设计系统"
+    },
+    {
+      "id": "879:74",
+      "text": "从真实产品界面提取的设计基础、组件规范与 Codex 接入依据。"
+    },
+    {
+      "id": "879:75",
+      "text": "CORE LOOP FROZEN  /  INTEGER TOKENS  /  LOCAL COMPONENT LIBRARY"
+    },
+    {
+      "id": "879:77",
+      "text": "01 / Typography 字体系统"
+    },
+    {
+      "id": "879:78",
+      "text": "中文标题与情绪表达：Noto Serif SC Regular；中文正文与功能信息：Noto Sans SC；英文 UI 与数字：Inter。"
+    },
+    {
+      "id": "879:79",
+      "text": "Noto Serif SC · Display 36/51 · Heading 27/39 · Heading M 23/32 · Heading S 19/28"
+    },
+    {
+      "id": "879:80",
+      "text": "Noto Sans SC · Body 16/24 · Body M 14/21 · Body S 13/18 · Body Relaxed 13/25 · Label 13/18、12/16、10/14 · Secondary 12/16"
+    },
+    {
+      "id": "879:81",
+      "text": "Inter · Display 49/59 · Heading 37/46 · Body 14/21 · Body S 12/18 · Label 10/14 · Meta 10/15"
+    },
+    {
+      "id": "879:82",
+      "text": "库内采用可加载的 Noto Serif SC、Noto Sans SC、Inter。冻结稿 Songti SC / Georgia 保留原样；组件库使用 Noto 作为替代，非逐像素等同。"
+    },
+    {
+      "id": "879:84",
+      "text": "02 / Color 色彩系统"
+    },
+    {
+      "id": "879:85",
+      "text": "Core Loop 色彩：黑、炭灰、暖白、橙色；补充白色信箱底、玻璃面板、拖动条及输入文字语义色。"
+    },
+    {
+      "id": "879:87",
+      "text": "black/950  #0D0D0D"
+    },
+    {
+      "id": "879:89",
+      "text": "black/900  #181818"
+    },
+    {
+      "id": "879:91",
+      "text": "black/850  #232323"
+    },
+    {
+      "id": "879:93",
+      "text": "black/800  #303030"
+    },
+    {
+      "id": "879:95",
+      "text": "ivory/100  #F3F2F0"
+    },
+    {
+      "id": "879:97",
+      "text": "gray/500  #888888"
+    },
+    {
+      "id": "879:99",
+      "text": "orange/400  #EF9B5B"
+    },
+    {
+      "id": "879:101",
+      "text": "gray/100  #F1F1F1"
+    },
+    {
+      "id": "983:25",
+      "text": "sheet-success · #1E1E1F / 70%"
+    },
+    {
+      "id": "983:27",
+      "text": "glass-subtle · #FFF / 11%"
+    },
+    {
+      "id": "983:29",
+      "text": "gray/250 · #CECECE"
+    },
+    {
+      "id": "983:31",
+      "text": "gray/350 · #ACACAC"
+    },
+    {
+      "id": "983:33",
+      "text": "gray/450 · #999999"
+    },
+    {
+      "id": "879:103",
+      "text": "03 / Spacing & Shape 间距与形状"
+    },
+    {
+      "id": "879:104",
+      "text": "Spacing tokens：0 / 2 / 4 / 6 / 8 / 10 / 12 / 13 / 15 / 16 / 20 / 24 / 25 / 28 / 32 / 40 / 48 / 64；内容边距25px；最小点击热区44px。"
+    },
+    {
+      "id": "879:105",
+      "text": "Radius tokens：0 / 8 / 10 / 12 / 14 / 16 / 18 / 19 / 20 / 24 / 31 / 32 / 999；按钮19–20；输入框18；普通弹层31；成功弹窗顶部32。"
+    },
+    {
+      "id": "879:106",
+      "text": "Control sizes：Search 340×48；Primary 338×56 / 340×56；Secondary 338×43；Phone / Date 340×54；OTP 42×52；Mailbox 40×40；Hit area ≥44×44。"
+    },
+    {
+      "id": "879:107",
+      "text": "所有公开 Token 数值为整数。13px、15px、25px 等非 4 倍数间距保留为现有界面来源值，不擅自改动已确认页面。"
+    },
+    {
+      "id": "879:109",
+      "text": "04 / Effects 效果"
+    },
+    {
+      "id": "879:110",
+      "text": "Shadow / Reply Thumbnail：x0 · y9 · blur23 · spread0 · black 27%。"
+    },
+    {
+      "id": "879:111",
+      "text": "Shadow / Article Panel：1px outline + x0 · y15 · blur21；用于明信片/文章承载面。"
+    },
+    {
+      "id": "879:112",
+      "text": "Blur / Bottom Sheet 25px；Panel 18px；Search Field 48px + shadow y8/blur26；Dialog Backdrop 14px；Reply Success 30px + shadow y-15/blur50；Bottom Sheet shadow y-16/blur48."
+    },
+    {
+      "id": "879:114",
+      "text": "05 / Icon 规范"
+    },
+    {
+      "id": "879:115",
+      "text": "Icon direction：existing。保留现有图形资产，不重绘、不替换图标语言；My Records / Mailbox 使用白底黑色信箱图形。"
+    },
+    {
+      "id": "879:116",
+      "text": "图标按钮视觉尺寸可小于44px，实际点击热区至少44×44。信箱未读点12px（右上角外溢）；独立通用 Badge 6px。"
+    },
+    {
+      "id": "879:118",
+      "text": "06 / Governance 设计治理"
+    },
+    {
+      "id": "879:119",
+      "text": "视觉事实优先级：冻结的 01 · CORE LOOP → 01 · Screens 中未被 Core Loop 覆盖的已确认界面 → 设计系统组件。旧 Frame 仅作参考。"
+    },
+    {
+      "id": "879:120",
+      "text": "设计系统独立于产品页面。Token 与组件在本页治理；不批量替换、不重排、不改动已确认的 Core Loop 页面。"
+    },
+    {
+      "id": "879:121",
+      "text": "组件层级：Foundation → Primitive → Component → Pattern → Screen。基础组件优先复用，复杂业务流程留在页面模式层。"
+    },
+    {
+      "id": "879:122",
+      "text": "状态覆盖：Default / Pressed / Focused / Disabled / Invalid / Empty / Partial / Complete；状态由 Variant 表达，不复制散落图层。"
+    },
+    {
+      "id": "879:123",
+      "text": "组件命名采用 Category / Name；Variant 使用 State、Count、Active 等明确属性；文案通过 Text Properties 暴露。"
+    },
+    {
+      "id": "879:125",
+      "text": "07 / System Status & Scope · 系统状态与范围"
+    },
+    {
+      "id": "879:126",
+      "text": "v1.0.4：Core Loop 与 Mailbox 页面接入母组件；补充地点、愿望卡、日期、返回与照片操作。先驱和 Plus 主题独立扩展。"
+    },
+    {
+      "id": "879:127",
+      "text": "本地组件已建立在 MOWINK Design System 页面，可供当前文件复用；发布为团队共享 Library 是独立的 Figma 发布动作。"
+    },
+    {
+      "id": "879:128",
+      "text": "公开规范中的字号、行高、字距、组件外框尺寸、间距、圆角和描边宽度均为整数。原始矢量路径与受保护实例内部坐标保留亚像素精度，以避免图形失真。"
+    },
+    {
+      "id": "879:129",
+      "text": "Phase 1：Core Loop、寄柬、回柬、回应查看；手机号/OTP 组件暂为草案（认证页面仍为视觉占位）。Phase 2：完整信箱、愿望管理及扩展展示。"
+    },
+    {
+      "id": "879:130",
+      "text": "Codex 接入：重新读取 v1.0.4 Variables、Text Styles、Components、Variants、Properties。页面 ID 不变，内部实例 ID 已更新。"
+    },
+    {
+      "id": "879:131",
+      "text": "MOWINK DESIGN SYSTEM · V1.0.4 · 2026.12.14 · COMPONENT INTEGRATION"
+    },
+    {
+      "id": "886:71",
+      "text": "08 / Typography Scale 字体层级"
+    },
+    {
+      "id": "886:72",
+      "text": "CN / Display · Noto Serif SC Regular · 36 / 51"
+    },
+    {
+      "id": "886:73",
+      "text": "某刻，遇见彼处。"
+    },
+    {
+      "id": "886:74",
+      "text": "CN / Heading · Noto Serif SC Regular · 27 / 39"
+    },
+    {
+      "id": "886:75",
+      "text": "CN / Body · Noto Sans SC Regular · 16 / 24"
+    },
+    {
+      "id": "886:76",
+      "text": "CN / Label · Noto Sans SC Medium · 13 / 18"
+    },
+    {
+      "id": "886:77",
+      "text": "我的信箱  ·  附近的愿望  ·  搜索国家、城市或地区"
+    },
+    {
+      "id": "886:78",
+      "text": "EN / Inter · Display 49/59 · Heading 37/46 · Body 14/21 · Label 10/14"
+    },
+    {
+      "id": "886:79",
+      "text": "补充：CN Heading M 23/32、S 19/28；Body M 14/21、S 13/18；寄柬输入 21/35（衬线），回柬输入及成功正文 13/25（无衬线）；Meta 10/17，次按钮 12/16。"
+    },
+    {
+      "id": "946:25",
+      "text": "09 / Layout & Grid · 布局系统"
+    },
+    {
+      "id": "946:26",
+      "text": "Reference viewport：390×844。内容区338–340px；水平边距25–26px。Search 340×48；Primary 338/340×56；Textarea 338×145（寄柬）/117（回柬）；最小点击热区44×44。地图、光点、照片裁切是特殊画布，不强行套用 Auto Layout。"
+    },
+    {
+      "id": "946:28",
+      "text": "10 / Component Architecture · 组件架构"
+    },
+    {
+      "id": "946:29",
+      "text": "层级：Foundation → Primitive → Component → Pattern → Screen。组件命名：Button / Primary、Field / Search、Card / Reply Postcard、Sheet / Wish Preview。Variant 属性使用 State、Count、Active；文案使用 Label、Placeholder、Value、Date、From、Wish、Location 等 Text Properties。优先使用实例，不随意 Detach。"
+    },
+    {
+      "id": "946:31",
+      "text": "11 / Interaction & Accessibility · 交互与可访问性"
+    },
+    {
+      "id": "946:32",
+      "text": "状态必须覆盖默认、按下、聚焦、禁用、无效、空、部分输入和完成。焦点使用橙色强调；禁用状态降低对比度但不能只靠颜色表达。图标视觉尺寸可小于 44px，但实际点击热区至少 44×44px。照片公开授权、GPS 清理和隐私遮蔽属于业务/安全逻辑，不能只依赖前端组件。"
+    },
+    {
+      "id": "946:34",
+      "text": "12 / Codex Handoff & Versioning · Codex 交付"
+    },
+    {
+      "id": "946:35",
+      "text": "来源优先级：01 · CORE LOOP 为首期视觉基准，02 · MAILBOX & MANAGEMENT 为第二批信箱基准。认证占位不等于完整流程。v1.0.4。"
+    },
+    {
+      "id": "946:37",
+      "text": "13 / Theme Architecture · 主题体系"
+    },
+    {
+      "id": "946:38",
+      "text": "当前 v1.0.2 的语义色覆盖原初深色主题。先驱浅色皮肤与后续 Plus 主题独立扩展：复用组件和语义 Token，只切换主题值。待主题页面冻结后建立对应模式，不先猜测配色。"
+    }
+  ],
+  "components": []
+}

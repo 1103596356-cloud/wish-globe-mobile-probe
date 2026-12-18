@@ -1,0 +1,65 @@
+[
+  {
+    "hash": "4a257237833077ce74e82a2e8dc9255f266f0265",
+    "node": "I1064:2416;1035:252",
+    "frame": "1064:2378",
+    "file": "preview/assets/4a257237833077ce74e82a2e8dc9255f266f0265.png",
+    "kind": "source-image"
+  },
+  {
+    "hash": "e341e12e2ffc1e3c334f3d06accc422bcfab7df8",
+    "node": "I1039:2458;850:1206",
+    "frame": "862:2952",
+    "file": "preview/assets/e341e12e2ffc1e3c334f3d06accc422bcfab7df8.png",
+    "kind": "source-image"
+  },
+  {
+    "hash": "d6ba8df25e6b472ff1a95be05a7e925b3bc297a4",
+    "node": "850:370",
+    "frame": "850:325",
+    "file": "preview/assets/d6ba8df25e6b472ff1a95be05a7e925b3bc297a4.png",
+    "kind": "source-image"
+  },
+  {
+    "hash": "59f12a2a7e3060a9fcd171bb3b981f6fe68a5f23",
+    "node": "850:987",
+    "frame": "850:982",
+    "file": "preview/assets/59f12a2a7e3060a9fcd171bb3b981f6fe68a5f23.png",
+    "kind": "source-image"
+  },
+  {
+    "hash": "4c054cbff818b242c0d009ab1254d88655e88154",
+    "node": "I1018:1321;1018:1058",
+    "frame": "862:2952",
+    "file": "preview/assets/4c054cbff818b242c0d009ab1254d88655e88154.png",
+    "kind": "source-image"
+  },
+  {
+    "hash": "9ba0a0fe30a85cb2592a150a18cde2cda203a405",
+    "node": "I1013:1088;1031:177;1018:1058",
+    "frame": "862:2539",
+    "file": "preview/assets/9ba0a0fe30a85cb2592a150a18cde2cda203a405.png",
+    "kind": "source-image"
+  },
+  {
+    "hash": "5b1ab62c461b28596200e9d212568ab6aabfcd06",
+    "node": "850:542",
+    "frame": "850:537",
+    "file": "preview/assets/5b1ab62c461b28596200e9d212568ab6aabfcd06.png",
+    "kind": "source-image"
+  },
+  {
+    "hash": "5c4debd0eab9e888a964d216bb886dd9029796ea",
+    "node": "850:219",
+    "frame": "850:214",
+    "file": "preview/assets/5c4debd0eab9e888a964d216bb886dd9029796ea.png",
+    "kind": "source-image"
+  },
+  {
+    "hash": "15cdda6bbcdca2923b9894b85fbe0a105b1154d2",
+    "node": "I1091:642;1090:323",
+    "frame": "1091:641",
+    "file": "preview/assets/15cdda6bbcdca2923b9894b85fbe0a105b1154d2.png",
+    "kind": "visual-reference-globe"
+  }
+]

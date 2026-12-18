@@ -1,0 +1,1323 @@
+[
+  {
+    "id": "S:a869cca3b8ce5a4f12c6dc7ff01f1fec5db830e5,",
+    "name": "Source/Inter/9 Regular",
+    "fontName": {
+      "family": "Inter",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400,
+        "slnt": 0
+      }
+    },
+    "fontSize": 9,
+    "lineHeight": {
+      "unit": "AUTO"
+    },
+    "letterSpacing": {
+      "unit": "PERCENT",
+      "value": 0
+    },
+    "description": "Observed source reference only; not a final semantic typography token."
+  },
+  {
+    "id": "S:f5713765ed551d13906b374f044540e82db02cd6,",
+    "name": "Source/Inter/10 Regular",
+    "fontName": {
+      "family": "Inter",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400,
+        "slnt": 0
+      }
+    },
+    "fontSize": 10,
+    "lineHeight": {
+      "unit": "AUTO"
+    },
+    "letterSpacing": {
+      "unit": "PERCENT",
+      "value": 0
+    },
+    "description": "Observed source reference only; not a final semantic typography token."
+  },
+  {
+    "id": "S:a6ba3ea73e9387305e28d39361d088050a9eef66,",
+    "name": "Source/Inter/11 Regular",
+    "fontName": {
+      "family": "Inter",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400,
+        "slnt": 0
+      }
+    },
+    "fontSize": 11,
+    "lineHeight": {
+      "unit": "AUTO"
+    },
+    "letterSpacing": {
+      "unit": "PERCENT",
+      "value": 0
+    },
+    "description": "Observed source reference only; not a final semantic typography token."
+  },
+  {
+    "id": "S:7d83c972001bd66b903f60deea877873d7b1218f,",
+    "name": "Source/Inter/12 Regular",
+    "fontName": {
+      "family": "Inter",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400,
+        "slnt": 0
+      }
+    },
+    "fontSize": 12,
+    "lineHeight": {
+      "unit": "AUTO"
+    },
+    "letterSpacing": {
+      "unit": "PERCENT",
+      "value": 0
+    },
+    "description": "Observed source reference only; not a final semantic typography token."
+  },
+  {
+    "id": "S:f21376c1060e03cef9791171eec57354987c9746,",
+    "name": "Source/Inter/13 Regular",
+    "fontName": {
+      "family": "Inter",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400,
+        "slnt": 0
+      }
+    },
+    "fontSize": 13,
+    "lineHeight": {
+      "unit": "AUTO"
+    },
+    "letterSpacing": {
+      "unit": "PERCENT",
+      "value": 0
+    },
+    "description": "Observed source reference only; not a final semantic typography token."
+  },
+  {
+    "id": "S:6f5fdba4150f4e683e7b9d03a6b7acdf12bb582b,",
+    "name": "Source/Inter/14 Regular",
+    "fontName": {
+      "family": "Inter",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400,
+        "slnt": 0
+      }
+    },
+    "fontSize": 14,
+    "lineHeight": {
+      "unit": "AUTO"
+    },
+    "letterSpacing": {
+      "unit": "PERCENT",
+      "value": 0
+    },
+    "description": "Observed source reference only; not a final semantic typography token."
+  },
+  {
+    "id": "S:f1378df5f342a8d57435d447020ad048d53c9259,",
+    "name": "Source/Inter/16 Regular",
+    "fontName": {
+      "family": "Inter",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400,
+        "slnt": 0
+      }
+    },
+    "fontSize": 16,
+    "lineHeight": {
+      "unit": "AUTO"
+    },
+    "letterSpacing": {
+      "unit": "PERCENT",
+      "value": 0
+    },
+    "description": "Observed source reference only; not a final semantic typography token."
+  },
+  {
+    "id": "S:1298dd3a0d5b88a8d2e8d43e6d6d152b4a135833,",
+    "name": "Source/Inter/10 Medium",
+    "fontName": {
+      "family": "Inter",
+      "style": "Medium",
+      "variationSettings": {
+        "wght": 500,
+        "slnt": 0
+      }
+    },
+    "fontSize": 10,
+    "lineHeight": {
+      "unit": "AUTO"
+    },
+    "letterSpacing": {
+      "unit": "PERCENT",
+      "value": 0
+    },
+    "description": "Observed source reference only; not a final semantic typography token."
+  },
+  {
+    "id": "S:9108177bc25ff1d5426e52959e30dc19efe6e7ad,",
+    "name": "Source/Inter/14 Medium",
+    "fontName": {
+      "family": "Inter",
+      "style": "Medium",
+      "variationSettings": {
+        "wght": 500,
+        "slnt": 0
+      }
+    },
+    "fontSize": 14,
+    "lineHeight": {
+      "unit": "AUTO"
+    },
+    "letterSpacing": {
+      "unit": "PERCENT",
+      "value": 0
+    },
+    "description": "Observed source reference only; not a final semantic typography token."
+  },
+  {
+    "id": "S:94cc917c910d846e960700fadba2d28eb6618522,",
+    "name": "Source/Noto Sans SC/13 Regular",
+    "fontName": {
+      "family": "Noto Sans SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 13,
+    "lineHeight": {
+      "unit": "AUTO"
+    },
+    "letterSpacing": {
+      "unit": "PERCENT",
+      "value": 0
+    },
+    "description": "Observed source reference only; not a final semantic typography token."
+  },
+  {
+    "id": "S:8f3ad1ac7ae478d383cdd2c6f5ac32780f67128d,",
+    "name": "Source/Noto Sans SC/15 Regular",
+    "fontName": {
+      "family": "Noto Sans SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 15,
+    "lineHeight": {
+      "unit": "AUTO"
+    },
+    "letterSpacing": {
+      "unit": "PERCENT",
+      "value": 0
+    },
+    "description": "Observed source reference only; not a final semantic typography token."
+  },
+  {
+    "id": "S:3bd18b77d6c7aefe2211869a298b56b079afbee1,",
+    "name": "UI/Label/Small",
+    "fontName": {
+      "family": "Inter",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400,
+        "slnt": 0
+      }
+    },
+    "fontSize": 10,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 14
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "MOWINK Typography · Latin UI. Semantic style based on observed Core Loop values; review with UI screens before global application."
+  },
+  {
+    "id": "S:7d6a9caadcb8a990976523ea707ceb350dc1c725,",
+    "name": "UI/Label/Medium",
+    "fontName": {
+      "family": "Inter",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400,
+        "slnt": 0
+      }
+    },
+    "fontSize": 12,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 16
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "MOWINK Typography · Latin UI. Semantic style based on observed Core Loop values; review with UI screens before global application."
+  },
+  {
+    "id": "S:8fba5b2e9c6ca5a07f49d6733bd0325a5d7e9ea8,",
+    "name": "UI/Label/Large",
+    "fontName": {
+      "family": "Inter",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400,
+        "slnt": 0
+      }
+    },
+    "fontSize": 13,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 18
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "MOWINK Typography · Latin UI. Semantic style based on observed Core Loop values; review with UI screens before global application."
+  },
+  {
+    "id": "S:77753e61512fddc09f2ed4bb6298a0de4c097d68,",
+    "name": "UI/Button/Medium",
+    "fontName": {
+      "family": "Inter",
+      "style": "Medium",
+      "variationSettings": {
+        "wght": 500,
+        "slnt": 0
+      }
+    },
+    "fontSize": 14,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 20
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "MOWINK Typography · Latin UI. Semantic style based on observed Core Loop values; review with UI screens before global application."
+  },
+  {
+    "id": "S:39806af932b84b1130d7565cbc065ac1fc6251cb,",
+    "name": "UI/Body/Small",
+    "fontName": {
+      "family": "Inter",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400,
+        "slnt": 0
+      }
+    },
+    "fontSize": 12,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 18
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "MOWINK Typography · Latin UI. Semantic style based on observed Core Loop values; review with UI screens before global application."
+  },
+  {
+    "id": "S:ec164b009b4f43344f588fdecab7b0f446786eca,",
+    "name": "UI/Body/Medium",
+    "fontName": {
+      "family": "Inter",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400,
+        "slnt": 0
+      }
+    },
+    "fontSize": 14,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 21
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "MOWINK Typography · Latin UI. Semantic style based on observed Core Loop values; review with UI screens before global application."
+  },
+  {
+    "id": "S:48c38ef8edfc954671a27473adc51e521c061c3d,",
+    "name": "UI/Body/Large",
+    "fontName": {
+      "family": "Inter",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400,
+        "slnt": 0
+      }
+    },
+    "fontSize": 16,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 24
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "MOWINK Typography · Latin UI. Semantic style based on observed Core Loop values; review with UI screens before global application."
+  },
+  {
+    "id": "S:d6e4da40f7deebb18504d97abc844f8162c57835,",
+    "name": "UI/Meta/Uppercase",
+    "fontName": {
+      "family": "Inter",
+      "style": "Medium",
+      "variationSettings": {
+        "wght": 500,
+        "slnt": 0
+      }
+    },
+    "fontSize": 10,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 15
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 2
+    },
+    "description": "MOWINK Typography · Latin UI. Semantic style based on observed Core Loop values; review with UI screens before global application."
+  },
+  {
+    "id": "S:23206c7082239dbc287fddc936feda997b8e9651,",
+    "name": "UI/Meta/Tight",
+    "fontName": {
+      "family": "Inter",
+      "style": "Medium",
+      "variationSettings": {
+        "wght": 500,
+        "slnt": 0
+      }
+    },
+    "fontSize": 9,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 12
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 1
+    },
+    "description": "MOWINK Typography · Latin UI. Semantic style based on observed Core Loop values; review with UI screens before global application."
+  },
+  {
+    "id": "S:1912bdcf505069a3aeed25ffd9705428bd9b64ee,",
+    "name": "CN/Display",
+    "fontName": {
+      "family": "Noto Serif SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 36,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 51
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "MOWINK Chinese Display · Noto Serif SC Regular · 36px / 51px · primary emotional headlines and large hero statements."
+  },
+  {
+    "id": "S:bac99e580e4eb1f9a3e50a27e708c68f39f075f9,",
+    "name": "CN/Heading",
+    "fontName": {
+      "family": "Noto Serif SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 27,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 39
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "MOWINK Chinese Heading · Noto Serif SC Regular · 27px / 39px · section titles and wish titles."
+  },
+  {
+    "id": "S:09d821f47696898a40caffbb01afc2939035e0b3,",
+    "name": "CN/Body",
+    "fontName": {
+      "family": "Noto Sans SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 16,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 24
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "MOWINK Chinese Body · Noto Sans SC Regular · 16px / 24px · body copy and readable descriptions."
+  },
+  {
+    "id": "S:16c53a20077a7abb6125d4a4e2e7c8dfac89d4ba,",
+    "name": "CN/Label",
+    "fontName": {
+      "family": "Noto Sans SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 13,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 18
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "MOWINK Chinese Label · Noto Sans SC Regular · 13px / 18px · functional labels, form hints and compact UI text."
+  },
+  {
+    "id": "S:f018eaae42bbd1626508afb8e783b739e20516df,",
+    "name": "CN/Heading/Medium",
+    "fontName": {
+      "family": "Noto Serif SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 23,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 32
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "Chinese serif subheading; section titles and short emotional copy."
+  },
+  {
+    "id": "S:ae3b0dc7d9e4639eebf7e6cce985ec2e31e9b988,",
+    "name": "CN/Heading/Small",
+    "fontName": {
+      "family": "Noto Serif SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 19,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 28
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "Chinese serif compact heading."
+  },
+  {
+    "id": "S:539f31d30810505ac8b7fa19839cbffd884c1323,",
+    "name": "CN/Body/Medium",
+    "fontName": {
+      "family": "Noto Sans SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 14,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 21
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "Chinese body text for secondary descriptions."
+  },
+  {
+    "id": "S:3e17eb0d6752094601333a3bc719a420f843ae54,",
+    "name": "CN/Body/Small",
+    "fontName": {
+      "family": "Noto Sans SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 13,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 18
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "Chinese compact body text."
+  },
+  {
+    "id": "S:ea465d1a26bc20a428e08b56427008878a1d8aa1,",
+    "name": "CN/Label/Medium",
+    "fontName": {
+      "family": "Noto Sans SC",
+      "style": "Medium",
+      "variationSettings": {
+        "wght": 500
+      }
+    },
+    "fontSize": 12,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 16
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "Chinese functional labels and compact metadata."
+  },
+  {
+    "id": "S:73722d8c24d5c01c381e9c20019332fea5d5cb5a,",
+    "name": "CN/Label/Small",
+    "fontName": {
+      "family": "Noto Sans SC",
+      "style": "Medium",
+      "variationSettings": {
+        "wght": 500
+      }
+    },
+    "fontSize": 10,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 14
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "Chinese micro labels."
+  },
+  {
+    "id": "S:850151a58005ab104f434c0a729e96c1adf632e0,",
+    "name": "CN/Button",
+    "fontName": {
+      "family": "Noto Sans SC",
+      "style": "Medium",
+      "variationSettings": {
+        "wght": 500
+      }
+    },
+    "fontSize": 14,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 20
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "Chinese button labels."
+  },
+  {
+    "id": "S:47d36b822e86a2b5deff9e312813ecb37ff1d961,",
+    "name": "CN/Caption",
+    "fontName": {
+      "family": "Noto Sans SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 10,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 14
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "Chinese captions and helper text."
+  },
+  {
+    "id": "S:95f09aacd139fa55d8120ad706ae3beaf7a04144,",
+    "name": "EN/Display",
+    "fontName": {
+      "family": "Inter",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400,
+        "slnt": 0
+      }
+    },
+    "fontSize": 49,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 59
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "Large Latin display, lock-screen clock and hero numerals."
+  },
+  {
+    "id": "S:a5d8cd61b35b27c0b3d3ae2dd3d04bcda767931a,",
+    "name": "EN/Heading",
+    "fontName": {
+      "family": "Inter",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400,
+        "slnt": 0
+      }
+    },
+    "fontSize": 37,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 46
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "Large Latin headings."
+  },
+  {
+    "id": "S:4e7e8f5d71b34dfed1bcfbfcb3521997bc45a256,",
+    "name": "EN/Heading/Medium",
+    "fontName": {
+      "family": "Inter",
+      "style": "Medium",
+      "variationSettings": {
+        "wght": 500,
+        "slnt": 0
+      }
+    },
+    "fontSize": 23,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 32
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "Latin section headings."
+  },
+  {
+    "id": "S:9d3c8322ddf3a51aeaa68dfe34ba9221efe94732,",
+    "name": "EN/Body",
+    "fontName": {
+      "family": "Inter",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400,
+        "slnt": 0
+      }
+    },
+    "fontSize": 14,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 21
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "Latin body copy."
+  },
+  {
+    "id": "S:e923b671b992296206352899daf5de5081ceedfa,",
+    "name": "EN/Body/Small",
+    "fontName": {
+      "family": "Inter",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400,
+        "slnt": 0
+      }
+    },
+    "fontSize": 12,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 18
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "Latin secondary copy."
+  },
+  {
+    "id": "S:baafc6678f67b9620113169460bfd31c3a71b69d,",
+    "name": "EN/Label",
+    "fontName": {
+      "family": "Inter",
+      "style": "Medium",
+      "variationSettings": {
+        "wght": 500,
+        "slnt": 0
+      }
+    },
+    "fontSize": 10,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 14
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "Latin functional labels."
+  },
+  {
+    "id": "S:aaf57dc21fe7a328b7fe59db388d0d234ffe95c3,",
+    "name": "EN/Meta/Uppercase",
+    "fontName": {
+      "family": "Inter",
+      "style": "Medium",
+      "variationSettings": {
+        "wght": 500,
+        "slnt": 0
+      }
+    },
+    "fontSize": 10,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 15
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 2
+    },
+    "description": "Uppercase micro headings and editorial metadata."
+  },
+  {
+    "id": "S:ab304f0877073354cb414f27b5c1c1b49b236299,",
+    "name": "EN/Meta/Tight",
+    "fontName": {
+      "family": "Inter",
+      "style": "Medium",
+      "variationSettings": {
+        "wght": 500,
+        "slnt": 0
+      }
+    },
+    "fontSize": 9,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 12
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 1
+    },
+    "description": "Compact uppercase metadata."
+  },
+  {
+    "id": "S:c3257df323183f52ac3d842c5e4fb8e43906ccff,",
+    "name": "CN/Heading/XL",
+    "fontName": {
+      "family": "Noto Serif SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 30,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 42
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "Chinese serif large heading for success and completion states."
+  },
+  {
+    "id": "S:f924a9983cba7c1029c9377f7a77c48621ccf585,",
+    "name": "CN/Label/Regular",
+    "fontName": {
+      "family": "Noto Sans SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 12,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 16
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "Chinese tab and compact navigation label, regular weight."
+  },
+  {
+    "id": "S:1c6dc8422d2ae874367694afa10c1e02b1c82064,",
+    "name": "EN/OTP Digit",
+    "fontName": {
+      "family": "Inter",
+      "style": "Medium",
+      "variationSettings": {
+        "wght": 500,
+        "slnt": 0
+      }
+    },
+    "fontSize": 20,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 28
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": "Numeric digit style for six-character verification code fields."
+  },
+  {
+    "id": "S:233a702a880907798cd31443d907d830452f165f,",
+    "name": "CN/Input/Wish",
+    "fontName": {
+      "family": "Noto Serif SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 21,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 35
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": ""
+  },
+  {
+    "id": "S:e542b2dcc8454132fa8bf7141985127e0cd6b353,",
+    "name": "CN/Input/Reply",
+    "fontName": {
+      "family": "Noto Sans SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 13,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 25
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": ""
+  },
+  {
+    "id": "S:4aad30e0ed38a68a76c375c146f2789ef99dcd20,",
+    "name": "CN/Body/Relaxed",
+    "fontName": {
+      "family": "Noto Sans SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 13,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 25
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": ""
+  },
+  {
+    "id": "S:ac5ad45887b042be6457c7bb41c5c8b3a5428348,",
+    "name": "UI/Meta/Dialog",
+    "fontName": {
+      "family": "Inter",
+      "style": "Medium",
+      "variationSettings": {
+        "wght": 500,
+        "slnt": 0
+      }
+    },
+    "fontSize": 10,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 17
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 2
+    },
+    "description": ""
+  },
+  {
+    "id": "S:830fc1d2474eb0dadd629b4c665fdb33e521c3df,",
+    "name": "CN/Button/Secondary",
+    "fontName": {
+      "family": "Noto Sans SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 12,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 16
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": ""
+  },
+  {
+    "id": "S:be3d3d634f855833566d01c94e4981da25666c09,",
+    "name": "UI/Icon/Close",
+    "fontName": {
+      "family": "Inter",
+      "style": "Medium",
+      "variationSettings": {
+        "wght": 500,
+        "slnt": 0
+      }
+    },
+    "fontSize": 23,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 28
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": ""
+  },
+  {
+    "id": "S:a5996cb3b49b71b0da635bb1567b052f150f37d7,",
+    "name": "CN/Heading/Compact",
+    "fontName": {
+      "family": "Noto Serif SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 16,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 23
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": ""
+  },
+  {
+    "id": "S:d643acd129314ac7c9d7c1d7727c4a15d6c425cb,",
+    "name": "UI/Icon/Chevron",
+    "fontName": {
+      "family": "Inter",
+      "style": "Light",
+      "variationSettings": {
+        "wght": 300,
+        "slnt": 0
+      }
+    },
+    "fontSize": 22,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 27
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": ""
+  },
+  {
+    "id": "S:48524ff05ddd0490dc86467d57634b68d7e7b772,",
+    "name": "CN/Heading/Mailbox Page",
+    "fontName": {
+      "family": "Noto Serif SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 37,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 46.25
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0.8880000114440918
+    },
+    "description": ""
+  },
+  {
+    "id": "S:3820433adb9c30b05e6fdce8d5919cd2b5cd07ea,",
+    "name": "CN/Heading/Mailbox Section",
+    "fontName": {
+      "family": "Noto Serif SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 25,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 33
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0.4000000059604645
+    },
+    "description": ""
+  },
+  {
+    "id": "S:da6a44dd33d8286ed7a29aeb5c5afe925701b393,",
+    "name": "CN/Heading/Nearby Empty",
+    "fontName": {
+      "family": "Noto Serif SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 23,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 34.5
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": ""
+  },
+  {
+    "id": "S:0965385fa2f7e7716719936bf0d4295dd01dc863,",
+    "name": "CN/Body/Mailbox Intro",
+    "fontName": {
+      "family": "Noto Sans SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 12,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 21
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": ""
+  },
+  {
+    "id": "S:95a04db2710852fea3123ffb31f78659ad60fce8,",
+    "name": "CN/Body/Mailbox Caption",
+    "fontName": {
+      "family": "Noto Sans SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 11,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 18.700000762939453
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": ""
+  },
+  {
+    "id": "S:7bb662c457746df4c435e12ae8c30a0e44f600c5,",
+    "name": "CN/Body/Nearby Empty",
+    "fontName": {
+      "family": "Noto Sans SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 12,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 20.399999618530273
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 0
+    },
+    "description": ""
+  },
+  {
+    "id": "S:fc5bd21b566c0d1b5f25a3370ea5858838b1e7b9,",
+    "name": "EN/Meta/Mailbox Eyebrow",
+    "fontName": {
+      "family": "Inter",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400,
+        "slnt": 0
+      }
+    },
+    "fontSize": 9,
+    "lineHeight": {
+      "unit": "AUTO"
+    },
+    "letterSpacing": {
+      "unit": "PIXELS",
+      "value": 2.25
+    },
+    "description": ""
+  },
+  {
+    "id": "S:6ea4ecb46ff92be28e10f2a36b5f6f7ba9d91714,",
+    "name": "CN/Notification/Compact Title",
+    "fontName": {
+      "family": "Noto Serif SC",
+      "style": "Bold",
+      "variationSettings": {
+        "wght": 700
+      }
+    },
+    "fontSize": 15,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 21
+    },
+    "letterSpacing": {
+      "unit": "PERCENT",
+      "value": 0
+    },
+    "description": ""
+  },
+  {
+    "id": "S:605639278338dd3e26d7edda60a6cc173e143c35,",
+    "name": "CN/Notification/Expanded Title",
+    "fontName": {
+      "family": "Noto Sans SC",
+      "style": "Bold",
+      "variationSettings": {
+        "wght": 700
+      }
+    },
+    "fontSize": 21,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 28
+    },
+    "letterSpacing": {
+      "unit": "PERCENT",
+      "value": 0
+    },
+    "description": ""
+  },
+  {
+    "id": "S:ac220f4f18e9a95447ba0de89ccbc39c1bdf670d,",
+    "name": "CN/Notification/Body",
+    "fontName": {
+      "family": "Noto Sans SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 12,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 19
+    },
+    "letterSpacing": {
+      "unit": "PERCENT",
+      "value": 0
+    },
+    "description": ""
+  },
+  {
+    "id": "S:8a899ff715aa59e3e4b96e1ff0161fd7f5f187e0,",
+    "name": "CN/Notification/Meta",
+    "fontName": {
+      "family": "Noto Sans SC",
+      "style": "Regular",
+      "variationSettings": {
+        "wght": 400
+      }
+    },
+    "fontSize": 11,
+    "lineHeight": {
+      "unit": "PIXELS",
+      "value": 15
+    },
+    "letterSpacing": {
+      "unit": "PERCENT",
+      "value": 0
+    },
+    "description": ""
+  }
+]

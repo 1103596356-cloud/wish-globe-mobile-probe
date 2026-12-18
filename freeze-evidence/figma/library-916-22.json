@@ -1,0 +1,946 @@
+{
+  "id": "916:22",
+  "name": "MOWINK Components · Library",
+  "notes": [
+    {
+      "id": "916:23",
+      "text": "某刻 MOWINK"
+    },
+    {
+      "id": "916:24",
+      "text": "COMPONENT LIBRARY / SOURCE-DERIVED / DARK THEME / V1.0.4"
+    },
+    {
+      "id": "918:30",
+      "text": "BUTTON / PRIMARY"
+    },
+    {
+      "id": "919:33",
+      "text": "BUTTON / SECONDARY"
+    },
+    {
+      "id": "919:39",
+      "text": "BUTTON / TERTIARY"
+    },
+    {
+      "id": "920:46",
+      "text": "FIELD / SEARCH"
+    },
+    {
+      "id": "922:17",
+      "text": "ICON BUTTONS"
+    },
+    {
+      "id": "922:58",
+      "text": "CHOICE & REPLY INDICATORS"
+    },
+    {
+      "id": "924:147",
+      "text": "SHEET / WISH PREVIEW"
+    },
+    {
+      "id": "927:55",
+      "text": "CARD / WISH SUMMARY · PHASE 2"
+    },
+    {
+      "id": "928:52",
+      "text": "TABS / MAILBOX · PHASE 2"
+    },
+    {
+      "id": "931:46",
+      "text": "FIELD / PHONE NUMBER"
+    },
+    {
+      "id": "932:84",
+      "text": "FIELD / OTP"
+    },
+    {
+      "id": "933:40",
+      "text": "FIELD / DATE"
+    },
+    {
+      "id": "947:24",
+      "text": "从 Assets 插入母组件，按 Variant 选择状态，通过 Text Properties 修改文案。v1.0.4：Core Loop + Mailbox 实例化；第二批功能仍独立。"
+    },
+    {
+      "id": "947:25",
+      "text": "BRAND & UI PRIMITIVES"
+    },
+    {
+      "id": "947:26",
+      "text": "BADGE & SURFACE PRIMITIVES"
+    },
+    {
+      "id": "947:27",
+      "text": "CARD / REPLY POSTCARD"
+    },
+    {
+      "id": "992:44",
+      "text": "Field / Wish Textarea"
+    },
+    {
+      "id": "992:50",
+      "text": "Field / Reply Textarea"
+    }
+  ],
+  "components": [
+    {
+      "id": "918:29",
+      "name": "Button / Primary",
+      "type": "COMPONENT_SET",
+      "parent": "916:22"
+    },
+    {
+      "id": "918:17",
+      "name": "State=Default",
+      "type": "COMPONENT",
+      "parent": "918:29"
+    },
+    {
+      "id": "918:21",
+      "name": "State=Pressed",
+      "type": "COMPONENT",
+      "parent": "918:29"
+    },
+    {
+      "id": "918:25",
+      "name": "State=Disabled",
+      "type": "COMPONENT",
+      "parent": "918:29"
+    },
+    {
+      "id": "919:32",
+      "name": "Button / Secondary",
+      "type": "COMPONENT_SET",
+      "parent": "916:22"
+    },
+    {
+      "id": "919:25",
+      "name": "State=Default",
+      "type": "COMPONENT",
+      "parent": "919:32"
+    },
+    {
+      "id": "919:28",
+      "name": "State=Pressed",
+      "type": "COMPONENT",
+      "parent": "919:32"
+    },
+    {
+      "id": "919:31",
+      "name": "State=Disabled",
+      "type": "COMPONENT",
+      "parent": "919:32"
+    },
+    {
+      "id": "919:38",
+      "name": "Button / Tertiary",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "920:45",
+      "name": "Field / Search",
+      "type": "COMPONENT_SET",
+      "parent": "916:22"
+    },
+    {
+      "id": "920:17",
+      "name": "State=Default",
+      "type": "COMPONENT",
+      "parent": "920:45"
+    },
+    {
+      "id": "920:24",
+      "name": "State=Focused",
+      "type": "COMPONENT",
+      "parent": "920:45"
+    },
+    {
+      "id": "920:31",
+      "name": "State=Filled",
+      "type": "COMPONENT",
+      "parent": "920:45"
+    },
+    {
+      "id": "920:38",
+      "name": "State=Disabled",
+      "type": "COMPONENT",
+      "parent": "920:45"
+    },
+    {
+      "id": "922:27",
+      "name": "Icon Button / Mailbox",
+      "type": "COMPONENT_SET",
+      "parent": "916:22"
+    },
+    {
+      "id": "922:18",
+      "name": "State=Read",
+      "type": "COMPONENT",
+      "parent": "922:27"
+    },
+    {
+      "id": "922:22",
+      "name": "State=Unread",
+      "type": "COMPONENT",
+      "parent": "922:27"
+    },
+    {
+      "id": "922:32",
+      "name": "Icon Button / Location",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "922:38",
+      "name": "Icon Button / Compose",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "922:43",
+      "name": "Icon Button / My Records",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "922:48",
+      "name": "Icon Button / Drafts",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "922:57",
+      "name": "Brand / App Mark",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "923:30",
+      "name": "Card / Reply Postcard",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "924:146",
+      "name": "Sheet / Wish Preview",
+      "type": "COMPONENT_SET",
+      "parent": "916:22"
+    },
+    {
+      "id": "924:46",
+      "name": "State=No Replies",
+      "type": "COMPONENT",
+      "parent": "924:146"
+    },
+    {
+      "id": "924:77",
+      "name": "State=One Reply",
+      "type": "COMPONENT",
+      "parent": "924:146"
+    },
+    {
+      "id": "924:110",
+      "name": "State=Multiple Replies",
+      "type": "COMPONENT",
+      "parent": "924:146"
+    },
+    {
+      "id": "924:145",
+      "name": "State=Own Wish",
+      "type": "COMPONENT",
+      "parent": "924:146"
+    },
+    {
+      "id": "926:27",
+      "name": "Banner / Inline Feedback",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "926:44",
+      "name": "Dialog / Reply Success",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "926:56",
+      "name": "Empty State / Mailbox",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "927:54",
+      "name": "Card / Wish Summary",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "928:51",
+      "name": "Tabs / Mailbox",
+      "type": "COMPONENT_SET",
+      "parent": "916:22"
+    },
+    {
+      "id": "928:32",
+      "name": "Active=Sent",
+      "type": "COMPONENT",
+      "parent": "928:51"
+    },
+    {
+      "id": "928:41",
+      "name": "Active=Received",
+      "type": "COMPONENT",
+      "parent": "928:51"
+    },
+    {
+      "id": "928:50",
+      "name": "Active=Replied",
+      "type": "COMPONENT",
+      "parent": "928:51"
+    },
+    {
+      "id": "931:45",
+      "name": "Field / Phone Number",
+      "type": "COMPONENT_SET",
+      "parent": "916:22"
+    },
+    {
+      "id": "931:41",
+      "name": "State=Default",
+      "type": "COMPONENT",
+      "parent": "931:45"
+    },
+    {
+      "id": "931:42",
+      "name": "State=Focused",
+      "type": "COMPONENT",
+      "parent": "931:45"
+    },
+    {
+      "id": "931:43",
+      "name": "State=Disabled",
+      "type": "COMPONENT",
+      "parent": "931:45"
+    },
+    {
+      "id": "931:44",
+      "name": "State=Invalid",
+      "type": "COMPONENT",
+      "parent": "931:45"
+    },
+    {
+      "id": "932:83",
+      "name": "Field / OTP",
+      "type": "COMPONENT_SET",
+      "parent": "916:22"
+    },
+    {
+      "id": "932:79",
+      "name": "State=Empty",
+      "type": "COMPONENT",
+      "parent": "932:83"
+    },
+    {
+      "id": "932:80",
+      "name": "State=Partial",
+      "type": "COMPONENT",
+      "parent": "932:83"
+    },
+    {
+      "id": "932:81",
+      "name": "State=Complete",
+      "type": "COMPONENT",
+      "parent": "932:83"
+    },
+    {
+      "id": "932:82",
+      "name": "State=Invalid",
+      "type": "COMPONENT",
+      "parent": "932:83"
+    },
+    {
+      "id": "933:39",
+      "name": "Field / Date",
+      "type": "COMPONENT_SET",
+      "parent": "916:22"
+    },
+    {
+      "id": "933:36",
+      "name": "State=Empty",
+      "type": "COMPONENT",
+      "parent": "933:39"
+    },
+    {
+      "id": "933:37",
+      "name": "State=Selected",
+      "type": "COMPONENT",
+      "parent": "933:39"
+    },
+    {
+      "id": "933:38",
+      "name": "State=Disabled",
+      "type": "COMPONENT",
+      "parent": "933:39"
+    },
+    {
+      "id": "934:27",
+      "name": "Brand / Wordmark",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "934:29",
+      "name": "Badge / Unread Dot",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "934:32",
+      "name": "Badge / Count",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "934:34",
+      "name": "Divider / Hairline",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "934:36",
+      "name": "Sheet / Handle",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "934:39",
+      "name": "Icon Button / Close",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "992:43",
+      "name": "Field / Wish Textarea",
+      "type": "COMPONENT_SET",
+      "parent": "916:22"
+    },
+    {
+      "id": "992:39",
+      "name": "State=Empty",
+      "type": "COMPONENT",
+      "parent": "992:43"
+    },
+    {
+      "id": "992:41",
+      "name": "State=Filled",
+      "type": "COMPONENT",
+      "parent": "992:43"
+    },
+    {
+      "id": "992:49",
+      "name": "Field / Reply Textarea",
+      "type": "COMPONENT_SET",
+      "parent": "916:22"
+    },
+    {
+      "id": "992:45",
+      "name": "State=Empty",
+      "type": "COMPONENT",
+      "parent": "992:49"
+    },
+    {
+      "id": "992:47",
+      "name": "State=Filled",
+      "type": "COMPONENT",
+      "parent": "992:49"
+    },
+    {
+      "id": "1011:22",
+      "name": "Icon Button / Back",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1011:35",
+      "name": "Card / Wish Text",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1013:31",
+      "name": "Button / Back Level",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1013:43",
+      "name": "Row / Location Search Result",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1013:54",
+      "name": "Row / Location Selection",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1013:63",
+      "name": "Row / Wish Location",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1013:70",
+      "name": "Row / Wish Setting",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1013:73",
+      "name": "Button / Cancel Sheet",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1013:76",
+      "name": "Icon Button / Close Full",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1013:86",
+      "name": "Field / Search Expanded",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1013:88",
+      "name": "Field / Capture Date Inline",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1013:111",
+      "name": "Dialog / Wish Sent",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1017:1045",
+      "name": "Row / Nearby Wish",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1018:1041",
+      "name": "Icon Button / Locate Globe",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1018:1050",
+      "name": "System / Status Indicators",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1018:1053",
+      "name": "Button / Mailbox Text",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1018:1056",
+      "name": "Button / Change Photo",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1133:324",
+      "name": "Button / Change Paper",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1018:1064",
+      "name": "Card / Postcard Surface",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1021:30",
+      "name": "Button / Compact Action",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1026:38",
+      "name": "Icon / Search",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1026:42",
+      "name": "Icon / Mail",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1026:47",
+      "name": "Brand / Symbol",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1026:50",
+      "name": "Icon Button / Clear Search",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1026:52",
+      "name": "System / Home Indicator",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1026:55",
+      "name": "Badge / Photo Index",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1026:58",
+      "name": "Avatar / Letter",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1026:61",
+      "name": "Icon / Loading",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1026:64",
+      "name": "Brand / Inline Wordmark",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1026:68",
+      "name": "Icon / Compose",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1026:72",
+      "name": "Icon / Drafts",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1026:76",
+      "name": "Icon / Pin",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1026:79",
+      "name": "Icon / Back Chevron",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1030:85",
+      "name": "Tab / Item",
+      "type": "COMPONENT_SET",
+      "parent": "916:22"
+    },
+    {
+      "id": "1030:81",
+      "name": "State=Active",
+      "type": "COMPONENT",
+      "parent": "1030:85"
+    },
+    {
+      "id": "1030:84",
+      "name": "State=Inactive",
+      "type": "COMPONENT",
+      "parent": "1030:85"
+    },
+    {
+      "id": "1035:177",
+      "name": "Header / Screen Navigation",
+      "type": "COMPONENT_SET",
+      "parent": "916:22"
+    },
+    {
+      "id": "1035:108",
+      "name": "Layout=Compact, Action=Mailbox",
+      "type": "COMPONENT",
+      "parent": "1035:177"
+    },
+    {
+      "id": "1035:119",
+      "name": "Layout=Compact, Action=Unread",
+      "type": "COMPONENT",
+      "parent": "1035:177"
+    },
+    {
+      "id": "1035:131",
+      "name": "Layout=Full, Action=Compose",
+      "type": "COMPONENT",
+      "parent": "1035:177"
+    },
+    {
+      "id": "1035:144",
+      "name": "Layout=Full, Action=Drafts",
+      "type": "COMPONENT",
+      "parent": "1035:177"
+    },
+    {
+      "id": "1035:156",
+      "name": "Layout=Full, Action=Mailbox",
+      "type": "COMPONENT",
+      "parent": "1035:177"
+    },
+    {
+      "id": "1035:166",
+      "name": "Layout=Wish, Action=Text",
+      "type": "COMPONENT",
+      "parent": "1035:177"
+    },
+    {
+      "id": "1035:174",
+      "name": "Layout=Reply, Action=Text",
+      "type": "COMPONENT",
+      "parent": "1035:177"
+    },
+    {
+      "id": "1035:184",
+      "name": "Header / Explore",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1035:199",
+      "name": "Header / Modal",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1035:212",
+      "name": "System / Status Bar",
+      "type": "COMPONENT_SET",
+      "parent": "916:22"
+    },
+    {
+      "id": "1035:205",
+      "name": "Height=43",
+      "type": "COMPONENT",
+      "parent": "1035:212"
+    },
+    {
+      "id": "1035:211",
+      "name": "Height=45",
+      "type": "COMPONENT",
+      "parent": "1035:212"
+    },
+    {
+      "id": "1035:234",
+      "name": "Mailbox / Intro",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1035:240",
+      "name": "Mailbox / List Metadata",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1035:246",
+      "name": "Mailbox / List Heading",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1035:249",
+      "name": "Mailbox / List Hint",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1035:259",
+      "name": "Row / Responder Profile",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1035:269",
+      "name": "Empty State / Nearby Wish",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1037:770",
+      "name": "Row / Wish Reply Count",
+      "type": "COMPONENT_SET",
+      "parent": "916:22"
+    },
+    {
+      "id": "1037:746",
+      "name": "State=Empty",
+      "type": "COMPONENT",
+      "parent": "1037:770"
+    },
+    {
+      "id": "1037:751",
+      "name": "State=One",
+      "type": "COMPONENT",
+      "parent": "1037:770"
+    },
+    {
+      "id": "1037:759",
+      "name": "State=Multiple",
+      "type": "COMPONENT",
+      "parent": "1037:770"
+    },
+    {
+      "id": "1037:835",
+      "name": "Field / OTP Digit",
+      "type": "COMPONENT_SET",
+      "parent": "916:22"
+    },
+    {
+      "id": "1037:800",
+      "name": "State=Default",
+      "type": "COMPONENT",
+      "parent": "1037:835"
+    },
+    {
+      "id": "1037:826",
+      "name": "State=Focused",
+      "type": "COMPONENT",
+      "parent": "1037:835"
+    },
+    {
+      "id": "1037:833",
+      "name": "State=Invalid",
+      "type": "COMPONENT",
+      "parent": "1037:835"
+    },
+    {
+      "id": "1037:2543",
+      "name": "Row / List Spacer",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1043:2064",
+      "name": "Icon / Thank You",
+      "type": "COMPONENT_SET",
+      "parent": "916:22"
+    },
+    {
+      "id": "922:51",
+      "name": "State=Thanked",
+      "type": "COMPONENT",
+      "parent": "1043:2064"
+    },
+    {
+      "id": "1043:2062",
+      "name": "State=Available",
+      "type": "COMPONENT",
+      "parent": "1043:2064"
+    },
+    {
+      "id": "1052:228",
+      "name": "Button / Danger (Wish)",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1052:231",
+      "name": "Dialog / Wish Management",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1052:314",
+      "name": "Sheet / Wish Management Choice",
+      "type": "COMPONENT_SET",
+      "parent": "916:22"
+    },
+    {
+      "id": "1052:268",
+      "name": "Kind=Quantity",
+      "type": "COMPONENT",
+      "parent": "1052:314"
+    },
+    {
+      "id": "1052:284",
+      "name": "Kind=Term",
+      "type": "COMPONENT",
+      "parent": "1052:314"
+    },
+    {
+      "id": "1052:300",
+      "name": "Kind=Receive",
+      "type": "COMPONENT",
+      "parent": "1052:314"
+    },
+    {
+      "id": "1054:276",
+      "name": "Icon / Delete Wish",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1054:480",
+      "name": "Row / Wish Management Setting",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1058:278",
+      "name": "Button / Delete Draft",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1058:281",
+      "name": "Card / Wish Draft",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    },
+    {
+      "id": "1058:317",
+      "name": "Dialog / Draft Decision",
+      "type": "COMPONENT_SET",
+      "parent": "916:22"
+    },
+    {
+      "id": "1058:297",
+      "name": "Kind=Leave",
+      "type": "COMPONENT",
+      "parent": "1058:317"
+    },
+    {
+      "id": "1058:308",
+      "name": "Kind=Delete",
+      "type": "COMPONENT",
+      "parent": "1058:317"
+    },
+    {
+      "id": "1064:297",
+      "name": "Dialog / Gratitude Received",
+      "type": "COMPONENT",
+      "parent": "916:22"
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+[
+  {
+    "id": "S:17220260c3bee463cd13db7dff23bd55bcdd8b6b,",
+    "name": "Shadow/Reply Thumbnail",
+    "effects": [
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 23,
+        "boundVariables": {},
+        "color": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 0.27000001072883606
+        },
+        "offset": {
+          "x": 0,
+          "y": 9
+        },
+        "spread": 0,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": true
+      }
+    ],
+    "description": "Source-derived postcard thumbnail elevation: 0 / 9 / 23, black 27%."
+  },
+  {
+    "id": "S:c2002103ceef83c8ac3d6827b69ff22c1cab5cc8,",
+    "name": "Shadow/Article Panel",
+    "effects": [
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 0,
+        "boundVariables": {},
+        "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 0.10000000149011612
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "spread": 1,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": true
+      },
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 21,
+        "boundVariables": {},
+        "color": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 0.47999998927116394
+        },
+        "offset": {
+          "x": 0,
+          "y": 15
+        },
+        "spread": 0,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": true
+      }
+    ],
+    "description": "Source-derived article panel outline and elevation."
+  },
+  {
+    "id": "S:aa154d0b781b702170a32b6a84a7637d58768b85,",
+    "name": "Blur/Bottom Sheet",
+    "effects": [
+      {
+        "type": "BACKGROUND_BLUR",
+        "visible": true,
+        "radius": 25,
+        "boundVariables": {},
+        "blurType": "NORMAL"
+      }
+    ],
+    "description": "25px background blur used by the actual Wish Preview bottom-sheet source."
+  },
+  {
+    "id": "S:3fd641cff80f480626000f6bcecb8045e37a9869,",
+    "name": "Blur/Panel",
+    "effects": [
+      {
+        "type": "BACKGROUND_BLUR",
+        "visible": true,
+        "radius": 18,
+        "boundVariables": {},
+        "blurType": "NORMAL"
+      }
+    ],
+    "description": "Background blur for translucent floating panels: 18px."
+  },
+  {
+    "id": "S:6d594c1e7b4eecd5cf80ae7b90077766d4cdbb57,",
+    "name": "Blur/Search Field",
+    "effects": [
+      {
+        "type": "BACKGROUND_BLUR",
+        "visible": true,
+        "radius": 48,
+        "boundVariables": {},
+        "blurType": "NORMAL"
+      }
+    ],
+    "description": "48px background blur used by the Core Loop search field."
+  },
+  {
+    "id": "S:e032284351c557218e449481aff33d803d882807,",
+    "name": "Shadow/Search Field",
+    "effects": [
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 26,
+        "boundVariables": {},
+        "color": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 0.3499999940395355
+        },
+        "offset": {
+          "x": 0,
+          "y": 8
+        },
+        "spread": 0,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": true
+      }
+    ],
+    "description": "Source-derived search-field elevation: black 35%, x0 y8, blur26, spread0."
+  },
+  {
+    "id": "S:b542c17990dc62dc870f0673ce865031fae110e0,",
+    "name": "Effect/Search Field",
+    "effects": [
+      {
+        "type": "BACKGROUND_BLUR",
+        "visible": true,
+        "radius": 48,
+        "boundVariables": {},
+        "blurType": "NORMAL"
+      },
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 26,
+        "boundVariables": {},
+        "color": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 0.3499999940395355
+        },
+        "offset": {
+          "x": 0,
+          "y": 8
+        },
+        "spread": 0,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": true
+      },
+      {
+        "type": "INNER_SHADOW",
+        "visible": true,
+        "radius": 0,
+        "boundVariables": {},
+        "color": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 0.25
+        },
+        "offset": {
+          "x": 0,
+          "y": 1
+        },
+        "spread": 0,
+        "blendMode": "NORMAL"
+      }
+    ],
+    "description": "Core Loop search field: 48px background blur, black 35% drop shadow at y8/blur26, subtle inner shadow at y1."
+  },
+  {
+    "id": "S:986095b392932867d0c00b483724c92e375e8ac9,",
+    "name": "Effect/Bottom Sheet",
+    "effects": [
+      {
+        "type": "BACKGROUND_BLUR",
+        "visible": true,
+        "radius": 25,
+        "boundVariables": {},
+        "blurType": "NORMAL"
+      },
+      {
+        "type": "INNER_SHADOW",
+        "visible": true,
+        "radius": 0,
+        "boundVariables": {},
+        "color": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 0.25
+        },
+        "offset": {
+          "x": 0,
+          "y": 1
+        },
+        "spread": 0,
+        "blendMode": "NORMAL"
+      },
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 48,
+        "boundVariables": {},
+        "color": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 0.44999998807907104
+        },
+        "offset": {
+          "x": 0,
+          "y": -16
+        },
+        "spread": 0,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": true
+      }
+    ],
+    "description": "Wish Preview sheet: 25px background blur, inner shadow y1, upward drop shadow y-16/blur48."
+  },
+  {
+    "id": "S:9f287fbf3b3acdee24aa8d8aced130a8a6b6096c,",
+    "name": "Blur/Dialog Backdrop",
+    "effects": [
+      {
+        "type": "BACKGROUND_BLUR",
+        "visible": true,
+        "radius": 14,
+        "boundVariables": {},
+        "blurType": "NORMAL"
+      }
+    ],
+    "description": ""
+  },
+  {
+    "id": "S:cbbd646af5c3a4d0a127ed19f452c2b04bfe997b,",
+    "name": "Effect/Reply Success",
+    "effects": [
+      {
+        "type": "BACKGROUND_BLUR",
+        "visible": true,
+        "radius": 30,
+        "boundVariables": {},
+        "blurType": "NORMAL"
+      },
+      {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 50,
+        "boundVariables": {},
+        "color": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 0.46700000762939453
+        },
+        "offset": {
+          "x": 0,
+          "y": -15
+        },
+        "spread": 0,
+        "blendMode": "NORMAL",
+        "showShadowBehindNode": true
+      }
+    ],
+    "description": ""
+  }
+]

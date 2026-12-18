@@ -1,0 +1,43 @@
+{
+  "id": "1100:315",
+  "name": "MOWINK Components · External Notifications",
+  "notes": [],
+  "components": [
+    {
+      "id": "1100:316",
+      "name": "Preview / OS Foreground Context",
+      "type": "COMPONENT",
+      "parent": "1100:315"
+    },
+    {
+      "id": "1100:345",
+      "name": "Preview / OS Lock Screen Context",
+      "type": "COMPONENT",
+      "parent": "1100:315"
+    },
+    {
+      "id": "1100:370",
+      "name": "Notification / Reply Preview Image",
+      "type": "COMPONENT",
+      "parent": "1100:315"
+    },
+    {
+      "id": "1100:371",
+      "name": "Notification / External Banner",
+      "type": "COMPONENT",
+      "parent": "1100:315"
+    },
+    {
+      "id": "1100:381",
+      "name": "Notification / Redacted Banner",
+      "type": "COMPONENT",
+      "parent": "1100:315"
+    },
+    {
+      "id": "1100:389",
+      "name": "Notification / Lock Screen Expanded",
+      "type": "COMPONENT",
+      "parent": "1100:315"
+    }
+  ]
+}
