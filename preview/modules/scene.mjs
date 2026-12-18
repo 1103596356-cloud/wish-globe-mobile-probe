@@ -60,6 +60,7 @@ function fontStyle(style){
 }
 function applyStyle(el,style,node){
   const out={opacity:style.opacity??1,...fills(node.type==='TEXT'||node.vectorPaths?{}:style),...effectStyles(style.effects)};
+  if(node.type!=='TEXT'&&!node.vectorPaths&&style.fills?.some(p=>p.visible!==false&&(p.opacity??1)>0))out.pointerEvents='auto';
   const stroke=style.strokes?.find(p=>p.visible!==false);
   if(stroke?.type==='SOLID'&&!node.vectorPaths){
     el.classList.add('native-border');el.style.setProperty('--native-stroke',paintColor(stroke));el.style.setProperty('--native-edges',(node.edges||Array(4).fill(style.strokeWeight??1)).map(n=>n+'px').join(' '));
