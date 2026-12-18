@@ -66,7 +66,7 @@ function applyStyle(el,style,node){
   if(style.clipsContent)out.overflow='hidden';
   if(node.type==='ELLIPSE')out.borderRadius='50%';
   if(node.type==='TEXT'){Object.assign(out,fontStyle(style));if(style.textAutoResize==='WIDTH_AND_HEIGHT')out.whiteSpace='pre';}
-  if(node.rotation)out.transform='rotate('+(-node.rotation)+'deg)';
+  if(node.transform)out.transform='matrix('+node.transform.join(',')+',0,0)';else if(node.rotation)out.transform='rotate('+(-node.rotation)+'deg)';
   for(const [key,val] of Object.entries(out))if(val!==undefined)el.style[key]=val;
 }
 function vector(node,style){
@@ -122,9 +122,10 @@ export function renderScene(host,model,{production=true,assetManifest={},omitSys
     const image=style.fills?.find(p=>p.type==='IMAGE'&&p.visible!==false);
     if(image){
       element.dataset.imageHash=image.imageHash;
-      const src=assetManifest[node.id]||assetManifest[image.imageHash];
+      const asset=assetManifest[node.id]||assetManifest[image.imageHash];const src=typeof asset==='string'?asset:asset?.src;
       if(src){
         const img=document.createElement('img');img.className='design-image';img.alt='';img.src=src;
+        if(asset?.original&&image.scaleMode==='CROP'&&image.imageTransform){const [[a,c,e],[b,d,f]]=image.imageTransform;if(!b&&!c&&a&&d){Object.assign(img.style,{position:'absolute',objectFit:'fill',width:100/a+'%',height:100/d+'%',left:-e/a*100+'%',top:-f/d*100+'%'});element.style.overflow='hidden';}}
         element.append(img);images.push(img);
       }
     }

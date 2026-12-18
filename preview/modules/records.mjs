@@ -1,5 +1,5 @@
 /** Clone only the frozen card subtree, retaining its geometry and internal layer hierarchy. */
-export function cardStrip(ui,{match,records,bind,gap=10}){
+export function cardStrip(ui,{match,records,bind,gap=10,vertical=false}){
   const model=ui.model,prototype=model.nodes.find(n=>n.type==='INSTANCE'&&match.test(n.name));
   if(!prototype)return null;
   ui.stripTemplates??=new Map();
@@ -14,13 +14,13 @@ export function cardStrip(ui,{match,records,bind,gap=10}){
   const template=cached?.template||original.cloneNode(true);
   if(!cached){for(const sibling of siblings)ui.view.elements.get(sibling.id)?.remove();ui.stripTemplates.set(prototype.id,{template,container});}
   for(const child of container.querySelectorAll(':scope > .record-card,:scope > [data-strip-spacer]'))child.remove();
-  container.classList.add('record-strip');
+  container.classList.toggle('record-strip',!vertical);if(vertical){container.style.overflowY='auto';container.style.overflowX='hidden';}
   const width=prototype.bounds[2],height=prototype.bounds[3],x=prototype.bounds[0];
   const cards=[];
   for(const [index,record] of records.entries()){
     const card=template.cloneNode(true);card.classList.add('record-card');
     card.dataset.record=record.id;
-    Object.assign(card.style,{left:x+index*(width+gap)+'px',top:prototype.bounds[1]+'px',width:width+'px',height:height+'px'});
+    Object.assign(card.style,{left:(vertical?x:x+index*(width+gap))+'px',top:(vertical?prototype.bounds[1]+index*(height+gap):prototype.bounds[1])+'px',width:width+'px',height:height+'px'});
     const fields=new Map();
     fields.set(prototype.id,card);
     for(const element of card.querySelectorAll('[data-node]'))fields.set(element.dataset.node,element);
@@ -41,6 +41,6 @@ export function cardStrip(ui,{match,records,bind,gap=10}){
   // The existing strip is a viewport over native-positioned cards, not a replacement list.
   container.style.width=Math.min(frozenWidth,ui.view.scene.clientWidth)+'px';
   const spacer=document.createElement('div');spacer.setAttribute('aria-hidden','true');spacer.dataset.stripSpacer='true';
-  Object.assign(spacer.style,{position:'absolute',left:full+'px',top:'0',width:'1px',height:'1px'});container.append(spacer);
+  Object.assign(spacer.style,{position:'absolute',left:(vertical?0:full)+'px',top:(vertical?prototype.bounds[1]+records.length*(height+gap):0)+'px',width:'1px',height:'1px'});container.append(spacer);
   return {container,cards};
 }

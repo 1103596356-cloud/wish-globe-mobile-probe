@@ -1,4 +1,5 @@
 import {runtime,draw,read,send,update,remove,editing,navigate,back,summary,regionPath,date,imageNodes,photo,caption,markRead,errorText,work,feedback} from './runtime.mjs';
+import {nativeChoices} from './choices.mjs';
 import {cardStrip} from './records.mjs';
 import {replaceNamed,backdrop} from './forms.mjs';
 const enc=encodeURIComponent;
@@ -6,13 +7,13 @@ export function bindTabs(ui){for(const [tab,text]of Object.entries({sent:'我寄
 export function wishCards(ui,items,{tab='sent',onOpen}={}){
  for(const n of ui.model.nodes)if(n.type==='TEXT'&&/^共 \d+ 封$/.test(n.text))ui.view.text(n.id,'共 '+items.length+' 封');
  return cardStrip(ui,{match:tab==='sent'?/^Card \/ Wish (Text|Summary)$/:/^Card \/ Wish (Summary|Text)$/,records:items,bind:(card,item,index)=>{
-  card.text(n=>['wish','wish-title'].includes(n.name),item.wish_deleted?'原愿望已删除':item.display_title||item.text||'');
+  card.text(n=>['wish','wish-title'].includes(n.name),item.wish_deleted?'原愿望已删除':(tab==='sent'?item.text:item.wish_text)||item.display_title||'');
   card.text(n=>n.name==='location',regionPath(item.region_code));
   card.text(n=>n.name==='date',date(item.first_published_at||item.created_at).slice(5));
   card.text(n=>n.name==='eyebrow',(index+1).toString().padStart(2,'0')+' / '+(item.wish_deleted?'ARCHIVED':'A LETTER'));
   card.text(n=>n.name==='count',String(item.unread_count||0));
-  card.text(n=>n.name==='status',tab==='sent'?(item.reply_count?'收到'+item.reply_count+'封回应　›':'等待回应　›'):item.is_recipient?(!item.read_at?'有新的回应　›':'查看回应　›'):item.thanked_at?(!item.accepted_at?'收到新感谢　›':'已收下感谢　›'):'已寄出回应　›');
-  card.on(()=>false,()=>onOpen?onOpen(item):navigate(tab==='sent'?{page:'own',wish:item.id,source:'mail'}:{page:'letter',reply:item.id,source:'mail',tab}));
+  card.text(n=>n.name==='status',tab==='sent'?(item.reply_count?'收到'+item.reply_count+'封回应　›':'等待回应　›'):item.is_recipient?((item.unread_count||!item.read_at)?'有新的回应　›':'查看回应　›'):item.thanked_at?(!item.accepted_at?'收到新感谢　›':'已收下感谢　›'):'已寄出回应　›');
+  card.on(()=>false,()=>onOpen?onOpen(item):navigate(tab==='sent'?{page:'own',wish:item.id,source:'mail'}:{page:'letter',reply:item.target_reply||item.id,source:'mail',tab}));
  }});
 }
 export async function mail(route,epoch){
@@ -23,12 +24,12 @@ export async function mail(route,epoch){
  const first=await read(endpoint+'&limit=20');if(epoch!==runtime.epoch)return;
  let frame=tab==='sent'?(first.data.length?'1084:902':'1084:860'):tab==='received'?(first.data.length?(runtime.summary.received_unread?'1084:875':'1092:5032'):'1092:5057'):(first.data.length?(runtime.summary.thanks_unread?'1008:463':'1009:556'):'1092:5072');
  const ui=await draw(frame,{epoch});if(!ui)return;bindTabs(ui);
- let items=first.data,cursor=first.meta.next_cursor,loading=false;
+ let raw=first.data,items=tab==='sent'?raw:groupReplies(raw),cursor=first.meta.next_cursor,loading=false;
  let strip=wishCards(ui,items,{tab});
  if(strip){const saved=runtime.mailPositions?.get(tab)||0;strip.container.scrollLeft=saved;strip.container.addEventListener('scroll',async()=>{
   runtime.mailPositions??=new Map();runtime.mailPositions.set(tab,strip.container.scrollLeft);
   if(loading||!cursor||strip.container.scrollLeft+strip.container.clientWidth<strip.container.scrollWidth-300)return;
-  loading=true;try{const next=await read(endpoint+'&limit=20&cursor='+enc(cursor));if(epoch!==runtime.epoch)return;items.push(...next.data);cursor=next.meta.next_cursor;const position=strip.container.scrollLeft;strip=wishCards(ui,items,{tab});strip.container.scrollLeft=position;}catch(e){feedback(errorText(e));}finally{loading=false;}
+  loading=true;try{const next=await read(endpoint+'&limit=20&cursor='+enc(cursor));if(epoch!==runtime.epoch)return;raw.push(...next.data);items=tab==='sent'?raw:groupReplies(raw);cursor=next.meta.next_cursor;const position=strip.container.scrollLeft;strip=wishCards(ui,items,{tab});strip.container.scrollLeft=position;}catch(e){feedback(errorText(e));}finally{loading=false;}
  });}
  ui.layer(/^Header \/ Action$/,()=>navigate({page:'drafts'}),'草稿箱');
  ui.action('新建愿望',()=>navigate({page:'compose'}));
@@ -37,7 +38,7 @@ export async function mail(route,epoch){
 export async function drafts(route,epoch){
  let all=[],cursor=null;do{const response=await read('/me/wishes?limit=30'+(cursor?'&cursor='+enc(cursor):''));all.push(...response.data);cursor=response.meta.next_cursor;}while(cursor&&epoch===runtime.epoch);
  const items=all.filter(item=>item.status==='draft');
- const frame=route.overlay==='delete'?'1059:2282':items.length?(route.overlay==='deleted'?'1060:2312':'1059:2009'):'1059:2085';
+ const frame=route.overlay==='delete'?'1059:2282':route.overlay==='saved'?'1059:2269':items.length?(route.overlay==='deleted'?'1060:2312':'1059:2009'):'1059:2085';
  const ui=await draw(frame,{epoch});if(!ui)return;
  for(const n of ui.model.nodes)if(n.type==='TEXT'&&/^共 \d+ 封$/.test(n.text))ui.view.text(n.id,'共 '+items.length+' 封');
  cardStrip(ui,{match:/^Card \/ Wish Draft$/,records:items,bind:(card,item,index)=>{
@@ -80,7 +81,7 @@ export async function own(route,epoch){
   }
   if(property){
    const values=property==='reply_limit'?[[null,'不限数量'],[5,'最多 5 封'],[20,'最多 20 封']]:property==='receive_days'?[[null,'永久开放'],[30,'30天'],[90,'90天']]:[[true,'持续开放'],[false,'暂停接收']];
-   for(const [value,label]of values)ui.action(label,()=>{form[property]=value;runtime.dirty=true;navigate({...route,overlay:'manage'},{replace:true,force:true});});
+   await nativeChoices(ui,{options:values,selected:form[property]??null,onSelect:value=>{form[property]=value;runtime.dirty=true;navigate({...route,overlay:'manage'},{replace:true,force:true});}});
    ui.action('取消',()=>navigate({...route,overlay:'manage'},{replace:true,force:true}));backdrop(ui,()=>navigate({...route,overlay:'manage'},{replace:true,force:true}));
   }else backdrop(ui,()=>{runtime.dirty=false;runtime.forms.delete(runtime.user.id+' manage '+wish.id);navigate({...route,overlay:null},{replace:true,force:true});});
   ui.action('保存设置',()=>work(()=>update('/me/wishes/'+wish.id,{reply_limit:form.reply_limit,receive_days:form.receive_days,accepting_replies:form.accepting_replies}),{onSuccess:()=>{runtime.dirty=false;runtime.forms.delete(runtime.user.id+' manage '+wish.id);navigate({...route,overlay:null},{replace:true,force:true});},onFailure:e=>feedback(errorText(e))}));
@@ -96,6 +97,7 @@ export async function letter(route,epoch){
  let frame=route.overlay==='thank-failed'?'1064:2574':item.is_recipient?(item.thanked_at?'1064:2476':'1064:2378'):item.thanked_at?(route.overlay==='thanks'?'1064:2857':item.accepted_at?'1064:2766':'1064:2674'):'862:2746';
  if(route.source==='earth'&&!item.thanked_at)frame='1091:837';
  const ui=await draw(frame,{epoch});if(!ui)return;
+ const album=ui.model.nodes.find(n=>n.name==='Section - 回柬相册');if(album){const container=ui.view.elements.get(album.id);container.style.height=Math.max(300,innerHeight-105)+'px';container.style.overflowY='auto';for(const node of ui.model.nodes.filter(n=>n.parent===album.id)){if(node.name==='Header / Screen Navigation'||node.bounds[1]===739){const el=ui.view.elements.get(node.id);ui.view.scene.append(el);if(node.bounds[1]===739)el.style.top=(innerHeight-105)+'px';}}const max=Math.max(...ui.model.nodes.filter(n=>n.parent===album.id&&n.bounds[1]!==739).map(n=>n.bounds[1]+n.bounds[3]));const spacer=document.createElement('div');Object.assign(spacer.style,{position:'absolute',top:max+20+'px',width:'1px',height:'1px'});container.append(spacer);}
  caption(ui,item);
  for(const n of ui.model.nodes)if(n.type==='TEXT'){
   if(n.text==='那扇窗，还亮着。'||n.text==='想再看看那座湖，如今是什么颜色。')ui.view.text(n.id,item.display_title||'原愿望已删除');
@@ -129,4 +131,8 @@ export async function letter(route,epoch){
  if(epoch!==runtime.epoch)return;
  ui.label('共 3 封','共 '+all.length+' 封');
  const thumbnail=ui.model.nodes.find(n=>n.name==='回柬弹窗照片icon');if(thumbnail){const children=new Set([thumbnail.id]);for(const n of ui.model.nodes)if(children.has(n.parent))children.add(n.id);for(const n of imageNodes(ui))if(children.has(n.id)){if(item.photo_id)photo(ui,n,'/photos/'+item.photo_id,{epoch});else ui.view.elements.get(n.id)?.replaceChildren();}}if(thumbnail)ui.view.on(thumbnail.id,()=>{const index=all.findIndex(r=>r.id===item.id);const next=all[(index+1)%all.length];if(next)navigate({...route,reply:next.id},{replace:true});},'查看下一封回柬');
+}
+
+function groupReplies(rows){
+ const groups=new Map();for(const item of rows){const existing=groups.get(item.wish_id);if(!existing)groups.set(item.wish_id,{...item,target_reply:item.id,reply_count:1,unread_count:item.is_recipient&&!item.read_at?1:0});else{existing.reply_count++;if(item.is_recipient&&!item.read_at){existing.unread_count++;existing.target_reply=item.id;}if(!item.is_recipient&&item.thanked_at&&!item.accepted_at){existing.target_reply=item.id;existing.thanked_at=item.thanked_at;existing.accepted_at=null;}}}return [...groups.values()];
 }

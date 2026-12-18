@@ -1,11 +1,29 @@
 {
-  "4a257237833077ce74e82a2e8dc9255f266f0265": "/h5-preview/assets/4a257237833077ce74e82a2e8dc9255f266f0265.png",
-  "e341e12e2ffc1e3c334f3d06accc422bcfab7df8": "/h5-preview/assets/e341e12e2ffc1e3c334f3d06accc422bcfab7df8.jpeg",
+  "4a257237833077ce74e82a2e8dc9255f266f0265": {
+    "src": "/h5-preview/assets/4a257237833077ce74e82a2e8dc9255f266f0265.png",
+    "original": true
+  },
+  "e341e12e2ffc1e3c334f3d06accc422bcfab7df8": {
+    "src": "/h5-preview/assets/e341e12e2ffc1e3c334f3d06accc422bcfab7df8.jpeg",
+    "original": true
+  },
   "d6ba8df25e6b472ff1a95be05a7e925b3bc297a4": "/h5-preview/assets/d6ba8df25e6b472ff1a95be05a7e925b3bc297a4.png",
   "59f12a2a7e3060a9fcd171bb3b981f6fe68a5f23": "/h5-preview/assets/59f12a2a7e3060a9fcd171bb3b981f6fe68a5f23.png",
-  "4c054cbff818b242c0d009ab1254d88655e88154": "/h5-preview/assets/4c054cbff818b242c0d009ab1254d88655e88154.png",
-  "9ba0a0fe30a85cb2592a150a18cde2cda203a405": "/h5-preview/assets/9ba0a0fe30a85cb2592a150a18cde2cda203a405.png",
-  "5b1ab62c461b28596200e9d212568ab6aabfcd06": "/h5-preview/assets/5b1ab62c461b28596200e9d212568ab6aabfcd06.png",
+  "4c054cbff818b242c0d009ab1254d88655e88154": {
+    "src": "/h5-preview/assets/4c054cbff818b242c0d009ab1254d88655e88154.jpeg",
+    "original": true
+  },
+  "9ba0a0fe30a85cb2592a150a18cde2cda203a405": {
+    "src": "/h5-preview/assets/9ba0a0fe30a85cb2592a150a18cde2cda203a405.jpeg",
+    "original": true
+  },
+  "5b1ab62c461b28596200e9d212568ab6aabfcd06": {
+    "src": "/h5-preview/assets/5b1ab62c461b28596200e9d212568ab6aabfcd06.png",
+    "original": true
+  },
   "5c4debd0eab9e888a964d216bb886dd9029796ea": "/h5-preview/assets/5c4debd0eab9e888a964d216bb886dd9029796ea.png",
-  "15cdda6bbcdca2923b9894b85fbe0a105b1154d2": "/h5-preview/assets/15cdda6bbcdca2923b9894b85fbe0a105b1154d2.png"
+  "15cdda6bbcdca2923b9894b85fbe0a105b1154d2": {
+    "src": "/h5-preview/assets/15cdda6bbcdca2923b9894b85fbe0a105b1154d2.png",
+    "original": true
+  }
 }

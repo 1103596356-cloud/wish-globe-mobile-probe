@@ -1,4 +1,5 @@
-import {runtime,draw,catalog,editing,regionPath,key,navigate,back,read,send,update,api,imageNodes,errorText,work,feedback} from './runtime.mjs';
+import {runtime,draw,catalog,editing,regionPath,key,navigate,back,read,send,update,api,imageNodes,errorText,work,feedback,photo} from './runtime.mjs';
+import {nativeChoices} from './choices.mjs';
 import {privacyRow} from './privacy.mjs';
 const enc=encodeURIComponent;
 const count=v=>Array.from(v||'').length;
@@ -15,6 +16,7 @@ export function replaceNamed(ui,name,value){for(const n of ui.model.nodes)if(n.t
 export function backdrop(ui,fn){for(const n of ui.model.nodes)if(/Backdrop|Scrim|Dimmer|遮罩/.test(n.name))ui.view.on(n.id,fn,'关闭浮层');}
 export async function compose(route,epoch){
  await catalog();const form=route.overlay==='success'?runtime.submission?.form||editing('wish',route.wish):editing('wish',route.wish);runtime.activeForm=form;
+ if(route.overlay==='success'&&!runtime.submission){const saved=(await read('/me/wishes/'+route.wish)).data;if(saved.status!=='published')throw {code:'FORBIDDEN'};Object.assign(form,saved,{loaded:true});}
  if(route.wish&&!form.loaded&&route.overlay!=='success'){const out=(await read('/me/wishes/'+enc(route.wish))).data;if(out.status!=='draft'){navigate({page:'own',wish:route.wish},{replace:true,force:true});return;}Object.assign(form,out,{loaded:true});}
  form.text??='';form.region_code??=runtime.regions.get(route.region)?.level==='district'?route.region:'';
  if(runtime.locationSelection){form.region_code=runtime.locationSelection;runtime.locationSelection=null;}
@@ -30,7 +32,7 @@ export async function compose(route,epoch){
  backdrop(ui,()=>navigate({...route,overlay:null},{replace:true,force:true}));
  if(route.overlay==='quantity'||route.overlay==='term'){
   const values=route.overlay==='quantity'?[[null,'不限数量'],[5,'最多 5 封'],[20,'最多 20 封']]:[[null,'永远保留'],[30,'30天'],[90,'90天']];
-  for(const [value,label]of values)ui.action(label,()=>{form[route.overlay==='quantity'?'reply_limit':'receive_days']=value;runtime.dirty=true;navigate({...route,overlay:null},{replace:true,force:true});});
+  await nativeChoices(ui,{options:values,selected:form[route.overlay==='quantity'?'reply_limit':'receive_days']??null,onSelect:value=>{form[route.overlay==='quantity'?'reply_limit':'receive_days']=value;runtime.dirty=true;navigate({...route,overlay:null},{replace:true,force:true});}});
  }
  async function save(status){
   if(count(form.text.trim())>500){feedback('愿望正文不能超过 500 字');return;}
@@ -45,7 +47,7 @@ export async function compose(route,epoch){
    catch(error){form.uncertain=!error.status||error.retryable;throw error;}
   },{onSuccess:async out=>{
    runtime.dirty=false;runtime.regions.clear();form.uncertain=false;form.completed=out.data.id;
-   if(status==='draft'){runtime.forms.delete(runtime.user.id+' wish '+(route.wish||'new'));sessionStorage.removeItem('mowink-frozen-form:'+runtime.user.id+' wish '+(route.wish||'new')); navigate({page:'compose',wish:out.data.id,overlay:'saved',source:route.source},{replace:true,force:true});}
+   if(status==='draft'){runtime.forms.delete(runtime.user.id+' wish '+(route.wish||'new'));sessionStorage.removeItem('mowink-frozen-form:'+runtime.user.id+' wish '+(route.wish||'new')); navigate({page:'drafts',wish:out.data.id,overlay:'saved',source:route.source},{replace:true,force:true});}
    else{runtime.submission={kind:'wish',id:out.data.id,form};navigate({...route,wish:out.data.id,overlay:'success'},{replace:true,force:true});}
   },onFailure:async error=>{await compose({...route,overlay:null},epoch);feedback(errorText(error));}});
  }
@@ -67,7 +69,8 @@ export async function compose(route,epoch){
 export async function reply(route,epoch){
  const form=editing('reply',route.wish);runtime.activeForm=form;
  const wish=(await read('/wishes?id='+enc(route.wish),{privateData:false})).data[0];
- if(!wish&&!form.uncertain){await feedback('这封愿望已停止接收回应');return;}
+ if(route.overlay==='success'&&route.reply){const saved=(await read('/h5/reply/'+route.reply)).data;if(saved.is_recipient)throw {code:'FORBIDDEN'};Object.assign(form,{text:saved.text,taken_on:saved.taken_on,photoId:saved.photo_id,uploaded:true,completed:saved.id});}
+ if(!wish&&!form.uncertain&&route.overlay!=='success'){await feedback('这封愿望已停止接收回应');return;}
  form.text??='';form.visibility??='private';
  const frames={photo:'862:2333',date:'862:2401',saving:'862:2470',success:'1091:1682'};
  const ui=await draw(frames[route.overlay]||(form.file?'862:2256':'862:2151'),{epoch});if(!ui)return;
@@ -102,6 +105,7 @@ export async function reply(route,epoch){
  },{onSuccess:out=>{if(!out)return;runtime.dirty=false;form.completed=out.data.id;runtime.submission={kind:'reply',id:out.data.id};navigate({...route,overlay:'success',reply:out.data.id},{replace:true,force:true});},onFailure:async error=>{await reply({...route,overlay:null},epoch);feedback(errorText(error));}}));
  ui.action('作为回信人查看信箱',()=>navigate({page:'mail',tab:'replied',reply:form.completed||route.reply},{force:true}));
  ui.action('保存草稿',()=>{runtime.dirty=false;feedback('照片与填写内容已保留在本次编辑会话中');});
+ if(route.overlay==='success'&&!form.file&&form.photoId){const node=imageNodes(ui).find(n=>n.bounds[2]>200);if(node)await photo(ui,node,'/photos/'+form.photoId,{epoch});}
  if(route.overlay==='success'&&form.publicationPending)feedback('回柬已私密寄出，公开授权未完成，可稍后重试');
 }
 function today(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}

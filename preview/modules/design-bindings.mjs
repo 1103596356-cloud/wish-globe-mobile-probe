@@ -24,7 +24,7 @@ export function bindings(view,model){
     action(value,handler,{contains=false,all=true}={}){
       const matches=textNodes(value,{contains});
       const ids=new Set((all?matches:matches.slice(0,1)).map(n=>control(n).id));
-      for(const id of ids)view.on(id,e=>{e.stopPropagation();handler(e);},Array.isArray(value)?value[0]:value);
+      for(const id of ids){const text=matches.find(n=>control(n).id===id);const label=view.elements.get(text?.id)?.textContent|| (Array.isArray(value)?value[0]:value);view.on(id,e=>{e.stopPropagation();handler(e);},label);}
       return [...ids];
     },
     layer(pattern,handler,label){

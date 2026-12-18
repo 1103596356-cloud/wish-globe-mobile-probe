@@ -78,7 +78,7 @@ export function globe(ui,{region='global',rows=[],onChoose=()=>{},privateMap=fal
   host.innerHTML='<canvas aria-label="可拖动的点阵地球"></canvas><div class="markers"></div>';
   element.append(host);
   const stateKey=privateMap?'earth':region;
-  mountGlobe(host,rows,{region,pose:runtime.camera.get(stateKey),onPose:pose=>runtime.camera.set(stateKey,pose),onChoose});
+  mountGlobe(host,rows,{region,pose:runtime.camera.get(stateKey),imageTransform:ui.model.styles[root.style].fills?.find(p=>p.type==='IMAGE')?.imageTransform,onPose:pose=>runtime.camera.set(stateKey,pose),onChoose});
 }
 export async function photo(ui,node,url,{privateData=true,epoch=runtime.epoch}={}){
   const element=ui.view.elements.get(node.id);if(!element)return false;

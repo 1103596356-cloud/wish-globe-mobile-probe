@@ -1,4 +1,5 @@
 import {runtime,draw,catalog,regionName,regionPath,navigate,back,globe,read,summary,errorText,imageNodes,photo,caption} from './runtime.mjs';
+import {nearbyCity} from './globe.mjs';
 import {cardStrip} from './records.mjs';
 
 const frames={global:'850:135',country:'850:260',province:'850:214',city:'850:325',district:'850:325'};
@@ -46,7 +47,7 @@ async function notifyWorld(route,epoch,total){
 }
 export async function search(route,epoch){
   await catalog();
-  const ui=await draw('850:372',{epoch});if(!ui)return;
+  const ui=await draw(route.source==='near'?'850:843':'850:372',{epoch});if(!ui)return;
   const phrase=runtime.searchQuery||'';
   const input=ui.field('京',{value:phrase,placeholder:'搜索国家、城市或地区',onInput:value=>{
     runtime.searchQuery=value;clearTimeout(runtime.searchTimer);
@@ -69,7 +70,7 @@ export async function search(route,epoch){
         card.on(()=>false,()=>{
           if(route.source==='compose'){
             runtime.locationSelection=item.region_code;navigate({page:'compose',wish:route.wish,region:item.region_code},{replace:true});
-          }else navigate({page:'world',region:item.region_code});
+          }else if(route.source==='near'){const city=item.level==='city'?item.region_code:(item.path||[]).find(code=>runtime.regions.get(code)?.level==='city');navigate({page:'near',city:city||item.region_code});}else navigate({page:'world',region:item.region_code});
         });
       },gap:0});
       // Preserve the original vertical location-row geometry.
@@ -86,18 +87,28 @@ export async function search(route,epoch){
   await refresh(phrase);
 }
 export async function near(route,epoch){
-  if(route.overlay==='authorize'){
-    const ui=await draw('850:593',{epoch});if(!ui)return;
-    ui.action('开启定位',()=>{
-      if(!navigator.geolocation){navigate({page:'search',source:'near'});return;}
-      navigator.geolocation.getCurrentPosition(()=>navigate({page:'search',source:'near'}),()=>navigate({page:'search',source:'near'}),{enableHighAccuracy:false,timeout:5000});
-    });
-    ui.action('×',back);
-    return;
-  }
-  const ui=await draw('850:537',{epoch});if(!ui)return;
-  ui.action(['开启定位看看附近的愿望','开启定位'],()=>navigate({...route,overlay:'authorize'}));
-  ui.action(['选择城市','切换城市'],()=>navigate({page:'search',source:'near'}));
+ await catalog();
+ if(route.city){
+  const city=runtime.regions.get(route.city);const response=await read('/wishes?region='+encodeURIComponent(route.city)+'&limit=50',{privateData:false});
+  const ui=await draw(response.data.length?'850:640':'850:773',{epoch});if(!ui)return;
+  for(const n of ui.model.nodes)if(n.type==='TEXT'){if(n.name==='location')ui.view.text(n.id,regionPath(route.city));if(/^共\d+封$/.test(n.text))ui.view.text(n.id,'共'+(response.meta.total_count??response.data.length)+'封');}
+  ui.layer(/^Row \/ Location Selection$/,()=>navigate({page:'search',source:'near',city:route.city}),'切换城市');
+  ui.action(['切换城市','切换'],()=>navigate({page:'search',source:'near',city:route.city}));
+  ui.layer(/^Header \/ Action$/,()=>navigate({page:'compose',region:route.city}),'寄出愿望');
+  ui.action('向这里寄出愿望',()=>navigate({page:'compose',region:route.city}));
+  cardStrip(ui,{match:/^Row \/ Nearby Wish$/,records:response.data,vertical:true,gap:0,bind:(card,wish)=>{card.text(n=>n.name==='location',regionPath(wish.region_code));card.text(n=>n.name==='wish',wish.text);card.text(n=>n.name==='status',wish.reply_count?'已有'+wish.reply_count+'封回应':'等待回应');card.on(()=>false,()=>navigate({page:'world',region:wish.region_code,wish:wish.id,source:'near',city:route.city}));}});
+  return;
+ }
+ if(route.overlay==='authorize'){
+  const ui=await draw('850:593',{epoch});if(!ui)return;
+  ui.action('开启定位',()=>{
+   if(!navigator.geolocation){navigate({page:'search',source:'near'});return;}
+   navigator.geolocation.getCurrentPosition(position=>{const city=nearbyCity([...runtime.regions.values()].filter(r=>r.level==='city'),position.coords);navigate(city?{page:'near',city:city.region_code}:{page:'search',source:'near'});},()=>navigate({page:'search',source:'near'}),{enableHighAccuracy:false,timeout:5000});
+  });return;
+ }
+ const ui=await draw('850:537',{epoch});if(!ui)return;
+ ui.action(['开启定位看看附近的愿望','开启定位'],()=>navigate({...route,overlay:'authorize'}));
+ ui.action(['选择城市','切换城市'],()=>navigate({page:'search',source:'near'}));
 }
 
 async function wishSheet(route,epoch,region){
@@ -115,7 +126,7 @@ async function wishSheet(route,epoch,region){
     if(/^寄出于 /.test(n.text))ui.view.text(n.id,'寄出于 '+(dateText(wish.first_published_at)||'日期未知')+' · '+(wish.reply_limit?'最多 '+wish.reply_limit+' 封':'不限数量')+' · '+(wish.receive_days?wish.receive_days+' 天':'永久开放'));
     if(/^\d+\s*封(回应|回柬)$/.test(n.text))ui.view.text(n.id,count+' 封回应');
   }
-  ui.action('×',()=>navigate({page:'world',region:route.region||'global'},{replace:true}));
+  ui.action('×',()=>route.source==='near'?navigate({page:'near',city:route.city},{replace:true}):back());
   ui.action(['回应他的愿望','回应愿望'],()=>navigate({page:'reply',wish:wish.id,region:wish.region_code}));
   ui.layer(/^Row \/ Wish Reply Count$/,()=>{if(replies.data[0])navigate({page:'public-letter',wish:wish.id,publication:replies.data[0].id,region:route.region});},'查看公开回柬');
   for(const n of imageNodes(ui))if(replies.data[0]?.photo_url)await photo(ui,n,replies.data[0].photo_url,{privateData:false,epoch});

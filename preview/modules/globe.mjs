@@ -29,20 +29,22 @@ export function nearbyCity(cities,{longitude,latitude}){
   }
   return match;
 }
-export function mountGlobe(root,rows,{region='global',pose=null,onPose=()=>{},onChoose=()=>{}}={}){
+export function mountGlobe(root,rows,{region='global',pose=null,imageTransform=null,onPose=()=>{},onChoose=()=>{}}={}){
   currentObserver?.disconnect();
   const canvas=root.querySelector('canvas'),markers=root.querySelector('.markers'),ctx=canvas.getContext('2d');
   const [baseLon,baseLat]=center(region);
-  let [lon,lat,zoom]=pose||[baseLon,baseLat,1];
-  let down=null;
+  const depth=region==='global'?0:region.split('/').length;const nativeZoom=[1,2.4,7,18,28][depth]||28;
+  let [lon,lat,zoom]=pose||[baseLon,baseLat,nativeZoom];
+  let down=null;const pointers=new Map();let pinch=null;
   function draw(){
     const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(2,devicePixelRatio);
     canvas.width=w*dpr;canvas.height=h*dpr;
     ctx.scale(dpr,dpr);
-    const R=Math.min(w*.395,h*.37)*zoom,phi=lat*rad;
+    const [[a,c,e],[b,d,f]]=imageTransform||[[1,0,0],[0,1,0]];const cropScale=a||1;
+    const R=Math.min(w*.395,h*.37)*zoom/cropScale,phi=lat*rad,centerX=(.5-(e||0))*w/cropScale,centerY=(.535-(f||0))*h/(d||1);
     function project(v){
       const l=(v[0]-lon)*rad,p=v[1]*rad;
-      return [w/2+R*Math.cos(p)*Math.sin(l),h*.535-R*(Math.sin(p)*Math.cos(phi)-Math.cos(p)*Math.cos(l)*Math.sin(phi)),Math.sin(phi)*Math.sin(p)+Math.cos(phi)*Math.cos(p)*Math.cos(l)];
+      return [centerX+R*Math.cos(p)*Math.sin(l),centerY-R*(Math.sin(p)*Math.cos(phi)-Math.cos(p)*Math.cos(l)*Math.sin(phi)),Math.sin(phi)*Math.sin(p)+Math.cos(phi)*Math.cos(p)*Math.cos(l)];
     }
     for(const g of window.GLOBE_GRAINS||[]){
       const [x,y,d]=project(g);
@@ -69,16 +71,17 @@ export function mountGlobe(root,rows,{region='global',pose=null,onPose=()=>{},on
     }
   }
   function save(){onPose([lon,lat,zoom]);}
-  canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);});
+  canvas.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,[e.clientX,e.clientY]);down=[e.clientX,e.clientY];if(pointers.size===2){const pair=[...pointers.values()];pinch=Math.hypot(pair[0][0]-pair[1][0],pair[0][1]-pair[1][1]);}canvas.setPointerCapture(e.pointerId);});
   canvas.addEventListener('pointermove',e=>{
+    if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,[e.clientX,e.clientY]);if(pointers.size===2){const pair=[...pointers.values()],distance=Math.hypot(pair[0][0]-pair[1][0],pair[0][1]-pair[1][1]);if(pinch){zoom=Math.max(.8,Math.min(40,zoom*distance/pinch));draw();}pinch=distance;return;}
     if(!down)return;
     lon-=(e.clientX-down[0])*.6;lat=Math.max(-75,Math.min(75,lat+(e.clientY-down[1])*.4));
     down=[e.clientX,e.clientY];draw();
   });
-  for(const name of ['pointerup','pointercancel'])canvas.addEventListener(name,()=>{down=null;save();});
+  for(const name of ['pointerup','pointercancel'])canvas.addEventListener(name,e=>{pointers.delete(e.pointerId);pinch=null;down=null;save();});
   canvas.addEventListener('wheel',e=>{
     if(!e.ctrlKey)return;
-    e.preventDefault();zoom=Math.max(.8,Math.min(6,zoom-e.deltaY*.01));draw();save();
+    e.preventDefault();zoom=Math.max(.8,Math.min(40,zoom-e.deltaY*.01));draw();save();
   },{passive:false});
   currentObserver=new ResizeObserver(draw);
   currentObserver.observe(canvas);draw();
