@@ -35,7 +35,9 @@ export async function mail(route,epoch){
  });}
 
  ui.action('新建愿望',()=>navigate({page:'compose'}));
- ui.action('寄出我的愿望',()=>navigate({page:'compose'}));
+ ui.action(['寄出我的愿望','去寄出愿望 ↗'],()=>navigate({page:'compose'}));
+ ui.action('去看看地球 ↗',()=>navigate({page:'world'}));
+ ui.action('附近的愿望 ↗',()=>navigate({page:'near'}));
 }
 export async function drafts(route,epoch){
  let all=[],cursor=null;do{const response=await read('/me/wishes?limit=30'+(cursor?'&cursor='+enc(cursor):''));all.push(...response.data);cursor=response.meta.next_cursor;}while(cursor&&epoch===runtime.epoch);
@@ -48,7 +50,7 @@ export async function drafts(route,epoch){
   card.on(n=>n.name==='Card / Wish Text',()=>navigate({page:'compose',wish:item.id,source:'drafts'}));
   card.on(n=>n.name==='Button / Delete Draft',()=>navigate({page:'drafts',wish:item.id,overlay:'delete'}));
  }});
- ui.action('新建愿望',()=>navigate({page:'compose',source:'drafts'}));
+ ui.action(['新建愿望','去写愿望 ↗'],()=>navigate({page:'compose',source:'drafts'}));
  if(route.overlay==='delete'){
   const dialog=ui.model.nodes.find(n=>n.name==='Dialog / Draft Decision');
   for(const n of ui.textNodes('删除草稿')){const control=ui.ancestor(n,x=>x.parent===dialog?.id);ui.view.on(control.id,()=>work(()=>remove('/me/wishes/'+route.wish),{onSuccess:()=>navigate({page:'drafts',overlay:'deleted'},{replace:true,force:true}),onFailure:e=>feedback(errorText(e))}),'确认删除草稿');}
