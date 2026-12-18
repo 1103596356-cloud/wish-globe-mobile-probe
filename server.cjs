@@ -29,7 +29,7 @@ files.set('/h5/',['h5/index.html',h5Files['index.html']]);
 const previewTypes=new Map([
  ['.html','text/html; charset=utf-8'],['.mjs','application/javascript; charset=utf-8'],
  ['.css','text/css; charset=utf-8'],['.json','application/json; charset=utf-8'],
- ['.svg','image/svg+xml'],['.png','image/png'],['.jpeg','image/jpeg'],['.woff2','font/woff2']
+ ['.txt','text/plain; charset=utf-8'],['.svg','image/svg+xml'],['.png','image/png'],['.jpeg','image/jpeg'],['.woff2','font/woff2']
 ]);
 function registerPreview(directory){
  for(const entry of fs.readdirSync(path.join(__dirname,directory),{withFileTypes:true})){

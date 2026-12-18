@@ -109,6 +109,7 @@ export async function near(route,epoch){
   });return;
  }
  const ui=await draw('850:537',{epoch});if(!ui)return;
+ globe(ui,{region:route.region||'global',rows:[...runtime.regions.values()].filter(r=>r.parent_code===(route.region||'global')&&r.wish_count>0).map(r=>({...r,count:r.wish_count})),onChoose:region=>navigate({page:'world',region})});
  ui.action(['开启定位看看附近的愿望','开启定位'],()=>navigate({...route,overlay:'authorize'}));
  ui.action(['选择城市','切换城市'],()=>navigate({page:'search',source:'near'}));
 }

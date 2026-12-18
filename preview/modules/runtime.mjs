@@ -82,7 +82,7 @@ export function globe(ui,{region='global',rows=[],onChoose=()=>{},privateMap=fal
   mountGlobe(host,rows,{region,pose:runtime.camera.get(stateKey),imageTransform:ui.model.styles[root.style].fills?.find(p=>p.type==='IMAGE')?.imageTransform,onPose:pose=>runtime.camera.set(stateKey,pose),onChoose});
 }
 export async function photo(ui,node,url,{privateData=true,epoch=runtime.epoch}={}){
-  const element=ui.view.elements.get(node.id);if(!element)return false;
+  const element=ui.view.elements.get(node.id);if(!element?.isConnected)return false;
   element.replaceChildren();element.classList.add('photo-loading');
   try{
     const blob=await api.photo(url,{authenticated:privateData});

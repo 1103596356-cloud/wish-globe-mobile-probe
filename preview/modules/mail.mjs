@@ -13,6 +13,7 @@ export function wishCards(ui,items,{tab='sent',onOpen}={}){
   card.text(n=>n.name==='eyebrow',(index+1).toString().padStart(2,'0')+' / '+(item.wish_deleted?'ARCHIVED':'A LETTER'));
   card.text(n=>n.name==='count',String(item.unread_count||0));
   card.text(n=>n.name==='status',tab==='sent'?(item.reply_count?'收到'+item.reply_count+'封回应　›':'等待回应　›'):item.is_recipient?((item.unread_count||!item.read_at)?'有新的回应　›':'查看回应　›'):item.thanked_at?(!item.accepted_at?'收到新感谢　›':'已收下感谢　›'):'已寄出回应　›');
+  for(const node of card.nodes)if(ui.model.styles[node.style]?.fills?.some(p=>p.type==='IMAGE')){const element=card.fields.get(node.id);if(!element)continue;for(const old of element.querySelectorAll(':scope > img'))old.remove();if(item.photo_id){const epoch=runtime.epoch;api.photo('/photos/'+item.photo_id).then(blob=>{if(epoch!==runtime.epoch||!element.isConnected)return;const url=URL.createObjectURL(blob);runtime.blobs.add(url);const img=Object.assign(document.createElement('img'),{src:url,className:'design-image',alt:'回柬照片预览'});Object.assign(img.style,{position:'absolute',inset:'0',pointerEvents:'none'});element.prepend(img);}).catch(()=>{});}}
   card.on(()=>false,()=>onOpen?onOpen(item):navigate(tab==='sent'?{page:'own',wish:item.id,source:'mail'}:{page:'letter',reply:item.target_reply||item.id,source:'mail',tab}));
  }});
 }
@@ -70,6 +71,7 @@ export async function own(route,epoch){
   if(/^共 \d+ 封$/.test(n.text))ui.view.text(n.id,'共 '+responses.length+' 封');
  }
  ui.action('管理此愿望',()=>navigate({...route,overlay:'manage'},{force:true}));
+ for(const [index,node]of imageNodes(ui).entries()){const item=responses[index%Math.max(1,responses.length)];if(item?.photo_id)photo(ui,node,'/photos/'+item.photo_id,{epoch});else{const element=ui.view.elements.get(node.id);if(element?.isConnected)for(const img of element.querySelectorAll(':scope > img'))img.remove();}}
  const nativeReply=ui.model.nodes.find(n=>/^Card \/ (Reply Postcard|Postcard Surface|Earth Reply Thumbnail)$/.test(n.name));
  if(nativeReply&&responses.length){const image=imageNodes(ui).find(n=>n.bounds[2]<350);if(image&&responses[0].photo_id)photo(ui,image,'/photos/'+responses[0].photo_id,{epoch});ui.view.on(nativeReply.id,()=>navigate({page:'letter',reply:responses[0].id,source:'own',wish:wish.id}),'打开这封回柬');}
  if(route.overlay){
