@@ -137,7 +137,11 @@ async function wishSheet(route,epoch,region){
   ui.action(['回应他的愿望','回应愿望'],()=>navigate({page:'reply',wish:wish.id,region:wish.region_code}));
   ui.layer(/^Row \/ Wish Reply Count$/,()=>{if(replies.data[0])navigate({page:'public-letter',wish:wish.id,publication:replies.data[0].id,region:route.region});},'查看公开回柬');
   for(const n of imageNodes(ui))if(replies.data[0]?.photo_url)await photo(ui,n,replies.data[0].photo_url,{privateData:false,epoch});
-  ui.action('查看愿望详情',()=>navigate({page:'public-letter',wish:wish.id,publication:replies.data[0]?.id,source:'world',region:route.region}));
+  if(route.overlay==='detail'){
+    ui.label('查看愿望详情','回应他的愿望');
+    ui.action('查看愿望详情',()=>navigate({page:'reply',wish:wish.id,region:wish.region_code}));
+    const title=ui.model.nodes.find(n=>n.name==='wish-title');const text=title?ui.view.elements.get(title.id):null;if(text){text.classList.add('design-scroll');text.style.overflowY='auto';text.tabIndex=0;text.setAttribute('aria-label','完整愿望正文');}
+  }else ui.action('查看愿望详情',()=>navigate({...route,overlay:'detail'}));
   ui.action('寄出愿望之柬',()=>navigate({page:'compose',region:route.region}));
   ui.action('搜索国家、城市或地区',()=>navigate({page:'search',region:route.region,source:'world'}));
   const children=[...runtime.regions.values()].filter(r=>r.parent_code===(route.region||'global')&&r.wish_count>0);
