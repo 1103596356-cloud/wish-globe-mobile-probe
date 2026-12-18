@@ -25,11 +25,15 @@ async function render(){
   feedback(errorText(error));
  }finally{if(epoch===runtime.epoch)document.querySelector('#app').setAttribute('aria-busy','false');}
 }
-runtime.navigation=createNavigation({onChange:render,canLeave:target=>{
+runtime.navigation=createNavigation({onChange:render,canLeave:(target,options={})=>{
  if(runtime.busy)return false;
  if(!runtime.dirty)return true;
+ if(runtime.current.page==='compose'&&options.probe)return false;
+ if(runtime.current.page==='compose'&&options.pop&&runtime.current.overlay==='leave'){
+  runtime.navigation.go({...runtime.current,overlay:null},{force:true,replace:true});return false;
+ }
  if(runtime.current.page==='compose'&&runtime.current.overlay!=='leave'){
-  runtime.pendingLeave=()=>target?runtime.navigation.go(target,{force:true,replace:true}):runtime.navigation.back();
+  runtime.pendingLeave=options.resume||(()=>target?runtime.navigation.go(target,{force:true,replace:true}):runtime.navigation.back());
   runtime.navigation.go({...runtime.current,overlay:'leave'},{force:true,replace:true});return false;
  }
  return true;

@@ -6,8 +6,10 @@ export function route(){
   return result;
 }
 export function createNavigation({onChange,canLeave=()=>true}){
+  let acceptedState=history.state,restoring=null;
+  const accept=()=>{acceptedState=history.state;};
   function remember(){
-    history.replaceState({...history.state,scrollY:window.scrollY},'',location.href);
+    history.replaceState({...history.state,scrollY:window.scrollY},'',location.href);accept();
   }
   function go(target,{replace=false,context=null,force=false}={}){
     if(!force&&!canLeave(target))return false;
@@ -15,7 +17,7 @@ export function createNavigation({onChange,canLeave=()=>true}){
     const clean=Object.fromEntries(Object.entries(target).filter(([k,v])=>routeData.has(k)&&v!=null&&v!==''));
     const url='#'+new URLSearchParams(clean);
     const state={frozen:true,depth:replace?(history.state?.depth||0):(history.state?.depth||0)+1,scrollY:0,context};
-    history[replace?'replaceState':'pushState'](state,'',url);
+    history[replace?'replaceState':'pushState'](state,'',url);accept();
     onChange();return true;
   }
   function back(){
@@ -25,11 +27,22 @@ export function createNavigation({onChange,canLeave=()=>true}){
   }
   function restore(){window.scrollTo(0,history.state?.scrollY||0);}
   const onPop=()=>{
-    if(!canLeave()){history.forward();return;}
-    onChange();
+    if(restoring){
+      const resume=restoring;restoring=null;accept();
+      canLeave(undefined,{pop:true,resume});return;
+    }
+    if(!canLeave(undefined,{probe:true})){
+      // Restore the editor's history entry before opening its native confirmation.
+      // Direct hash entries may inherit the same state; a back gesture is one step.
+      const delta=(acceptedState?.depth||0)-(history.state?.depth||0)||1;
+      restoring=()=>history.go(-delta);
+      history.go(delta);return;
+    }
+    accept();onChange();
   };
   window.addEventListener('popstate',onPop);
   if(!history.state?.frozen)history.replaceState({frozen:true,depth:0},'',location.href);
+  accept();
   return {go,back,remember,restore,destroy:()=>window.removeEventListener('popstate',onPop)};
 }
 export function clearPrivateNavigation(){
