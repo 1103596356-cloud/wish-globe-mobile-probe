@@ -1,0 +1,369 @@
+{
+  "node": "932:79",
+  "name": "State=Empty",
+  "width": 340,
+  "height": 52,
+  "styles": [
+    {
+      "clipsContent": true,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutMode": "HORIZONTAL",
+      "primaryAxisAlignItems": "CENTER",
+      "counterAxisAlignItems": "CENTER",
+      "primaryAxisSizingMode": "FIXED",
+      "itemSpacing": 8,
+      "paddingLeft": 24,
+      "paddingRight": 24
+    },
+    {
+      "clipsContent": true,
+      "cornerRadius": 12,
+      "topLeftRadius": 12,
+      "topRightRadius": 12,
+      "bottomLeftRadius": 12,
+      "bottomRightRadius": 12,
+      "fills": [
+        {
+          "type": "SOLID",
+          "opacity": 1,
+          "color": {
+            "r": 0.0941,
+            "g": 0.0941,
+            "b": 0.0941
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:879:30"
+            }
+          }
+        }
+      ],
+      "strokes": [
+        {
+          "type": "SOLID",
+          "opacity": 1,
+          "color": {
+            "r": 0.9373,
+            "g": 0.6078,
+            "b": 0.3569
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:879:35"
+            }
+          }
+        }
+      ],
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:879:30"
+          }
+        ],
+        "strokes": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:879:35"
+          }
+        ]
+      }
+    },
+    {
+      "fills": [
+        {
+          "type": "SOLID",
+          "opacity": 1,
+          "color": {
+            "r": 0.95,
+            "g": 0.95,
+            "b": 0.95
+          }
+        }
+      ],
+      "strokeAlign": "OUTSIDE",
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "textStyleId": "S:1c6dc8422d2ae874367694afa10c1e02b1c82064,",
+      "fontName": {
+        "family": "Inter",
+        "style": "Medium",
+        "variationSettings": {
+          "wght": 500,
+          "slnt": 0
+        }
+      },
+      "fontSize": 20,
+      "fontWeight": 500,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 28
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "textAlignHorizontal": "CENTER",
+      "textAlignVertical": "CENTER",
+      "textAutoResize": "NONE",
+      "paragraphSpacing": 0,
+      "paragraphIndent": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE"
+    },
+    {
+      "clipsContent": true,
+      "cornerRadius": 12,
+      "topLeftRadius": 12,
+      "topRightRadius": 12,
+      "bottomLeftRadius": 12,
+      "bottomRightRadius": 12,
+      "fills": [
+        {
+          "type": "SOLID",
+          "opacity": 1,
+          "color": {
+            "r": 0.0941,
+            "g": 0.0941,
+            "b": 0.0941
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:879:30"
+            }
+          }
+        }
+      ],
+      "strokes": [
+        {
+          "type": "SOLID",
+          "opacity": 1,
+          "color": {
+            "r": 0.1882,
+            "g": 0.1882,
+            "b": 0.1882
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:913:41"
+            }
+          }
+        }
+      ],
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:879:30"
+          }
+        ],
+        "strokes": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:913:41"
+          }
+        ]
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "932:79",
+      "parent": null,
+      "type": "COMPONENT",
+      "name": "State=Empty",
+      "bounds": [
+        32,
+        40,
+        340,
+        52
+      ],
+      "style": 0
+    },
+    {
+      "id": "1037:838",
+      "parent": "932:79",
+      "type": "INSTANCE",
+      "name": "Digit 1",
+      "bounds": [
+        24,
+        0,
+        42,
+        52
+      ],
+      "style": 1,
+      "component": "1037:826"
+    },
+    {
+      "id": "I1037:838;1037:827",
+      "parent": "1037:838",
+      "type": "TEXT",
+      "name": "digit",
+      "bounds": [
+        0,
+        0,
+        42,
+        52
+      ],
+      "style": 2,
+      "text": ""
+    },
+    {
+      "id": "1037:840",
+      "parent": "932:79",
+      "type": "INSTANCE",
+      "name": "Digit 2",
+      "bounds": [
+        74,
+        0,
+        42,
+        52
+      ],
+      "style": 3,
+      "component": "1037:800"
+    },
+    {
+      "id": "I1037:840;1037:801",
+      "parent": "1037:840",
+      "type": "TEXT",
+      "name": "digit",
+      "bounds": [
+        0,
+        0,
+        42,
+        52
+      ],
+      "style": 2,
+      "text": ""
+    },
+    {
+      "id": "1037:842",
+      "parent": "932:79",
+      "type": "INSTANCE",
+      "name": "Digit 3",
+      "bounds": [
+        124,
+        0,
+        42,
+        52
+      ],
+      "style": 3,
+      "component": "1037:800"
+    },
+    {
+      "id": "I1037:842;1037:801",
+      "parent": "1037:842",
+      "type": "TEXT",
+      "name": "digit",
+      "bounds": [
+        0,
+        0,
+        42,
+        52
+      ],
+      "style": 2,
+      "text": ""
+    },
+    {
+      "id": "1037:844",
+      "parent": "932:79",
+      "type": "INSTANCE",
+      "name": "Digit 4",
+      "bounds": [
+        174,
+        0,
+        42,
+        52
+      ],
+      "style": 3,
+      "component": "1037:800"
+    },
+    {
+      "id": "I1037:844;1037:801",
+      "parent": "1037:844",
+      "type": "TEXT",
+      "name": "digit",
+      "bounds": [
+        0,
+        0,
+        42,
+        52
+      ],
+      "style": 2,
+      "text": ""
+    },
+    {
+      "id": "1037:846",
+      "parent": "932:79",
+      "type": "INSTANCE",
+      "name": "Digit 5",
+      "bounds": [
+        224,
+        0,
+        42,
+        52
+      ],
+      "style": 3,
+      "component": "1037:800"
+    },
+    {
+      "id": "I1037:846;1037:801",
+      "parent": "1037:846",
+      "type": "TEXT",
+      "name": "digit",
+      "bounds": [
+        0,
+        0,
+        42,
+        52
+      ],
+      "style": 2,
+      "text": ""
+    },
+    {
+      "id": "1037:848",
+      "parent": "932:79",
+      "type": "INSTANCE",
+      "name": "Digit 6",
+      "bounds": [
+        274,
+        0,
+        42,
+        52
+      ],
+      "style": 3,
+      "component": "1037:800"
+    },
+    {
+      "id": "I1037:848;1037:801",
+      "parent": "1037:848",
+      "type": "TEXT",
+      "name": "digit",
+      "bounds": [
+        0,
+        0,
+        42,
+        52
+      ],
+      "style": 2,
+      "text": ""
+    }
+  ]
+}

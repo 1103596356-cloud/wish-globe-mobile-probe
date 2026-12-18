@@ -1,0 +1,4 @@
+import {supabase,currentUser} from './modules/session.mjs';
+const status=document.querySelector('[role=status]');
+document.querySelector('form').addEventListener('submit',async event=>{event.preventDefault();const field=event.target.elements.credential,token_hash=field.value.trim();field.value='';status.textContent='正在验证…';const{error}=await supabase.auth.verifyOtp({token_hash,type:'magiclink'});if(error){status.textContent='凭证无效或已过期';return;}if(!await currentUser()){status.textContent='账号身份未通过验证';return;}const intent=sessionStorage.getItem('mowink-frozen-intent');location.replace('/h5-preview/'+(intent?'#'+new URLSearchParams(JSON.parse(intent)):'#page=world'));});
+document.querySelector('#logout').addEventListener('click',async()=>{await supabase.auth.signOut();sessionStorage.clear();status.textContent='已退出';});

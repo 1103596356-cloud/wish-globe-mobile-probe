@@ -1,0 +1,262 @@
+{
+  "node": "1013:70",
+  "name": "Row / Wish Setting",
+  "width": 338,
+  "height": 62,
+  "styles": [
+    {
+      "strokes": [
+        {
+          "type": "SOLID",
+          "opacity": 0.12,
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+          }
+        }
+      ],
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutMode": "HORIZONTAL",
+      "primaryAxisAlignItems": "SPACE_BETWEEN",
+      "counterAxisAlignItems": "CENTER",
+      "primaryAxisSizingMode": "FIXED",
+      "paddingLeft": 1,
+      "paddingRight": 1,
+      "paddingTop": 17,
+      "paddingBottom": 17
+    },
+    {
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "FIXED"
+    },
+    {
+      "fills": [
+        {
+          "type": "SOLID",
+          "opacity": 1,
+          "color": {
+            "r": 0.8706,
+            "g": 0.8706,
+            "b": 0.8706
+          }
+        }
+      ],
+      "strokeAlign": "OUTSIDE",
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutSizingHorizontal": "HUG",
+      "layoutSizingVertical": "HUG",
+      "textStyleId": "S:ea465d1a26bc20a428e08b56427008878a1d8aa1,",
+      "fontName": {
+        "family": "Noto Sans SC",
+        "style": "Medium",
+        "variationSettings": {
+          "wght": 500
+        }
+      },
+      "fontSize": 12,
+      "fontWeight": 500,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 16
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "textAlignHorizontal": "LEFT",
+      "textAlignVertical": "TOP",
+      "textAutoResize": "WIDTH_AND_HEIGHT",
+      "paragraphSpacing": 0,
+      "paragraphIndent": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE"
+    },
+    {
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      }
+    },
+    {
+      "fills": [
+        {
+          "type": "SOLID",
+          "opacity": 1,
+          "color": {
+            "r": 0.6,
+            "g": 0.6,
+            "b": 0.6
+          }
+        }
+      ],
+      "strokeAlign": "OUTSIDE",
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "textStyleId": "S:3e17eb0d6752094601333a3bc719a420f843ae54,",
+      "fontName": {
+        "family": "Noto Sans SC",
+        "style": "Regular",
+        "variationSettings": {
+          "wght": 400
+        }
+      },
+      "fontSize": 13,
+      "fontWeight": 400,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 18
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "textAlignHorizontal": "LEFT",
+      "textAlignVertical": "TOP",
+      "textAutoResize": "WIDTH_AND_HEIGHT",
+      "paragraphSpacing": 0,
+      "paragraphIndent": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE"
+    },
+    {
+      "fills": [
+        {
+          "type": "SOLID",
+          "opacity": 1,
+          "color": {
+            "r": 0.4667,
+            "g": 0.4667,
+            "b": 0.4667
+          }
+        }
+      ],
+      "strokeAlign": "OUTSIDE",
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "textStyleId": "S:baafc6678f67b9620113169460bfd31c3a71b69d,",
+      "fontName": {
+        "family": "Inter",
+        "style": "Medium",
+        "variationSettings": {
+          "wght": 500,
+          "slnt": 0
+        }
+      },
+      "fontSize": 10,
+      "fontWeight": 500,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 14
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "textAlignHorizontal": "LEFT",
+      "textAlignVertical": "TOP",
+      "textAutoResize": "WIDTH_AND_HEIGHT",
+      "paragraphSpacing": 0,
+      "paragraphIndent": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "1013:70",
+      "parent": null,
+      "type": "COMPONENT",
+      "name": "Row / Wish Setting",
+      "bounds": [
+        80,
+        6740,
+        338,
+        62
+      ],
+      "style": 0
+    },
+    {
+      "id": "1013:65",
+      "parent": "1013:70",
+      "type": "FRAME",
+      "name": "Text",
+      "bounds": [
+        1,
+        22.25,
+        52,
+        18.5
+      ],
+      "style": 1
+    },
+    {
+      "id": "1013:66",
+      "parent": "1013:65",
+      "type": "TEXT",
+      "name": "label",
+      "bounds": [
+        0,
+        0,
+        120,
+        16
+      ],
+      "style": 2,
+      "text": "希望收到多少次回应？"
+    },
+    {
+      "id": "1013:67",
+      "parent": "1013:70",
+      "type": "FRAME",
+      "name": "Text",
+      "bounds": [
+        267.2969,
+        18,
+        69.7031,
+        27
+      ],
+      "style": 3
+    },
+    {
+      "id": "1013:68",
+      "parent": "1013:67",
+      "type": "TEXT",
+      "name": "value",
+      "bounds": [
+        0,
+        9.5,
+        52,
+        18
+      ],
+      "style": 4,
+      "text": "不限数量 "
+    },
+    {
+      "id": "1013:69",
+      "parent": "1013:67",
+      "type": "TEXT",
+      "name": "›",
+      "bounds": [
+        60.375,
+        0,
+        4,
+        14
+      ],
+      "style": 5,
+      "text": "›"
+    }
+  ]
+}

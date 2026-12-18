@@ -1,0 +1,661 @@
+{
+  "node": "1052:268",
+  "name": "Kind=Quantity",
+  "width": 390,
+  "height": 381,
+  "styles": [
+    {
+      "topLeftRadius": 28,
+      "topRightRadius": 28,
+      "fills": [
+        {
+          "type": "SOLID",
+          "opacity": 0.5,
+          "color": {
+            "r": 0.1333,
+            "g": 0.1333,
+            "b": 0.1373
+          }
+        }
+      ],
+      "strokes": [
+        {
+          "type": "SOLID",
+          "opacity": 0.12,
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+          }
+        }
+      ],
+      "effects": [
+        {
+          "type": "BACKGROUND_BLUR",
+          "radius": 10,
+          "blurType": "NORMAL"
+        }
+      ],
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      }
+    },
+    {
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      }
+    },
+    {
+      "cornerRadius": 999,
+      "topLeftRadius": 999,
+      "topRightRadius": 999,
+      "bottomLeftRadius": 999,
+      "bottomRightRadius": 999,
+      "fills": [
+        {
+          "type": "SOLID",
+          "opacity": 0.26,
+          "color": {
+            "r": 0.9255,
+            "g": 0.9255,
+            "b": 0.9255
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:990:25"
+            }
+          }
+        }
+      ],
+      "constraints": {
+        "horizontal": "SCALE",
+        "vertical": "SCALE"
+      },
+      "boundVariables": {
+        "topLeftRadius": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:913:60"
+        },
+        "topRightRadius": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:913:60"
+        },
+        "bottomLeftRadius": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:913:60"
+        },
+        "bottomRightRadius": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:913:60"
+        },
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:990:25"
+          }
+        ]
+      }
+    },
+    {
+      "fills": [
+        {
+          "type": "SOLID",
+          "opacity": 1,
+          "color": {
+            "r": 0.9333,
+            "g": 0.9333,
+            "b": 0.9333
+          }
+        }
+      ],
+      "strokeAlign": "OUTSIDE",
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "textStyleId": "S:bac99e580e4eb1f9a3e50a27e708c68f39f075f9,",
+      "fontName": {
+        "family": "Noto Serif SC",
+        "style": "Regular",
+        "variationSettings": {
+          "wght": 400
+        }
+      },
+      "fontSize": 27,
+      "fontWeight": 400,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 39
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "textAlignHorizontal": "LEFT",
+      "textAlignVertical": "TOP",
+      "textAutoResize": "HEIGHT",
+      "paragraphSpacing": 0,
+      "paragraphIndent": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE"
+    },
+    {
+      "fills": [
+        {
+          "type": "SOLID",
+          "opacity": 1,
+          "color": {
+            "r": 0.1882,
+            "g": 0.1882,
+            "b": 0.1882
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:913:41"
+            }
+          }
+        }
+      ],
+      "constraints": {
+        "horizontal": "SCALE",
+        "vertical": "SCALE"
+      },
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:913:41"
+          }
+        ]
+      }
+    },
+    {
+      "cornerRadius": 16,
+      "topLeftRadius": 16,
+      "topRightRadius": 16,
+      "bottomLeftRadius": 16,
+      "bottomRightRadius": 16,
+      "fills": [
+        {
+          "type": "SOLID",
+          "opacity": 1,
+          "color": {
+            "r": 0.9529,
+            "g": 0.949,
+            "b": 0.9412
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:5:7"
+            }
+          }
+        }
+      ],
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutMode": "VERTICAL",
+      "primaryAxisAlignItems": "CENTER",
+      "counterAxisAlignItems": "CENTER",
+      "primaryAxisSizingMode": "FIXED",
+      "paddingLeft": 6,
+      "paddingRight": 6,
+      "paddingTop": 1,
+      "paddingBottom": 1,
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:5:7"
+          }
+        ]
+      }
+    },
+    {
+      "strokes": [
+        {
+          "type": "SOLID",
+          "opacity": 0.1,
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+          }
+        }
+      ],
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      }
+    },
+    {
+      "fills": [
+        {
+          "type": "SOLID",
+          "opacity": 1,
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0
+          }
+        }
+      ],
+      "strokeAlign": "OUTSIDE",
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "fontName": {
+        "family": "Inter",
+        "style": "Regular",
+        "variationSettings": {
+          "wght": 400,
+          "slnt": 0
+        }
+      },
+      "fontSize": 13,
+      "fontWeight": 400,
+      "lineHeight": {
+        "unit": "AUTO"
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "textAlignHorizontal": "LEFT",
+      "textAlignVertical": "TOP",
+      "textAutoResize": "WIDTH_AND_HEIGHT",
+      "paragraphSpacing": 0,
+      "paragraphIndent": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE"
+    },
+    {
+      "fills": [
+        {
+          "type": "SOLID",
+          "opacity": 1,
+          "color": {
+            "r": 0.8706,
+            "g": 0.8706,
+            "b": 0.8706
+          }
+        }
+      ],
+      "strokeAlign": "OUTSIDE",
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "fontName": {
+        "family": "Inter",
+        "style": "Regular",
+        "variationSettings": {
+          "wght": 400,
+          "slnt": 0
+        }
+      },
+      "fontSize": 13,
+      "fontWeight": 400,
+      "lineHeight": {
+        "unit": "AUTO"
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "textAlignHorizontal": "LEFT",
+      "textAlignVertical": "TOP",
+      "textAutoResize": "WIDTH_AND_HEIGHT",
+      "paragraphSpacing": 0,
+      "paragraphIndent": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE"
+    },
+    {
+      "cornerRadius": 16,
+      "topLeftRadius": 16,
+      "topRightRadius": 16,
+      "bottomLeftRadius": 16,
+      "bottomRightRadius": 16,
+      "fills": [
+        {
+          "type": "SOLID",
+          "opacity": 1,
+          "color": {
+            "r": 0.5333,
+            "g": 0.5333,
+            "b": 0.5333
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:5:8"
+            }
+          }
+        }
+      ],
+      "strokes": [
+        {
+          "type": "SOLID",
+          "opacity": 1,
+          "color": {
+            "r": 0.5765,
+            "g": 0.5765,
+            "b": 0.5765
+          }
+        }
+      ],
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutMode": "VERTICAL",
+      "primaryAxisAlignItems": "CENTER",
+      "counterAxisAlignItems": "CENTER",
+      "primaryAxisSizingMode": "FIXED",
+      "paddingLeft": 6,
+      "paddingRight": 6,
+      "paddingTop": 1,
+      "paddingBottom": 1,
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:5:8"
+          }
+        ]
+      }
+    },
+    {
+      "fills": [
+        {
+          "type": "SOLID",
+          "opacity": 1,
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+          }
+        }
+      ],
+      "strokeAlign": "OUTSIDE",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "radius": 1,
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 0.5
+          },
+          "offset": {
+            "x": 0,
+            "y": 1
+          },
+          "spread": 0,
+          "showShadowBehindNode": false
+        }
+      ],
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutSizingHorizontal": "HUG",
+      "layoutSizingVertical": "HUG",
+      "textStyleId": "S:09d821f47696898a40caffbb01afc2939035e0b3,",
+      "fontName": {
+        "family": "Noto Sans SC",
+        "style": "Regular",
+        "variationSettings": {
+          "wght": 400
+        }
+      },
+      "fontSize": 16,
+      "fontWeight": 400,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 24
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      },
+      "textAlignHorizontal": "CENTER",
+      "textAlignVertical": "TOP",
+      "textAutoResize": "WIDTH_AND_HEIGHT",
+      "paragraphSpacing": 0,
+      "paragraphIndent": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "1052:268",
+      "parent": null,
+      "type": "COMPONENT",
+      "name": "Kind=Quantity",
+      "bounds": [
+        0,
+        0,
+        390,
+        381
+      ],
+      "style": 0
+    },
+    {
+      "id": "1052:269",
+      "parent": "1052:268",
+      "type": "INSTANCE",
+      "name": "Sheet / Handle",
+      "bounds": [
+        173,
+        11,
+        43,
+        4
+      ],
+      "style": 1,
+      "component": "934:36"
+    },
+    {
+      "id": "I1052:269;934:35",
+      "parent": "1052:269",
+      "type": "RECTANGLE",
+      "name": "Sheet / Handle",
+      "bounds": [
+        0,
+        0,
+        43,
+        4
+      ],
+      "style": 2
+    },
+    {
+      "id": "1052:271",
+      "parent": "1052:268",
+      "type": "TEXT",
+      "name": "title",
+      "bounds": [
+        25,
+        39,
+        340,
+        39
+      ],
+      "style": 3,
+      "text": "希望收到多少回信？"
+    },
+    {
+      "id": "1052:272",
+      "parent": "1052:268",
+      "type": "INSTANCE",
+      "name": "Divider / Hairline",
+      "bounds": [
+        25,
+        95,
+        340,
+        1
+      ],
+      "style": 1,
+      "component": "934:34"
+    },
+    {
+      "id": "I1052:272;934:33",
+      "parent": "1052:272",
+      "type": "RECTANGLE",
+      "name": "Divider / Hairline",
+      "bounds": [
+        0,
+        0,
+        340,
+        1
+      ],
+      "style": 4
+    },
+    {
+      "id": "1052:274",
+      "parent": "1052:268",
+      "type": "INSTANCE",
+      "name": "Choice / 0",
+      "bounds": [
+        11,
+        96,
+        370,
+        57.5
+      ],
+      "style": 1,
+      "component": "848:351"
+    },
+    {
+      "id": "I1052:274;848:331",
+      "parent": "1052:274",
+      "type": "FRAME",
+      "name": "Button",
+      "bounds": [
+        0,
+        5,
+        370,
+        49
+      ],
+      "style": 5
+    },
+    {
+      "id": "I1052:274;848:332",
+      "parent": "1052:274",
+      "type": "FRAME",
+      "name": "Button",
+      "bounds": [
+        14,
+        0,
+        340,
+        57.5
+      ],
+      "style": 6
+    },
+    {
+      "id": "I1052:274;848:333",
+      "parent": "I1052:274;848:332",
+      "type": "TEXT",
+      "name": "最多 5 封",
+      "bounds": [
+        0,
+        21.5,
+        52,
+        16
+      ],
+      "style": 7,
+      "text": "不限数量"
+    },
+    {
+      "id": "1052:278",
+      "parent": "1052:268",
+      "type": "INSTANCE",
+      "name": "Choice / 1",
+      "bounds": [
+        25,
+        154,
+        340,
+        57.5
+      ],
+      "style": 6,
+      "component": "848:352"
+    },
+    {
+      "id": "I1052:278;848:329",
+      "parent": "1052:278",
+      "type": "TEXT",
+      "name": "不限数量",
+      "bounds": [
+        0,
+        21.5,
+        55,
+        16
+      ],
+      "style": 8,
+      "text": "最多 5 封"
+    },
+    {
+      "id": "1052:280",
+      "parent": "1052:268",
+      "type": "INSTANCE",
+      "name": "Choice / 2",
+      "bounds": [
+        25,
+        212,
+        340,
+        57.5
+      ],
+      "style": 6,
+      "component": "848:352"
+    },
+    {
+      "id": "I1052:280;848:329",
+      "parent": "1052:280",
+      "type": "TEXT",
+      "name": "不限数量",
+      "bounds": [
+        0,
+        21.5,
+        63,
+        16
+      ],
+      "style": 8,
+      "text": "最多 20 封"
+    },
+    {
+      "id": "1052:282",
+      "parent": "1052:268",
+      "type": "INSTANCE",
+      "name": "Cancel",
+      "bounds": [
+        25,
+        291,
+        340,
+        49
+      ],
+      "style": 9,
+      "component": "1013:73"
+    },
+    {
+      "id": "I1052:282;1013:72",
+      "parent": "1052:282",
+      "type": "TEXT",
+      "name": "label",
+      "bounds": [
+        154,
+        12.5,
+        32,
+        24
+      ],
+      "style": 10,
+      "text": "取消"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+import {runtime,draw,catalog,regionName,regionPath,navigate,back,globe,read,summary,errorText,imageNodes,photo,caption} from './runtime.mjs';
+import {cardStrip} from './records.mjs';
+
+const frames={global:'850:135',country:'850:260',province:'850:214',city:'850:325',district:'850:325'};
+const labels={global:'全球',country:'国家',province:'省级',city:'城市',district:'区县'};
+export async function world(route,epoch){
+  await catalog();
+  const region=runtime.regions.get(route.region)||runtime.regions.get('global');
+  const code=region.region_code;
+  if(route.wish)return wishSheet(route,epoch,region);
+  const children=[...runtime.regions.values()].filter(r=>r.parent_code===code);
+  const ui=await draw(frames[region.level],{epoch});if(!ui)return;
+  ui.action(['搜索国家、城市或地区'],()=>navigate({page:'search',source:'world',region:code}));
+  ui.action(['寄出我的愿望','寄出愿望之柬'],()=>navigate({page:'compose',region:code}));
+  ui.layer(/^Icon Button \/ Location|^Icon \/ Location/,()=>navigate({page:'near',region:code}),'附近愿望');
+  ui.layer(/Button -.*定位|Icon Button.*Location/,()=>navigate({page:'near',region:code}),'附近愿望');
+  for(const node of ui.model.nodes){
+    if(node.type!=='TEXT')continue;
+    if(/(示意|省级 ·|城市 ·|国家 ·)/.test(node.text))ui.view.text(node.id,labels[region.level]+' · '+(region.level==='district'?region.wish_count+' 封愿望':children.length+' 处'));
+    if(/个国家 · \d+ 封愿望/.test(node.text))ui.view.text(node.id,children.length+' 个国家 · '+region.wish_count+' 封愿望');
+  }
+  globe(ui,{region:code,rows:children.filter(r=>r.wish_count>0).map(r=>({...r,count:r.wish_count})),onChoose:next=>navigate({page:'world',region:next})});
+  ui.action('返回上一级',()=>navigate({page:'world',region:region.parent_code||'global'}));
+  if(region.level==='district'){
+    const response=await read('/wishes?region='+encodeURIComponent(code)+'&limit=20',{privateData:false});
+    if(epoch!==runtime.epoch)return;
+    globe(ui,{region:code,rows:response.data.map(w=>({region_code:code,center_code:code,target:w.id,display_name:w.text,count:w.reply_count||0})),onChoose:wish=>navigate({page:'world',region:code,wish})});
+  }
+  if(runtime.user){
+    await summary();
+    const total=runtime.summary?.received_unread||runtime.summary?.thanks_unread||0;
+    if(runtime.summary?.received_unread&&!runtime.noticeDismissed&&epoch===runtime.epoch)await notifyWorld(route,epoch,total);
+  }
+}
+async function notifyWorld(route,epoch,total){
+  const ui=await draw(total===1?'1067:4639':'1067:4703',{epoch});if(!ui)return;
+  for(const n of ui.model.nodes)if(n.type==='TEXT'&&/\d+.*(封|位|人)/.test(n.text)&&!n.text.includes('国家'))ui.view.text(n.id,n.text.replace(/\d+/,String(total)));
+  ui.layer(/^Open \/ Latest Reply$/,()=>navigate({page:runtime.summary?.received_unread?'letter':'thanks',reply:runtime.summary?.latest_received||runtime.summary?.latest_thanks}),'查看新消息');
+  const dismiss=()=>{runtime.noticeDismissed=true;navigate(route,{replace:true});};ui.action('×',dismiss);ui.layer(/^Backdrop \/ Dismiss$/,dismiss,'暂时关闭提醒');
+  ui.action('寄出我的愿望',()=>navigate({page:'compose',region:route.region||'global'}));
+  ui.action('搜索国家、城市或地区',()=>navigate({page:'search',source:'world',region:route.region}));
+  const actualRegion=runtime.regions.get(route.region||'global');for(const n of ui.model.nodes)if(n.type==='TEXT'){if(/个国家 · \d+ 封愿望/.test(n.text))ui.view.text(n.id,[...runtime.regions.values()].filter(r=>r.level==='country').length+' 个国家 · '+actualRegion.wish_count+' 封愿望');if(/示意/.test(n.text))ui.view.text(n.id,actualRegion.display_name+' · '+actualRegion.wish_count+' 封愿望');}
+  const latest=(await read('/h5/reply/'+runtime.summary.latest_received)).data;if(epoch!==runtime.epoch)return;caption(ui,latest);ui.label('你寄往日本 · 京都 · 东山区的愿望，收到了一封新的回柬。','你寄往'+regionPath(latest.region_code)+'的愿望，收到了一封新的回柬。');for(const n of ui.model.nodes)if(n.type==='TEXT'&&n.name==='Body'&&total>1)ui.view.text(n.id,'你有 '+total+' 封尚未阅读的新回柬。先打开最近的一封。');for(const image of imageNodes(ui))if(latest.photo_id)await photo(ui,image,'/photos/'+latest.photo_id,{epoch});
+  const children=[...runtime.regions.values()].filter(r=>r.parent_code===(route.region||'global')&&r.wish_count>0);
+  globe(ui,{region:route.region||'global',rows:children.map(r=>({...r,count:r.wish_count})),onChoose:code=>navigate({page:'world',region:code})});
+}
+export async function search(route,epoch){
+  await catalog();
+  const ui=await draw('850:372',{epoch});if(!ui)return;
+  const phrase=runtime.searchQuery||'';
+  const input=ui.field('京',{value:phrase,placeholder:'搜索国家、城市或地区',onInput:value=>{
+    runtime.searchQuery=value;clearTimeout(runtime.searchTimer);
+    runtime.searchTimer=setTimeout(()=>refresh(value),250);
+  }});
+  if(input){input.type='search';input.setAttribute('aria-label','搜索地点');}
+  ui.layer(/^Icon Button \/ Clear Search$/,()=>{runtime.searchQuery='';if(input)input.value='';refresh('');},'清空搜索');
+  ui.layer(/Header \/ Action/,()=>navigate({page:'compose',region:route.region}),'寄出愿望');
+  async function refresh(query){
+    const request=runtime.searchVersion=(runtime.searchVersion||0)+1;
+    try{
+      const data=await read('/regions?q='+encodeURIComponent(query)+'&limit=50',{privateData:false});
+      if(epoch!==runtime.epoch||runtime.searchVersion!==request)return;
+      ui.label('3 处',data.data.length+' 处');
+      const items=data.data.filter(r=>r.level!=='global');
+      cardStrip(ui,{match:/Row \/ Location Search Result/,records:items,bind:(card,item)=>{
+        card.text(n=>n.name==='title'||['京都','东山区一带','东京','南蒂罗尔一带','青岛市南区'].includes(n.text),item.display_name);
+        card.text(n=>/封愿望/.test(n.text),item.wish_count+' 封愿望');
+        card.text(n=>/日本|意大利|中国/.test(n.text),regionPath(item.parent_code));
+        card.on(()=>false,()=>{
+          if(route.source==='compose'){
+            runtime.locationSelection=item.region_code;navigate({page:'compose',wish:route.wish,region:item.region_code},{replace:true});
+          }else navigate({page:'world',region:item.region_code});
+        });
+      },gap:0});
+      // Preserve the original vertical location-row geometry.
+      const prototype=ui.model.nodes.find(n=>n.name==='Row / Location Search Result');
+      const parent=prototype?ui.view.elements.get(prototype.parent):null;
+      if(parent){
+        parent.querySelector('[data-strip-spacer]')?.remove();
+        parent.classList.remove('record-strip');parent.style.overflow='auto';
+        [...parent.querySelectorAll(':scope > .record-card')].forEach((card,index)=>{card.style.left='0';card.style.top=1+index*82+'px';});
+      }
+      if(!items.length)ui.label('相关地点','没有找到这个地点');
+    }catch(error){if(epoch===runtime.epoch)ui.label('相关地点',errorText(error));}
+  }
+  await refresh(phrase);
+}
+export async function near(route,epoch){
+  if(route.overlay==='authorize'){
+    const ui=await draw('850:593',{epoch});if(!ui)return;
+    ui.action('开启定位',()=>{
+      if(!navigator.geolocation){navigate({page:'search',source:'near'});return;}
+      navigator.geolocation.getCurrentPosition(()=>navigate({page:'search',source:'near'}),()=>navigate({page:'search',source:'near'}),{enableHighAccuracy:false,timeout:5000});
+    });
+    ui.action('×',back);
+    return;
+  }
+  const ui=await draw('850:537',{epoch});if(!ui)return;
+  ui.action(['开启定位看看附近的愿望','开启定位'],()=>navigate({...route,overlay:'authorize'}));
+  ui.action(['选择城市','切换城市'],()=>navigate({page:'search',source:'near'}));
+}
+
+async function wishSheet(route,epoch,region){
+  const response=await read('/wishes?id='+encodeURIComponent(route.wish),{privateData:false});
+  const wish=response.data[0];
+  if(!wish){navigate({page:'world',region:route.region||'global'},{replace:true});return;}
+  const replies=await read('/public-replies?wish='+wish.id+'&limit=20',{privateData:false});
+  const count=replies.meta.total_count||0;
+  const ui=await draw(count===0?'850:982':count===1?'850:1052':'850:1124',{epoch});if(!ui)return;
+  runtime.selectedWish=wish;
+  ui.label('意大利 · 南蒂罗尔一带',regionPath(wish.region_code));
+  ui.label('想再看看那座湖，如今是什么颜色。',wish.text);
+  for(const n of ui.model.nodes){
+    if(n.type!=='TEXT')continue;
+    if(/^寄出于 /.test(n.text))ui.view.text(n.id,'寄出于 '+(dateText(wish.first_published_at)||'日期未知')+' · '+(wish.reply_limit?'最多 '+wish.reply_limit+' 封':'不限数量')+' · '+(wish.receive_days?wish.receive_days+' 天':'永久开放'));
+    if(/^\d+\s*封(回应|回柬)$/.test(n.text))ui.view.text(n.id,count+' 封回应');
+  }
+  ui.action('×',()=>navigate({page:'world',region:route.region||'global'},{replace:true}));
+  ui.action(['回应他的愿望','回应愿望'],()=>navigate({page:'reply',wish:wish.id,region:wish.region_code}));
+  ui.layer(/^Row \/ Wish Reply Count$/,()=>{if(replies.data[0])navigate({page:'public-letter',wish:wish.id,publication:replies.data[0].id,region:route.region});},'查看公开回柬');
+  for(const n of imageNodes(ui))if(replies.data[0]?.photo_url)await photo(ui,n,replies.data[0].photo_url,{privateData:false,epoch});
+  ui.action('查看愿望详情',()=>navigate({page:'public-letter',wish:wish.id,publication:replies.data[0]?.id,source:'world',region:route.region}));
+  ui.action('寄出愿望之柬',()=>navigate({page:'compose',region:route.region}));
+  ui.action('搜索国家、城市或地区',()=>navigate({page:'search',region:route.region,source:'world'}));
+  const children=[...runtime.regions.values()].filter(r=>r.parent_code===(route.region||'global')&&r.wish_count>0);
+  globe(ui,{region:route.region||'global',rows:children.map(r=>({...r,count:r.wish_count})),onChoose:code=>navigate({page:'world',region:code})});
+}
+function dateText(value){if(!value)return '';const d=new Date(value);return Number.isFinite(d.getTime())?[d.getFullYear(),d.getMonth()+1,d.getDate()].map((v,i)=>i?String(v).padStart(2,'0'):v).join('.') : '';}

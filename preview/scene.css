@@ -1,0 +1,31 @@
+@font-face{font-family:Inter;src:url('/h5-preview/fonts/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:"Noto Sans SC";src:url('/h5-preview/fonts/sans.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:"Noto Serif SC";src:url('/h5-preview/fonts/serif.woff2') format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;min-width:280px;background:#0d0d0d;color:#f3f2f0}
+body{font-family:Inter,"Noto Sans SC",sans-serif}
+#app{position:relative;max-width:540px;margin:auto;min-height:100dvh;isolation:isolate}
+.scene{position:relative;width:100%;min-height:100dvh;overflow-x:clip}
+.design-layer{position:absolute;box-sizing:border-box;margin:0;transform-origin:top left}
+.design-text{white-space:pre-wrap;overflow-wrap:anywhere;text-rendering:geometricPrecision}
+.design-vector{display:block;overflow:visible}
+.design-image{display:block;width:100%;height:100%;object-fit:cover}
+button.design-layer{font:inherit;cursor:pointer;padding:0;border:0;color:inherit;text-align:inherit}
+button.design-layer:disabled{cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #ef9b5b;outline-offset:3px}
+.design-input{font:inherit;color:inherit;line-height:inherit;letter-spacing:inherit;border:0;outline:none;background:transparent;padding:0;resize:none;display:block;width:100%;height:100%;white-space:pre-wrap}
+.design-scroll{overflow:auto;overscroll-behavior:contain}
+.scene-overlay{position:fixed;inset:0;max-width:540px;margin:auto}
+@supports(padding:env(safe-area-inset-bottom)){.scene{padding-bottom:env(safe-area-inset-bottom)}}
+.globe-native{position:absolute;inset:0;width:100%;height:100%}
+.globe-native canvas{display:block;width:100%;height:100%;touch-action:none}
+.globe-native .markers{position:absolute;inset:0;pointer-events:none}
+.globe-native button{position:absolute;translate:-50% -50%;pointer-events:auto;border:0;background:none;color:#f3f2f0;min-width:44px;min-height:44px;width:88px;max-width:88px;font:12px Inter,"Noto Sans SC",sans-serif;cursor:pointer}
+.globe-native button span{background:#151515bb;padding:3px}
+.globe-native button span:empty{display:none}
+.record-strip{overflow-x:auto!important;overflow-y:clip!important;scroll-snap-type:x mandatory}
+.record-strip > .record-card{scroll-snap-align:start}
+.photo-loading{visibility:hidden}
+
+.native-border::after{content:"";position:absolute;inset:var(--native-inset,0);border-style:solid;border-color:var(--native-stroke);border-width:var(--native-edges);border-radius:inherit;pointer-events:none}
+.privacy-overlay{position:fixed;inset:0;z-index:80;max-width:540px;margin:auto}.privacy-backdrop{position:absolute;inset:0;background:#0008}.privacy-sheet{position:absolute;left:0;right:0;bottom:0}.privacy-dialog{position:absolute;left:50%;top:50%;width:340px;max-width:calc(100% - 50px);transform:translate(-50%,-50%)}

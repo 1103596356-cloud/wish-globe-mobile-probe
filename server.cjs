@@ -24,6 +24,25 @@ const h5Files={
 };
 for(const [name,type] of Object.entries(h5Files))files.set('/h5/'+name,['h5/'+name,type]);
 files.set('/h5/',['h5/index.html',h5Files['index.html']]);
+
+// The frozen UI candidate has an independent entry point. Register only public frontend files.
+const previewTypes=new Map([
+ ['.html','text/html; charset=utf-8'],['.mjs','application/javascript; charset=utf-8'],
+ ['.css','text/css; charset=utf-8'],['.json','application/json; charset=utf-8'],
+ ['.svg','image/svg+xml'],['.png','image/png'],['.jpeg','image/jpeg'],['.woff2','font/woff2']
+]);
+function registerPreview(directory){
+ for(const entry of fs.readdirSync(path.join(__dirname,directory),{withFileTypes:true})){
+  const relative=directory+'/'+entry.name;
+  if(entry.isDirectory())registerPreview(relative);
+  else if(entry.isFile()&&previewTypes.has(path.extname(relative))){
+   if(entry.name==='fixture.html'&&!process.env.FROZEN_VISUAL_FIXTURES)continue;
+   files.set('/h5-preview/'+relative.slice('preview/'.length),[relative,previewTypes.get(path.extname(relative))]);
+  }
+ }
+}
+registerPreview('preview');
+files.set('/h5-preview/',['preview/index.html','text/html; charset=utf-8']);
 const server=http.createServer(async(req,res)=>{
   res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');
   res.status=code=>{res.statusCode=code;return res;};
