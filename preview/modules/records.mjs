@@ -37,9 +37,9 @@ export function cardStrip(ui,{match,records,bind,gap=10,vertical=false}){
     };
     container.append(card);bind(handle,record,index);cards.push(handle);
   }
-  const full=Math.max(frozenWidth,x+records.length*(width+gap));
+  const full=Math.max(frozenWidth,x+records.length*(width+gap)-gap+x);
   // The existing strip is a viewport over native-positioned cards, not a replacement list.
-  container.style.width=Math.min(frozenWidth,ui.view.scene.clientWidth)+'px';
+  // Retain the width already resolved from the frozen responsive hierarchy.
   const spacer=document.createElement('div');spacer.setAttribute('aria-hidden','true');spacer.dataset.stripSpacer='true';
   Object.assign(spacer.style,{position:'absolute',left:(vertical?0:full)+'px',top:(vertical?prototype.bounds[1]+records.length*(height+gap):0)+'px',width:'1px',height:'1px'});container.append(spacer);
   return {container,cards};
