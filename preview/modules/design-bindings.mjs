@@ -29,7 +29,7 @@ export function bindings(view,model){
     },
     layer(pattern,handler,label){
       const found=nodes.find(n=>pattern.test(n.name));
-      if(found)view.on(found.id,handler,label);
+      if(found)view.on(found.id,event=>{event.stopPropagation();handler(event);},label);
       return found?.id;
     },
     field(original,options){

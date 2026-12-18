@@ -37,7 +37,10 @@ runtime.navigation=createNavigation({onChange:render,canLeave:target=>{
 supabase.auth.onAuthStateChange((event,session)=>{
  if(!initialized)return;
  if(event==='SIGNED_OUT'||runtime.user&&session?.user?.id!==runtime.user.id){
-  runtime.forms.clear();runtime.camera.clear();runtime.mailPositions?.clear();runtime.displayDraft=null;runtime.summary=null;runtime.dirty=false;runtime.noticeDismissed=false;runtime.user=null;runtime.epoch++;runtime.view?.destroy();runtime.view=null;clearPrivateNavigation();render();
+  runtime.forms.clear();for(const name of Object.keys(sessionStorage))if(name.startsWith('mowink-frozen-form:'))sessionStorage.removeItem(name);sessionStorage.removeItem('mowink-frozen-auth');sessionStorage.removeItem('mowink-frozen-intent');for(const url of runtime.blobs)URL.revokeObjectURL(url);runtime.blobs.clear();runtime.activeForm=null;runtime.selectedWish=null;runtime.selectedReply=null;runtime.submission=null;runtime.auth=null;runtime.camera.clear();runtime.mailPositions?.clear();runtime.displayDraft=null;runtime.summary=null;runtime.dirty=false;runtime.noticeDismissed=false;runtime.user=null;runtime.epoch++;runtime.view?.destroy();runtime.view=null;clearPrivateNavigation();render();
  }
 });
 await render();initialized=true;
+
+let checking=false;async function checkUnread(){if(checking||!runtime.user||document.visibilityState!=='visible')return;checking=true;try{const {summary}=await import('./modules/runtime.mjs');await summary();}catch{}finally{checking=false;}}
+setInterval(checkUnread,30000);document.addEventListener('visibilitychange',checkUnread);

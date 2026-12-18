@@ -21,8 +21,7 @@ export async function model(id){
 }
 export async function catalog(){
   if(runtime.regions.size)return runtime.regions;
-  const response=await read('/regions?limit=100',{privateData:false});
-  for(const item of response.data)runtime.regions.set(item.region_code,item);
+  let after=null;do{const response=await read('/regions?limit=100'+(after?'&after='+encodeURIComponent(after):''),{privateData:false});for(const item of response.data)runtime.regions.set(item.region_code,item);after=response.meta?.next_after;}while(after);
   return runtime.regions;
 }
 export const regionName=code=>runtime.regions.get(code)?.display_name||code||'';
@@ -59,6 +58,8 @@ export async function draw(id,{epoch=runtime.epoch}={}){
   runtime.ui.action(['看看我的地球','查看我的地球'],()=>navigate({page:'earth'}));
   runtime.ui.action(['我的信箱','查看我的信箱'],()=>navigate({page:'mail'}));
   runtime.ui.layer(/^Header \/ Action$/,()=>navigate({page:'mail'}),'我的信箱');
+  runtime.ui.layer(/^Icon Button \/ Mailbox$/,()=>navigate({page:'mail'}),'我的信箱');
+  if(runtime.summary)unreadIndicator(runtime.ui,runtime.summary);
   document.querySelector('#app').setAttribute('aria-busy','false');
   return runtime.ui;
 }
@@ -66,7 +67,7 @@ export async function summary(){
   if(!runtime.user)return null;
   const user=runtime.user.id;
   const response=await read('/h5/summary');
-  if(user===runtime.user?.id)runtime.summary=response.data;
+  if(user===runtime.user?.id){runtime.summary=response.data;unreadIndicator(runtime.ui,response.data);}
   return response.data;
 }
 export function globe(ui,{region='global',rows=[],onChoose=()=>{},privateMap=false}={}){
@@ -140,4 +141,17 @@ export async function feedback(message){
  const element=node?layer.elements.get(node.id):null;
  if(element){for(const n of reference.nodes)if(n.type==='TEXT'&&n.name==='message')layer.text(n.id,message);current.scene.querySelector('[data-feedback]')?.remove();element.dataset.feedback='true';element.setAttribute('role','status');element.style.zIndex='100';current.scene.append(element);}
  layer.destroy();
+}
+async function unreadIndicator(ui,state){
+ if(!ui?.view.scene.isConnected||!state)return;
+ const unread=(state.received_unread||0)+(state.thanks_unread||0)>0;
+ const global=ui.model.nodes.find(n=>n.name==='Icon Button / Mailbox')||(!ui.model.nodes.some(n=>/Earth Display|Icon \/ Drafts/.test(n.name))?ui.model.nodes.find(n=>n.name==='Header / Action'&&ui.model.nodes.some(c=>c.parent===n.id&&c.name==='我的信箱 / Original')):null);
+ if(!unread&&global){const element=ui.view.elements.get(global.id);if(element?.dataset.unreadBound){element.querySelector('[data-layer="Ellipse 1"]')?.remove();element.dataset.unreadBound='';}}
+ if(unread&&global&&!ui.view.elements.get(global.id)?.dataset.unreadBound){const element=ui.view.elements.get(global.id),source=await model('922:22');if(!element?.isConnected)return;element.replaceChildren();element.dataset.unreadBound='true';const view=renderScene(element,source,{production:true});view.scene.style.minHeight='40px';view.scene.style.height='40px';}
+ for(const [name,count] of [['Received',state.received_unread],['Replied',state.thanks_unread]]){
+  const tab=ui.model.nodes.find(n=>n.name==='Tab / Item / '+name),element=tab?ui.view.elements.get(tab.id):null;if(element){for(const dot of element.querySelectorAll('[data-unread-dot],[data-layer="Unread / Badge"]'))dot.style.display=count?'':'none';}if(!element||!count||element.querySelector('[data-unread-dot]')||[...element.querySelectorAll('[data-layer]')].some(e=>e.dataset.layer==='Unread / Badge'))continue;
+  const source=await model('922:22'),dot=source.nodes.find(n=>n.name==='Ellipse 1');if(!element.isConnected||!dot)continue;
+  const fragment={node:dot.id,name:'Unread / Badge',width:6,height:6,styles:source.styles,nodes:[{...dot,parent:null,bounds:[0,0,6,6]}]};
+  const holder=document.createElement('div');holder.dataset.unreadDot='true';Object.assign(holder.style,{position:'absolute',left:'80px',top:'9px',width:'7px',height:'7px'});element.append(holder);const view=renderScene(holder,fragment,{production:true});view.scene.style.minHeight='6px';view.scene.style.height='6px';
+ }
 }

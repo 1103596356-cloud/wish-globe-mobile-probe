@@ -1,0 +1,311 @@
+{
+  "node": "922:22",
+  "name": "State=Unread",
+  "width": 40,
+  "height": 40,
+  "styles": [
+    {
+      "cornerRadius": 14,
+      "topLeftRadius": 14,
+      "topRightRadius": 14,
+      "bottomLeftRadius": 14,
+      "bottomRightRadius": 14,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "primaryAxisSizingMode": "FIXED",
+      "paddingLeft": 6,
+      "paddingRight": 6,
+      "paddingTop": 1,
+      "paddingBottom": 1,
+      "boundVariables": {
+        "width": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:913:68"
+        },
+        "height": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:913:68"
+        },
+        "topLeftRadius": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:879:48"
+        },
+        "topRightRadius": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:879:48"
+        },
+        "bottomLeftRadius": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:879:48"
+        },
+        "bottomRightRadius": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:879:48"
+        }
+      }
+    },
+    {
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "primaryAxisAlignItems": "CENTER",
+      "counterAxisAlignItems": "CENTER",
+      "primaryAxisSizingMode": "FIXED",
+      "paddingLeft": 1,
+      "paddingRight": 1,
+      "paddingTop": 12,
+      "paddingBottom": 12
+    },
+    {
+      "cornerRadius": 14,
+      "topLeftRadius": 14,
+      "topRightRadius": 14,
+      "bottomLeftRadius": 14,
+      "bottomRightRadius": 14,
+      "fills": [
+        {
+          "type": "SOLID",
+          "opacity": 1,
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:0c1a82745bdff17e14d0d78142c756a4d97a74eb/13301:49"
+            }
+          }
+        }
+      ],
+      "strokes": [
+        {
+          "type": "SOLID",
+          "opacity": 0.035,
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+          }
+        }
+      ],
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "layoutMode": "GRID",
+      "primaryAxisSizingMode": "FIXED",
+      "paddingLeft": 6,
+      "paddingRight": 6,
+      "paddingTop": 1,
+      "paddingBottom": 1,
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:0c1a82745bdff17e14d0d78142c756a4d97a74eb/13301:49"
+          }
+        ]
+      }
+    },
+    {
+      "clipsContent": true,
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      }
+    },
+    {
+      "strokes": [
+        {
+          "type": "SOLID",
+          "opacity": 1,
+          "color": {
+            "r": 0.0941,
+            "g": 0.0941,
+            "b": 0.0941
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:5:4"
+            }
+          }
+        }
+      ],
+      "strokeWeight": 1.3062,
+      "strokeAlign": "CENTER",
+      "constraints": {
+        "horizontal": "SCALE",
+        "vertical": "SCALE"
+      },
+      "boundVariables": {
+        "strokes": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:5:4"
+          }
+        ]
+      }
+    },
+    {
+      "fills": [
+        {
+          "type": "SOLID",
+          "opacity": 1,
+          "color": {
+            "r": 0.9373,
+            "g": 0.6078,
+            "b": 0.3569
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:5:9"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "radius": 4,
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 0.5
+          },
+          "offset": {
+            "x": 0,
+            "y": 0
+          },
+          "spread": 0,
+          "showShadowBehindNode": false
+        }
+      ],
+      "constraints": {
+        "horizontal": "MIN",
+        "vertical": "MIN"
+      },
+      "boundVariables": {
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:5:9"
+          }
+        ]
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "922:22",
+      "parent": null,
+      "type": "COMPONENT",
+      "name": "State=Unread",
+      "bounds": [
+        96,
+        40,
+        40,
+        40
+      ],
+      "style": 0
+    },
+    {
+      "id": "1042:2012",
+      "parent": "922:22",
+      "type": "INSTANCE",
+      "name": "我的信箱 / Original",
+      "bounds": [
+        6.5234,
+        -0.25,
+        26.9531,
+        40.5
+      ],
+      "style": 1,
+      "component": "850:18"
+    },
+    {
+      "id": "I1042:2012;850:19",
+      "parent": "1042:2012",
+      "type": "FRAME",
+      "name": "Button - 我的信箱",
+      "bounds": [
+        -6.5234,
+        0.25,
+        40,
+        40
+      ],
+      "style": 2
+    },
+    {
+      "id": "I1042:2012;850:20",
+      "parent": "I1042:2012;850:19",
+      "type": "FRAME",
+      "name": "Icon",
+      "bounds": [
+        10.5,
+        10.5,
+        19,
+        19
+      ],
+      "style": 3
+    },
+    {
+      "id": "I1042:2012;850:21",
+      "parent": "I1042:2012;850:20",
+      "type": "VECTOR",
+      "name": "Vector",
+      "bounds": [
+        2.6917,
+        3.9583,
+        13.6167,
+        11.0833
+      ],
+      "style": 4,
+      "vectorPaths": [
+        {
+          "windingRule": "NONE",
+          "data": "M 3.166666777559024 0 L 10.450000969938534 0 C 12.198902825536816 0 13.616667747497559 1.4177649536410237 13.616667747497559 3.1666668483189175 L 13.616667747497559 7.916667120797294 C 13.616667747497559 9.665569015475189 12.198902825536816 11.083333969116211 10.450000969938534 11.083333969116211 L 3.166666777559024 11.083333969116211 C 1.4177649219607422 11.083333969116211 0 9.665569015475189 0 7.916667120797294 L 0 3.1666668483189175 C 0 1.4177649536410237 1.4177649219607422 0 3.166666777559024 0 Z"
+        }
+      ]
+    },
+    {
+      "id": "I1042:2012;850:22",
+      "parent": "I1042:2012;850:20",
+      "type": "VECTOR",
+      "name": "Vector",
+      "bounds": [
+        3.5625,
+        6.3333,
+        11.875,
+        4.75
+      ],
+      "style": 4,
+      "vectorPaths": [
+        {
+          "windingRule": "NONE",
+          "data": "M 0 0 L 5.9375 4.75 L 11.875 0"
+        }
+      ]
+    },
+    {
+      "id": "I1042:2012;850:23",
+      "parent": "1042:2012",
+      "type": "ELLIPSE",
+      "name": "Ellipse 1",
+      "bounds": [
+        23,
+        -0.75,
+        12,
+        12
+      ],
+      "style": 5
+    }
+  ]
+}

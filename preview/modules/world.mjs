@@ -11,8 +11,10 @@ export async function world(route,epoch){
   if(route.wish)return wishSheet(route,epoch,region);
   const children=[...runtime.regions.values()].filter(r=>r.parent_code===code);
   const ui=await draw(frames[region.level],{epoch});if(!ui)return;
+  ui.layer(/^Field \/ Search$/,()=>navigate({page:'search',source:'world',region:code}),'搜索国家、城市或地区');
   ui.action(['搜索国家、城市或地区'],()=>navigate({page:'search',source:'world',region:code}));
   ui.action(['寄出我的愿望','寄出愿望之柬'],()=>navigate({page:'compose',region:code}));
+  ui.layer(/^Icon Button \/ Locate Globe$/,()=>navigate({page:'near',region:code}),'附近愿望');
   ui.layer(/^Icon Button \/ Location|^Icon \/ Location/,()=>navigate({page:'near',region:code}),'附近愿望');
   ui.layer(/Button -.*定位|Icon Button.*Location/,()=>navigate({page:'near',region:code}),'附近愿望');
   for(const node of ui.model.nodes){

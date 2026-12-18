@@ -1,4 +1,4 @@
-import {runtime,draw,navigate,feedback,work,errorText,model} from './runtime.mjs';
+import {runtime,draw,navigate,back,feedback,work,errorText,model} from './runtime.mjs';
 import {supabase,currentUser} from './session.mjs';
 import {captcha} from './captcha.mjs';
 import {renderScene} from './scene.mjs';
@@ -7,6 +7,7 @@ export async function login(route,epoch){
  const auth=runtime.auth??={phone:'',code:'',sent:false,...restored};
  const ui=await draw(auth.sent?'862:3530':'862:3478',{epoch});if(!ui)return;
  ui.label('登录方式暂为视觉占位，具体认证方案尚未定稿。',auth.sent?'输入短信中的验证码，完成登录。':'手机号仅用于验证身份。');
+ ui.action('先去看看世界',back);
  const input=ui.field('输入手机号',{value:auth.phone,placeholder:'输入手机号',onInput:value=>{auth.phone=value;sessionStorage.setItem('mowink-frozen-auth',JSON.stringify({phone:auth.phone,sent:auth.sent}));}});
  if(input){input.type='tel';input.autocomplete='tel-national';input.setAttribute('aria-label','手机号');}
  if(auth.sent){

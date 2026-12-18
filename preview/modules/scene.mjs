@@ -18,6 +18,10 @@ function fills(style,text=false){
       if(text)return {color};
       layers.push('linear-gradient('+color+','+color+')');
     }
+    if(p.type==='GRADIENT_RADIAL'&&p.gradientStops){
+      const [[a,c,e],[b,d,f]]=p.gradientTransform||[[1,0,0],[0,1,0]],det=a*d-b*c;
+      if(det){const ia=d/det,ic=-c/det,ib=-b/det,id=a/det,tx=-(ia*e+ic*f),ty=-(ib*e+id*f);const cx=ia*.5+ic*.5+tx,cy=ib*.5+id*.5+ty,rx=.5*Math.hypot(ia,ic),ry=.5*Math.hypot(ib,id);layers.push('radial-gradient(ellipse '+rx*100+'% '+ry*100+'% at '+cx*100+'% '+cy*100+'%,'+p.gradientStops.map(s=>cssColor(s.color)+' '+s.position*100+'%').join(',')+')');}
+    }
     if(p.type==='GRADIENT_LINEAR'&&p.gradientStops){
       const direction=p.gradientTransform?.[0]||[0,1,0];const angle=Math.atan2(direction[0],-direction[1])*180/Math.PI;
       layers.push('linear-gradient('+angle+'deg,'+p.gradientStops.map(s=>cssColor(s.color)+' '+s.position*100+'%').join(',')+')');
@@ -101,6 +105,7 @@ function sceneElement(node,style){
 
 /** Render the frozen native hierarchy. Business modules bind real fields and actions to its node IDs. */
 export function renderScene(host,model,{production=true,assetManifest={},omitSystem=true}={}){
+  const owner=host.closest('.scene')?._designView;
   const scene=document.createElement('section');
   scene.className='scene';scene.dataset.frame=model.node;
   const root=model.nodes[0];
@@ -161,13 +166,24 @@ export function renderScene(host,model,{production=true,assetManifest={},omitSys
       if(horizontal==='MIN'&&deltaX!==0&&viewportWidth!==model.width){const right=parentModel.bounds[2]-x-width;if(x>parentModel.bounds[2]/2&&right>=0&&right<=32&&width<150)left+=deltaX;else if(deltaX<0&&x+width>parentWidth)w=Math.max(0,parentWidth-x-Math.max(0,right));}
       if(parentModel.bounds[2]===390&&width>=300&&horizontal==='MIN'&&deltaX>0)w+=deltaX;
       if(production&&vertical==='MIN'&&deltaY!==0&&parentModel.bounds[3]>=800){const bottom=parentModel.bounds[3]-y-height;if(y>parentModel.bounds[3]*.7&&bottom>=0&&bottom<=40)top+=deltaY;else if(y>80&&height>300&&height<parentModel.bounds[3]&&bottom<=150)h+=deltaY;}
+      if(deltaX!==0){const parentStyle=model.styles[parentModel.style],ownStyle=model.styles[node.style];if(ownStyle.layoutPositioning!=='ABSOLUTE'){
+        if(parentStyle.layoutMode==='HORIZONTAL'){
+          if(parentStyle.primaryAxisAlignItems==='CENTER')left=x+deltaX/2;
+          if(parentStyle.primaryAxisAlignItems==='MAX')left=x+deltaX;
+          if(parentStyle.primaryAxisAlignItems==='SPACE_BETWEEN'){const siblings=model.nodes.filter(n=>n.parent===node.parent&&model.styles[n.style].layoutPositioning!=='ABSOLUTE'),index=siblings.findIndex(n=>n.id===node.id);if(siblings.length>1)left=x+deltaX*index/(siblings.length-1);}
+        }
+        if(parentStyle.layoutMode==='VERTICAL'&&parentStyle.counterAxisAlignItems==='CENTER')left=x+deltaX/2;
+        if(parentStyle.layoutMode==='VERTICAL'&&parentStyle.counterAxisAlignItems==='MAX')left=x+deltaX;
+        if(ownStyle.layoutSizingHorizontal==='FILL')w=width+deltaX;
+      }}
+      if(node.type==='TEXT'&&(model.styles[node.style].fontSize||0)>=23&&model.styles[node.style].textAutoResize==='WIDTH_AND_HEIGHT'){const ratio=Math.min(1,viewportWidth/model.width);element.style.fontSize=model.styles[node.style].fontSize*ratio+'px';}
       Object.assign(element.style,{left:left+'px',top:top+'px',width:Math.max(0,w)+'px',height:Math.max(0,h)+'px'});
     }
   }
   const observer=new ResizeObserver(resize);observer.observe(host);resize();
-  return {
-    scene,elements,models,images,resize,
-    destroy(){observer.disconnect();scene.remove();},
+  const result={
+    scene,elements,models,images,resize,children:[],
+    destroy(){for(const child of this.children)child.destroy();this.children=[];observer.disconnect();scene.remove();},
     text(id,value){const element=elements.get(id);if(element)element.textContent=value??'';},
     on(id,handler,label){
       const element=elements.get(id);if(!element)return;
@@ -187,4 +203,5 @@ export function renderScene(host,model,{production=true,assetManifest={},omitSys
       element.replaceChildren(input);return input;
     }
   };
+  scene._designView=result;owner?.children.push(result);return result;
 }
