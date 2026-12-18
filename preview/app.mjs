@@ -30,7 +30,7 @@ runtime.navigation=createNavigation({onChange:render,canLeave:target=>{
  if(!runtime.dirty)return true;
  if(runtime.current.page==='compose'&&runtime.current.overlay!=='leave'){
   runtime.pendingLeave=()=>target?runtime.navigation.go(target,{force:true,replace:true}):runtime.navigation.back();
-  runtime.navigation.go({...runtime.current,overlay:'leave'},{force:true});return false;
+  runtime.navigation.go({...runtime.current,overlay:'leave'},{force:true,replace:true});return false;
  }
  return true;
 }});
