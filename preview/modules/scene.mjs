@@ -164,8 +164,9 @@ export function renderScene(host,model,{production=true,assetManifest={},omitSys
       if(width===parentModel.bounds[2]&&x===0)w=parentWidth;
       if(height===parentModel.bounds[3]&&y===0)h=parentHeight;
       if(horizontal==='MIN'&&deltaX!==0&&viewportWidth!==model.width){const right=parentModel.bounds[2]-x-width;if(x>parentModel.bounds[2]/2&&right>=0&&right<=32&&width<150)left+=deltaX;else if(deltaX<0&&x+width>parentWidth)w=Math.max(0,parentWidth-x-Math.max(0,right));}
-      if(parentModel.bounds[2]===390&&width>=300&&horizontal==='MIN'&&deltaX>0)w+=deltaX;
-      if(production&&vertical==='MIN'&&deltaY!==0&&parentModel.bounds[3]>=800){const bottom=parentModel.bounds[3]-y-height;if(y>parentModel.bounds[3]*.7&&bottom>=0&&bottom<=40)top+=deltaY;else if(y>80&&height>300&&height<parentModel.bounds[3]&&bottom<=150)h+=deltaY;}
+      if(parentModel.bounds[2]===390&&width>=300&&width<390&&horizontal==='MIN'&&deltaX>0)w=width+deltaX;
+      if(production&&vertical==='MIN'&&deltaY!==0&&parentModel.bounds[3]>=800){const bottom=parentModel.bounds[3]-y-height;if((bottom>=0&&bottom<=1&&y>0)||(y>parentModel.bounds[3]*.7&&bottom>=0&&bottom<=40))top+=deltaY;else if(y>80&&height>300&&height<parentModel.bounds[3]&&bottom<=150)h+=deltaY;}
+      if(production&&deltaY!==0&&/^Dialog \/ /.test(node.name)&&height<800&&y>0){top=Math.max(20,Math.min(viewportHeight-Math.min(height,viewportHeight-40)-20,y+deltaY/2));h=Math.min(height,viewportHeight-40);element.style.overflowY='auto';}
       if(deltaX!==0){const parentStyle=model.styles[parentModel.style],ownStyle=model.styles[node.style];if(ownStyle.layoutPositioning!=='ABSOLUTE'){
         if(parentStyle.layoutMode==='HORIZONTAL'){
           if(parentStyle.primaryAxisAlignItems==='CENTER')left=x+deltaX/2;

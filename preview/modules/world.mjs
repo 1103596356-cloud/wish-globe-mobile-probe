@@ -50,13 +50,14 @@ async function notifyWorld(route,epoch,total){
 export async function search(route,epoch){
   await catalog();
   const ui=await draw(route.source==='near'?'850:843':'850:372',{epoch});if(!ui)return;
-  const phrase=runtime.searchQuery||'';
+  runtime.searchTerms??=new Map();const searchContext=route.source||'world';
+  const phrase=runtime.searchTerms.get(searchContext)||'';
   const input=ui.field('京',{value:phrase,placeholder:'搜索国家、城市或地区',onInput:value=>{
-    runtime.searchQuery=value;clearTimeout(runtime.searchTimer);
+    runtime.searchQuery=value;runtime.searchTerms.set(searchContext,value);clearTimeout(runtime.searchTimer);
     runtime.searchTimer=setTimeout(()=>refresh(value),250);
   }});
   if(input){input.type='search';input.setAttribute('aria-label','搜索地点');}
-  ui.layer(/^Icon Button \/ Clear Search$/,()=>{runtime.searchQuery='';if(input)input.value='';refresh('');},'清空搜索');
+  ui.layer(/^Icon Button \/ Clear Search$/,()=>{runtime.searchQuery='';runtime.searchTerms.set(searchContext,'');if(input)input.value='';refresh('');},'清空搜索');
   ui.layer(/Header \/ Action/,()=>navigate({page:'compose',region:route.region}),'寄出愿望');
   async function refresh(query){
     const request=runtime.searchVersion=(runtime.searchVersion||0)+1;
@@ -80,7 +81,7 @@ export async function search(route,epoch){
       const parent=prototype?ui.view.elements.get(prototype.parent):null;
       if(parent){
         parent.querySelector('[data-strip-spacer]')?.remove();
-        parent.classList.remove('record-strip');parent.style.overflow='auto';
+        parent.classList.remove('record-strip');parent.style.overflow='auto';runtime.searchPositions??=new Map();const key=searchContext+' '+query;parent.scrollTop=runtime.searchPositions.get(key)||0;parent.onscroll=()=>runtime.searchPositions.set(key,parent.scrollTop);
         [...parent.querySelectorAll(':scope > .record-card')].forEach((card,index)=>{card.style.left='0';card.style.top=1+index*82+'px';});
       }
       if(!items.length)ui.label('相关地点','没有找到这个地点');
@@ -98,7 +99,7 @@ export async function near(route,epoch){
   ui.action(['切换城市','切换'],()=>navigate({page:'search',source:'near',city:route.city}));
   ui.layer(/^Header \/ Action$/,()=>navigate({page:'compose',region:route.city}),'寄出愿望');
   ui.action('向这里寄出愿望',()=>navigate({page:'compose',region:route.city}));
-  cardStrip(ui,{match:/^Row \/ Nearby Wish$/,records:response.data,vertical:true,gap:0,bind:(card,wish)=>{card.text(n=>n.name==='location',regionPath(wish.region_code));card.text(n=>n.name==='wish',wish.text);card.text(n=>n.name==='status',wish.reply_count?'已有'+wish.reply_count+'封回应':'等待回应');card.on(()=>false,()=>navigate({page:'world',region:wish.region_code,wish:wish.id,source:'near',city:route.city}));}});
+  const strip=cardStrip(ui,{match:/^Row \/ Nearby Wish$/,records:response.data,vertical:true,gap:0,bind:(card,wish)=>{card.text(n=>n.name==='location',regionPath(wish.region_code));card.text(n=>n.name==='wish',wish.text);card.text(n=>n.name==='status',wish.reply_count?'已有'+wish.reply_count+'封回应':'等待回应');card.on(()=>false,()=>navigate({page:'world',region:wish.region_code,wish:wish.id,source:'near',city:route.city}));}});if(strip){runtime.nearPositions??=new Map();strip.container.scrollTop=runtime.nearPositions.get(route.city)||0;strip.container.onscroll=()=>runtime.nearPositions.set(route.city,strip.container.scrollTop);}
   return;
  }
  if(route.overlay==='authorize'){

@@ -3,11 +3,12 @@ import {cardStrip} from './records.mjs';
 
 export async function earth(route,epoch){
   if(route.publication)return other(route,epoch);
+  if(!route.overlay&&!route.city)await draw('1091:908',{epoch});
   let state;
   try{state=(await read('/h5/earth')).data;}
   catch(error){
     const ui=await draw('1091:955',{epoch});if(!ui)return;
-    ui.action(['重新加载','重试'],()=>navigate(route,{replace:true}));return;
+    ui.action(['重新加载','重试','重新加载 ↗','重试 ↗'],()=>navigate(route,{replace:true}));return;
   }
   if(epoch!==runtime.epoch)return;
   let frame=state.counts.replies?'1091:641':'1091:581';
@@ -85,7 +86,7 @@ async function other(route,epoch){
   try{data=(await read('/h5/public-earth/'+route.publication,{privateData:false})).data;}
   catch(error){
     const ui=await draw(error.status===404?'1091:1549':'1091:1641',{epoch});if(!ui)return;
-    ui.action(['重试','重新加载'],()=>navigate(route,{replace:true}));return;
+    ui.action(['重试','重新加载','重新加载 ↗','重试 ↗'],()=>navigate(route,{replace:true}));return;
   }
   const ui=await draw('1091:1500',{epoch});if(!ui)return;
   applyStatistics(ui,data.counts);
