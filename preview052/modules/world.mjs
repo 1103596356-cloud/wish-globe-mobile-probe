@@ -74,7 +74,12 @@ export async function search(route,epoch){
   async function refresh(query){
     const request=runtime.searchVersion=(runtime.searchVersion||0)+1;if(runtime.pendingEpoch!==epoch)clearRouteStatus();
     const prototype=ui.model.nodes.find(n=>n.name==='Row / Location Search Result');const results=prototype?ui.view.elements.get(prototype.parent):null;
-    if(results){results.inert=true;results.setAttribute('aria-busy','true');}ui.label('相关地点','正在搜索…');
+    if(results){results.onscroll=null;results.inert=true;results.setAttribute('aria-busy','true');}
+    // Retain the native row as a reusable template, then remove its example
+    // records immediately. A loading or failed query must never show stale
+    // results or the frozen design's sample locations as live data.
+    cardStrip(ui,{match:/Row \/ Location Search Result/,records:[],bind:()=>{},gap:0,vertical:true});
+    ui.label('3 处','0 处');ui.label('相关地点','正在搜索…');
     try{
       const data=await read('/regions?q='+encodeURIComponent(query)+'&limit=50',{privateData:false});
       if(epoch!==runtime.epoch||runtime.searchVersion!==request)return;
