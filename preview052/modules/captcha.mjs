@@ -2,15 +2,18 @@ import {runtime,model,feedback} from './runtime.mjs';
 import {renderScene} from './scene.mjs';
 import {bindings} from './design-bindings.mjs';
 import {bindControl} from './interaction.mjs';
-let scriptPromise;
+let scriptPromise,loadAttempt=0;
 function loadTurnstile(){
  if(window.turnstile)return Promise.resolve(window.turnstile);
  if(!scriptPromise){
   const pending=new Promise((resolve,reject)=>{
-   const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;
-   function finish(error){clearTimeout(timer);script.onload=script.onerror=null;if(error){script.remove();reject(error);}else resolve(window.turnstile);}
+   const script=document.createElement('script'),callback='mowinkTurnstileReady'+(++loadAttempt);
+   script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload='+callback;script.async=true;
+   let settled=false;
+   function finish(error){if(settled)return;settled=true;clearTimeout(timer);script.onload=script.onerror=null;delete window[callback];if(error){script.remove();reject(error);}else resolve(window.turnstile);}
    const timer=setTimeout(()=>finish(Error('CAPTCHA_TIMEOUT')),15000);
-   script.onload=()=>finish(window.turnstile?null:Error('CAPTCHA_UNAVAILABLE'));
+   window[callback]=()=>finish(window.turnstile?null:Error('CAPTCHA_UNAVAILABLE'));
+   script.onload=()=>{if(window.turnstile)finish(null);};
    script.onerror=()=>finish(Error('CAPTCHA_UNAVAILABLE'));document.head.append(script);
   });
   scriptPromise=pending;pending.catch(()=>{if(scriptPromise===pending)scriptPromise=null;});
