@@ -5,7 +5,16 @@ import {bindControl} from './interaction.mjs';
 let scriptPromise;
 function loadTurnstile(){
  if(window.turnstile)return Promise.resolve(window.turnstile);
- if(!scriptPromise)scriptPromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;script.onload=()=>window.turnstile?resolve(window.turnstile):reject(Error('CAPTCHA_UNAVAILABLE'));script.onerror=()=>{scriptPromise=null;reject(Error('CAPTCHA_UNAVAILABLE'));};document.head.append(script);});
+ if(!scriptPromise){
+  const pending=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;
+   function finish(error){clearTimeout(timer);script.onload=script.onerror=null;if(error){script.remove();reject(error);}else resolve(window.turnstile);}
+   const timer=setTimeout(()=>finish(Error('CAPTCHA_TIMEOUT')),15000);
+   script.onload=()=>finish(window.turnstile?null:Error('CAPTCHA_UNAVAILABLE'));
+   script.onerror=()=>finish(Error('CAPTCHA_UNAVAILABLE'));document.head.append(script);
+  });
+  scriptPromise=pending;pending.catch(()=>{if(scriptPromise===pending)scriptPromise=null;});
+ }
  return scriptPromise;
 }
 export async function captcha(ui,{onConfirm,onClose}){
@@ -24,9 +33,10 @@ export async function captcha(ui,{onConfirm,onClose}){
  const target=document.createElement('div');target.className='flow-captcha-widget';button.before(target);
  const size=holder.getBoundingClientRect().width-32>=300?'flexible':'compact';
  target.classList.toggle('flow-captcha-compact',size==='compact');
+ target.setAttribute('aria-live','polite');target.textContent='正在加载人机验证…';
  let token='',widget=null,closed=false;
  function close(){if(closed)return;closed=true;token='';if(widget!==null)window.turnstile?.remove(widget);shell.remove();view.destroy();for(const {element,inert} of background)element.inert=inert;onClose?.();}
  bindControl(backdrop,close,{label:'关闭人机验证'});native.action('不保存，直接离开',close);
  native.action('保存草稿',()=>{if(!token||closed||runtime.busy)return;button.setAttribute('aria-disabled','true');onConfirm(token,close);token='';});
- try{const turnstile=await loadTurnstile();if(!shell.isConnected)return;widget=turnstile.render(target,{sitekey:window.MVP_BACKEND_TEST.captchaSiteKey,size,theme:'dark',callback:value=>{token=value;button.setAttribute('aria-disabled','false');},'expired-callback':()=>{token='';button.setAttribute('aria-disabled','true');},'error-callback':()=>{token='';button.setAttribute('aria-disabled','true');feedback('人机验证暂不可用，请稍后重试');}});}catch{feedback('人机验证服务不可达，短信尚未发送');}
+ try{const turnstile=await loadTurnstile();if(!shell.isConnected)return;target.replaceChildren();widget=turnstile.render(target,{sitekey:window.MVP_BACKEND_TEST.captchaSiteKey,size,theme:'dark',callback:value=>{token=value;button.setAttribute('aria-disabled','false');},'expired-callback':()=>{token='';button.setAttribute('aria-disabled','true');},'error-callback':()=>{token='';button.setAttribute('aria-disabled','true');feedback('人机验证暂不可用，请稍后重试');}});}catch{if(!shell.isConnected)return;target.textContent='人机验证暂不可用，请取消后重试。';feedback('人机验证服务不可达，短信尚未发送');}
 }
