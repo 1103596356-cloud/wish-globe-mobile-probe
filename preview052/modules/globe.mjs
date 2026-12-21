@@ -53,10 +53,11 @@ export function mountGlobe(root,rows,{region='global',pose=null,imageTransform=n
       ctx.fillStyle='rgba(223,222,217,'+Math.max(.04,(g[2]?.60:.35)*(g[3]||.6)*(d*.62+.18)*1.5*Math.min(1,d*3))+')';
       ctx.beginPath();ctx.arc(x,y,(g[2]?1.7:1.42)*(.72+.28*d),0,Math.PI*2);ctx.fill();
     }
-    markers.replaceChildren();
+    const previousScroll=markers.scrollTop;
+    markers.replaceChildren();markers.classList.remove('marker-overflow');
     // Keep geographic positions as anchors. Pack measured label rectangles (and their
     // full click targets), not the distance between points. Every row remains selectable.
-    const placed=[];
+    const placed=[];let packingFailed=false;
     const candidates=rows.map(row=>{
       const coordinates=centers[(row.center_code||row.region_code).split('/').at(-1)];
       return coordinates?{row,point:project(coordinates)}:null;
@@ -80,13 +81,16 @@ export function mountGlobe(root,rows,{region='global',pose=null,imageTransform=n
         const x=clamp(anchorX-width/2+dx,8,w-width-8),y=clamp(anchorY-height/2+dy,205,Math.max(205,h-height-162));
         if(!occupied(x,y,width,height)){chosen={x,y,width,height};break;}
       }
-      if(!chosen){btn.remove();continue;}
-      placed.push(chosen);btn.style.left=chosen.x+'px';btn.style.top=chosen.y+'px';
+      if(!chosen){packingFailed=true;}else{placed.push(chosen);btn.style.left=chosen.x+'px';btn.style.top=chosen.y+'px';}
       const halo=ctx.createRadialGradient(anchorX,anchorY,0,anchorX,anchorY,region==='global'?42:31);
       halo.addColorStop(0,'rgba(239,155,91,.9)');halo.addColorStop(.35,'rgba(239,155,91,.35)');halo.addColorStop(1,'rgba(239,155,91,0)');
       ctx.fillStyle=halo;ctx.beginPath();ctx.arc(anchorX,anchorY,region==='global'?42:31,0,Math.PI*2);ctx.fill();
       btn.addEventListener('click',()=>onChoose(row.target||row.region_code));
     }
+    // Co-located markers can exceed the available map area on small screens. Reflow
+    // every visible marker into its existing map area, with vertical scrolling if needed.
+    // This preserves the native light and label and every actual wish entry.
+    if(packingFailed){markers.classList.add('marker-overflow');markers.scrollTop=previousScroll;}
   }
   function save(){onPose([lon,lat,zoom]);}
   canvas.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,[e.clientX,e.clientY]);down=[e.clientX,e.clientY];if(pointers.size===2){const pair=[...pointers.values()];pinch=Math.hypot(pair[0][0]-pair[1][0],pair[0][1]-pair[1][1]);}canvas.setPointerCapture(e.pointerId);});

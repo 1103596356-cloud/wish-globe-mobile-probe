@@ -11,6 +11,20 @@ const records=[];
 async function settled(p){await p.waitForFunction(()=>document.querySelector('.scene')&&document.querySelector('#app')?.getAttribute('aria-busy')==='false',null,{timeout:90000});await p.evaluate(()=>document.fonts.ready);}
 async function open(p,params){await p.goto(root+'#'+new URLSearchParams(params));await settled(p);}
 async function login(page,account){
+ if(process.env.REVIEW_USE_SAVED_SESSIONS==='1'){
+  const cache=path.join(privateDir,account+'.052.browser.json');
+  const saved=JSON.parse(await fs.readFile(cache,'utf8').catch(()=>fs.readFile(path.join(privateDir,account+'.browser.json'),'utf8')));
+  const source=saved.origins.flatMap(item=>item.localStorage).find(item=>item.name==='mowink-h5-auth');
+  if(!source)throw new Error('Saved authorized session missing');
+  await page.goto(root+'test-access.html');
+  await page.evaluate(value=>localStorage.setItem('mowink-h5-052-auth',value),source.value);
+  await page.goto(root);await settled(page);
+  const accountCheck=await api(page,'GET','/h5/earth');assert.equal(accountCheck.status,200,'Stored real session is no longer usable');
+  // Preserve rotated refresh token locally and privately for the next independent review.
+  const replacement=await page.evaluate(()=>localStorage.getItem('mowink-h5-052-auth'));
+  source.value=replacement;await fs.writeFile(cache,JSON.stringify(saved),{mode:0o600});
+  return;
+ }
  const key=(await fs.readFile(path.join(privateDir,'issuer.key'),'utf8')).trim();
  const res=await fetch('https://fpxihvyjajswouvztwwa.supabase.co/functions/v1/mowink-h5-test-issuer?account='+account,{method:'POST',headers:{'x-mowink-test-key':key}});assert.equal(res.status,200);
  await page.goto(root+'test-access.html');await page.locator('input').fill((await res.json()).token_hash);await page.locator('form button').click();await page.waitForURL(u=>u.pathname==='/h5-preview-052/',{timeout:90000});await settled(page);
@@ -40,6 +54,20 @@ async function capture(page,name,selectors){
  await open(G,{page:'world'});await capture(G,'home-390',['.flow-world-header','.flow-search-field','.flow-world-footer','.flow-primary','.markers button']);
  await G.getByRole('button',{name:'搜索国家、城市或地区',exact:true}).first().click();await G.getByLabel('搜索地点').fill('京');await G.locator('.record-card').first().waitFor();await G.waitForTimeout(600);await capture(G,'search-390',['.flow-search-expanded','.flow-location-row','.flow-location-name','.flow-location-count','.flow-search-list-scroll']);
  await open(G,{page:'login'});await capture(G,'auth-390',['.flow-auth-main','.flow-phone','.flow-phone-input','.flow-primary','.flow-auth-footer']);
+ if(process.env.REVIEW_PUBLIC_ONLY==='1'){
+  const ids=JSON.parse(await fs.readFile(out+'/review-wishes.json','utf8'));const long=ids.find(x=>x.label==='long').id,short=ids.find(x=>x.label==='short').id;
+  for(const [width,height] of [[390,844],[320,640],[375,640],[430,900]]){
+   await G.setViewportSize({width,height});
+   await open(G,{page:'world',wish:short,region:'cn/shandong/qingdao/shinan'});await capture(G,`public-wish-short-${width}x${height}`,['.flow-wish-sheet','.flow-wish-scroll','.flow-wish-heading','.flow-wish-metadata','.flow-wish-count','.flow-wish-action','.flow-wish-action .flow-primary']);
+   await open(G,{page:'world',wish:long,region:'cn/shandong/qingdao/shinan'});await capture(G,`public-wish-long-${width}x${height}`,['.flow-wish-sheet','.flow-wish-scroll','.flow-wish-heading','.flow-wish-metadata','.flow-wish-count','.flow-wish-action','.flow-wish-action .flow-primary']);
+   await G.locator('.flow-wish-scroll').evaluate(e=>e.scrollTop=e.scrollHeight);await capture(G,`public-wish-long-scrolled-${width}x${height}`,['.flow-wish-sheet','.flow-wish-scroll','.flow-wish-metadata','.flow-wish-count','.flow-wish-action','.flow-wish-action .flow-primary']);
+   await open(G,{page:'world',region:'cn/shandong/qingdao/shinan'});await capture(G,`public-district-${width}x${height}`,['.markers button','.flow-world-header','.flow-world-footer']);
+   await open(G,{page:'search'});await G.getByLabel('搜索地点').fill('京');await G.locator('.record-card').first().waitFor();await G.waitForTimeout(500);await capture(G,`public-search-${width}x${height}`,['.flow-search-list-scroll','.flow-location-row','.flow-location-name','.flow-location-count']);
+   await G.getByLabel('搜索地点').fill('TASK052_EMPTY_SEARCH_RESULT');await G.waitForFunction(()=>document.querySelectorAll('.record-card').length===0);await capture(G,`public-search-empty-${width}x${height}`,['.flow-search-list-scroll','.flow-search-list']);
+   await open(G,{page:'login'});await G.getByLabel('手机号').focus();await capture(G,`public-auth-${width}x${height}`,['.flow-phone','.flow-phone-input','.flow-primary','.flow-auth-footer']);
+  }
+  return;
+ }
  await Promise.all([login(A,'A'),login(B,'B')]);
  let ids;try{ids=JSON.parse(await fs.readFile(out+'/review-wishes.json','utf8'));}catch{}
  if(!ids){ids=[];for(const [label,text] of [['long','TASK052 验收长正文。'+('想再看看小时候常经过的街道、旧书店和候车站，尤其想知道今天的树荫与那时有什么不同。'.repeat(11))],['short','TASK052 验收愿望：想看看此刻的街道。'],['second','TASK052 验收光点：想看看远方的老街。']]){const response=await api(A,'POST','/wishes',{text:text.slice(0,490),region_code:'cn/shandong/qingdao/shinan',status:'published',request_id:crypto.randomUUID()});assert.ok([200,201].includes(response.status),JSON.stringify({status:response.status,error:response.error?.code}));ids.push({label,id:response.data.id});await fs.writeFile(out+'/review-wishes.json',JSON.stringify(ids,null,2));}}
@@ -62,5 +90,5 @@ async function capture(page,name,selectors){
   await open(A,{page:'earth',overlay:'display'});await capture(A,`earth-settings-${width}x${height}`,['.flow-earth-sheet','.flow-earth-body','.flow-earth-option','.flow-earth-sheet .flow-primary']);
  }
  }catch(error){console.log('FAIL',error.message);process.exitCode=1;for(const [name,p]of [['A',A],['B',B],['G',G]])await p.screenshot({path:out+'/actual/fail-'+name+'.png'}).catch(()=>{});}
- finally{await fs.writeFile(out+'/metrics/run.json',JSON.stringify({origin,records},null,2));await browser.close();}
+ finally{await fs.writeFile(out+'/metrics/'+(process.env.REVIEW_PUBLIC_ONLY==='1'?'run-public.json':'run.json'),JSON.stringify({origin,records},null,2));await browser.close();}
 })();

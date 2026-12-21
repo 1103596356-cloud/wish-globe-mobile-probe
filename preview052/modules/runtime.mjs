@@ -138,7 +138,7 @@ export async function feedback(message){
  const host=document.createElement('div');const layer=renderScene(host,reference,{production:false});
  const node=reference.nodes.find(n=>n.name==='Banner / Inline Feedback');
  const element=node?layer.elements.get(node.id):null;
- if(element){for(const n of reference.nodes)if(n.type==='TEXT'&&n.name==='message')layer.text(n.id,message);current.scene.querySelector('[data-feedback]')?.remove();element.dataset.feedback='true';element.setAttribute('role','status');element.style.zIndex='100';current.scene.append(element);}
+ if(element){for(const n of reference.nodes)if(n.type==='TEXT'&&n.name==='message')layer.text(n.id,message);current.scene.querySelector('[data-feedback]')?.remove();element.dataset.feedback='true';element.classList.add('flow-feedback');element.setAttribute('role','status');element.style.zIndex='100';current.scene.append(element);}
  layer.destroy();
 }
 async function unreadIndicator(ui,state){
