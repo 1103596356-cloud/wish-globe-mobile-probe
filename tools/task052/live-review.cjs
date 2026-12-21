@@ -51,9 +51,11 @@ async function capture(page,name,selectors){
  const browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
  const [G,A,B]=await Promise.all([0,1,2].map(async()=>{const c=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const p=await c.newPage();p.setDefaultTimeout(45000);p.on('pageerror',e=>console.log('PAGE_ERROR',e.message));return p;}));
  try{
+ if(process.env.REVIEW_A_ONLY!=='1'){
  await open(G,{page:'world'});await capture(G,'home-390',['.flow-world-header','.flow-search-field','.flow-world-footer','.flow-primary','.markers button']);
  await G.getByRole('button',{name:'搜索国家、城市或地区',exact:true}).first().click();await G.getByLabel('搜索地点').fill('京');await G.locator('.record-card').first().waitFor();await G.waitForTimeout(600);await capture(G,'search-390',['.flow-search-expanded','.flow-location-row','.flow-location-name','.flow-location-count','.flow-search-list-scroll']);
  await open(G,{page:'login'});await capture(G,'auth-390',['.flow-auth-main','.flow-phone','.flow-phone-input','.flow-primary','.flow-auth-footer']);
+ }
  if(process.env.REVIEW_PUBLIC_ONLY==='1'){
   const ids=JSON.parse(await fs.readFile(out+'/review-wishes.json','utf8'));const long=ids.find(x=>x.label==='long').id,short=ids.find(x=>x.label==='short').id;
   for(const [width,height] of [[390,844],[320,640],[375,640],[430,900]]){

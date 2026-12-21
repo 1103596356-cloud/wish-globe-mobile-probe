@@ -165,3 +165,5 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .flow-otp-grid>.design-layer{position:relative!important;inset:auto!important;min-width:0;width:100%!important;height:52px!important}
 .flow-otp-grid>.design-layer>.design-text{position:relative!important;inset:auto!important;width:100%!important;height:100%!important;display:grid;place-items:center}
 .flow-otp-grid .design-input{text-align:center;min-width:0;width:100%;height:100%}
+/* Allow the real region path to wrap within its own card footer column. */
+.flow-card-location{white-space:normal!important;overflow-wrap:anywhere}
