@@ -1,0 +1,23 @@
+import {runtime,model,feedback} from './runtime.mjs';
+import {renderScene} from './scene.mjs';
+import {bindings} from './design-bindings.mjs';
+let scriptPromise;
+function loadTurnstile(){
+ if(window.turnstile)return Promise.resolve(window.turnstile);
+ if(!scriptPromise)scriptPromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;script.onload=()=>window.turnstile?resolve(window.turnstile):reject(Error('CAPTCHA_UNAVAILABLE'));script.onerror=()=>{scriptPromise=null;reject(Error('CAPTCHA_UNAVAILABLE'));};document.head.append(script);});
+ return scriptPromise;
+}
+export async function captcha(ui,{onConfirm,onClose}){
+ const source=await model('1058:297');if(!ui.view.scene.isConnected)return;
+ const shell=document.createElement('div');shell.className='privacy-overlay';shell.setAttribute('role','dialog');shell.setAttribute('aria-modal','true');shell.setAttribute('aria-label','人机验证');
+ const backdrop=document.createElement('div');backdrop.className='privacy-backdrop';shell.append(backdrop);const holder=document.createElement('div');holder.className='privacy-dialog';holder.style.height=source.height+'px';shell.append(holder);ui.view.scene.append(shell);
+ const view=renderScene(holder,source,{production:true}),native=bindings(view,source);view.scene.style.minHeight=source.height+'px';view.scene.style.height=source.height+'px';
+ native.label('SAVE DRAFT','PHONE VERIFICATION');native.label('保存这封愿望？','请完成人机验证');native.label('你还有未保存的内容。保存为草稿，下次可以继续编辑。','');native.label('保存草稿','验证并获取短信');native.label('不保存，直接离开','取消');native.label('点击弹层外部，继续编辑','');
+ const primary=native.control(native.textNodes('保存草稿')[0]),secondary=native.control(native.textNodes('不保存，直接离开')[0]);const button=view.elements.get(primary.id),cancel=view.elements.get(secondary.id);button.style.top='190px';cancel.style.top='258px';button.setAttribute('aria-disabled','true');
+ const target=document.createElement('div');Object.assign(target.style,{position:'absolute',left:'16px',right:'16px',top:'105px',width:'auto',height:'65px'});view.scene.append(target);
+ let token='',widget=null,closed=false;
+ function close(){closed=true;token='';if(widget!==null)window.turnstile?.remove(widget);shell.remove();view.destroy();onClose?.();}
+ backdrop.addEventListener('click',close);native.action('不保存，直接离开',close);
+ native.action('保存草稿',()=>{if(!token||closed||runtime.busy)return;button.setAttribute('aria-disabled','true');onConfirm(token,close);token='';});
+ try{const turnstile=await loadTurnstile();if(!shell.isConnected)return;widget=turnstile.render(target,{sitekey:window.MVP_BACKEND_TEST.captchaSiteKey,size:'flexible',theme:'dark',callback:value=>{token=value;button.setAttribute('aria-disabled','false');},'expired-callback':()=>{token='';button.setAttribute('aria-disabled','true');},'error-callback':()=>{token='';button.setAttribute('aria-disabled','true');feedback('人机验证暂不可用，请稍后重试');}});}catch{feedback('人机验证服务不可达，短信尚未发送');}
+}

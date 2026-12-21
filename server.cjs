@@ -43,6 +43,22 @@ function registerPreview(directory){
 }
 registerPreview('preview');
 files.set('/h5-preview/',['preview/index.html','text/html; charset=utf-8']);
+// Task 05.2 is a separate review route. Shared frozen assets are read-only.
+for (const [url,entry] of [...files]) {
+  if (url.startsWith('/h5-preview/') && !url.includes('fixture.')) {
+    const relative=url.slice('/h5-preview/'.length);
+    const candidate='preview052/'+(relative||'index.html');
+    files.set('/h5-preview-052/'+relative, fs.existsSync(path.join(__dirname,candidate))?[candidate,entry[1]]:entry);
+  }
+}
+function register052(directory) {
+  for (const item of fs.readdirSync(path.join(__dirname,directory), {withFileTypes:true})) {
+    const file=directory+'/'+item.name;
+    if (item.isDirectory()) register052(file);
+    else if (previewTypes.has(path.extname(file))) files.set('/h5-preview-052/'+file.slice('preview052/'.length),[file,previewTypes.get(path.extname(file))]);
+  }
+}
+register052('preview052');
 const server=http.createServer(async(req,res)=>{
   res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');
   res.status=code=>{res.statusCode=code;return res;};
