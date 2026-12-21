@@ -137,7 +137,8 @@ export function layoutMailCard(card) {
   middle.append(body);flow(body,'flow-text');
   if(location){bottom.append(location);flow(location,'flow-card-location');}
   if(status){bottom.append(status);flow(status,'flow-card-status',{width:'auto'});}
-  const images=[...card.children].filter(c=>c.dataset.imageHash||c.querySelector('img'));
+  const images=[...card.children].filter(c=>c.dataset.imageHash||c.querySelector('img')||(c.style.backgroundImage&&parseFloat(c.style.width)>=230&&parseFloat(c.style.height)>=300));
+  for(const layer of images)layer.classList.add('flow-card-visual');
   for(const child of [...card.children])if(!images.includes(child))child.remove();
   card.append(top,middle,bottom);
 }

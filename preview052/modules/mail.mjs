@@ -26,6 +26,13 @@ export async function mail(route,epoch){
  let frame=tab==='sent'?(first.data.length?'1084:902':'1084:860'):tab==='received'?(first.data.length?(runtime.summary.received_unread?'1084:875':'1092:5032'):'1092:5057'):(first.data.length?(runtime.summary.thanks_unread?'1008:463':'1009:556'):'1092:5072');
  const ui=await draw(frame,{epoch});if(!ui)return;bindTabs(ui);
  let raw=first.data,items=tab==='sent'?raw:groupReplies(raw),cursor=first.meta.next_cursor,loading=false;
+ if(tab==='sent'&&raw.some(item=>item.reply_count>0)){
+  // Use the owner's existing authenticated reply list for cover photos. Never reuse the design sample image.
+  try{const received=(await read('/h5/replies?tab=received&limit=50')).data;if(epoch!==runtime.epoch)return;
+    const covers=new Map();for(const reply of received)if(reply.photo_id&&!covers.has(reply.wish_id))covers.set(reply.wish_id,reply.photo_id);
+    for(const item of raw)if(covers.has(item.id))item.photo_id=covers.get(item.id);
+  }catch(error){if(epoch!==runtime.epoch)return;feedback(errorText(error));}
+ }
  if(route.reply){const group=items.find(item=>raw.some(r=>r.id===route.reply&&r.wish_id===item.wish_id));if(group)group.target_reply=route.reply;}
  let strip=wishCards(ui,items,{tab});
  if(strip){const targetIndex=route.wish?items.findIndex(item=>item.id===route.wish):route.reply?items.findIndex(item=>item.target_reply===route.reply):-1;const saved=targetIndex>=0?targetIndex*248:runtime.mailPositions?.get(tab)||0;strip.container.scrollLeft=saved;strip.container.addEventListener('scroll',async()=>{

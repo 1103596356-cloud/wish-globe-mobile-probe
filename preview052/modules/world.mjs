@@ -19,7 +19,7 @@ export async function world(route,epoch){
   ui.layer(/Button -.*定位|Icon Button.*Location/,()=>navigate({page:'near',region:code}),'附近愿望');
   for(const node of ui.model.nodes){
     if(node.type!=='TEXT')continue;
-    if(/(示意|省级 ·|城市 ·|国家 ·)/.test(node.text))ui.view.text(node.id,labels[region.level]+' · '+(region.level==='district'?region.wish_count+' 封愿望':children.length+' 处'));
+    if(/(示意|省级 ·|城市 ·|国家 ·)/.test(node.text))ui.view.text(node.id,labels[region.level]+' · '+(['district','global'].includes(region.level)?region.wish_count+' 封愿望':children.length+' 处'));
     if(/^(WORLD|COUNTRY|PROVINCE|CITY) \/ \d+/.test(node.text))ui.view.text(node.id,({global:'WORLD / 001',country:'COUNTRY / 002',province:'PROVINCE / 003',city:'CITY / 004',district:'DISTRICT / 005'})[region.level]);
     if(node.text==='沿着省份继续靠近。')ui.view.text(node.id,region.level==='district'?region.display_name:region.level==='city'?region.display_name:node.text);
     if(/个国家 · \d+ 封愿望/.test(node.text))ui.view.text(node.id,children.length+' 个国家 · '+region.wish_count+' 封愿望');

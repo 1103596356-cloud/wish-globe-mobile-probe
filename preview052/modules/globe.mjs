@@ -57,7 +57,7 @@ export function mountGlobe(root,rows,{region='global',pose=null,imageTransform=n
     markers.replaceChildren();markers.classList.remove('marker-overflow');
     // Keep geographic positions as anchors. Pack measured label rectangles (and their
     // full click targets), not the distance between points. Every row remains selectable.
-    const placed=[];let packingFailed=false;
+    const placed=[],halos=[];let packingFailed=false;
     const candidates=rows.map(row=>{
       const coordinates=centers[(row.center_code||row.region_code).split('/').at(-1)];
       return coordinates?{row,point:project(coordinates)}:null;
@@ -82,9 +82,10 @@ export function mountGlobe(root,rows,{region='global',pose=null,imageTransform=n
         if(!occupied(x,y,width,height)){chosen={x,y,width,height};break;}
       }
       if(!chosen){packingFailed=true;}else{placed.push(chosen);btn.style.left=chosen.x+'px';btn.style.top=chosen.y+'px';}
+      if(!halos.some(([x,y])=>Math.hypot(anchorX-x,anchorY-y)<12)){halos.push([anchorX,anchorY]);
       const halo=ctx.createRadialGradient(anchorX,anchorY,0,anchorX,anchorY,region==='global'?42:31);
       halo.addColorStop(0,'rgba(239,155,91,.9)');halo.addColorStop(.35,'rgba(239,155,91,.35)');halo.addColorStop(1,'rgba(239,155,91,0)');
-      ctx.fillStyle=halo;ctx.beginPath();ctx.arc(anchorX,anchorY,region==='global'?42:31,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle=halo;ctx.beginPath();ctx.arc(anchorX,anchorY,region==='global'?42:31,0,Math.PI*2);ctx.fill();}
       btn.addEventListener('click',()=>onChoose(row.target||row.region_code));
     }
     // Co-located markers can exceed the available map area on small screens. Reflow

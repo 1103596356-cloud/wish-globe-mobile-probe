@@ -7,32 +7,44 @@ export function cardStrip(ui,{match,records,bind,gap=10,vertical=false}){
   const original=ui.view.elements.get(prototype.id),cached=ui.stripTemplates.get(prototype.id),container=cached?.container||original?.parentElement;
   if(!container)return null;
   const siblings=model.nodes.filter(n=>n.parent===prototype.parent);
+  const postcardRows=/^Card \/ Wish (Text|Summary)$/.test(prototype.name)&&['1084:902','1084:875','1092:5032','1008:463','1009:556'].includes(model.node);
   const frozenWidth=model.nodes.find(n=>n.id===prototype.parent)?.bounds[2]||390;
   const nodes=[];
   const descendants=new Set([prototype.id]);
   for(const n of model.nodes)if(descendants.has(n.parent))descendants.add(n.id);
   for(const n of model.nodes)if(descendants.has(n.id))nodes.push(n);
   const template=cached?.template||original.cloneNode(true);
-  if(!cached){for(const sibling of siblings)ui.view.elements.get(sibling.id)?.remove();ui.stripTemplates.set(prototype.id,{template,container});}
+  let variants=cached?.variants;
+  if(!cached){
+    // Preserve both actual native card variants. The selected card follows real photo data.
+    variants=postcardRows?siblings.filter(n=>/^Card \/ Wish (Text|Summary)$/.test(n.name)).map(seed=>{
+      const ids=new Set([seed.id]);for(const node of model.nodes)if(ids.has(node.parent))ids.add(node.id);
+      return {seed,nodes:model.nodes.filter(node=>ids.has(node.id)),template:ui.view.elements.get(seed.id).cloneNode(true)};
+    }):[];
+    for(const sibling of siblings)ui.view.elements.get(sibling.id)?.remove();
+    ui.stripTemplates.set(prototype.id,{template,container,variants});
+  }
   for(const child of container.querySelectorAll(':scope > .record-card,:scope > [data-strip-spacer]'))child.remove();
   container.classList.toggle('record-strip',!vertical);if(vertical){container.classList.add('design-scroll');container.style.overflowY='auto';container.style.overflowX='hidden';}
   const width=prototype.bounds[2],height=prototype.bounds[3],x=prototype.bounds[0];
   const searchRows=prototype.name==='Row / Location Search Result';
-  const postcardRows=/^Card \/ Wish (Text|Summary)$/.test(prototype.name)&&['1084:902','1084:875','1092:5032','1008:463','1009:556'].includes(model.node);
   if(postcardRows)container.classList.add('flow-record-strip');
   const cards=[];
   for(const [index,record] of records.entries()){
-    const card=template.cloneNode(true);card.classList.add('record-card');
+    const preferred=record.photo_id?'Card / Wish Summary':'Card / Wish Text';
+    const variant=variants.find(v=>v.seed.name===preferred);
+    const card=(variant?.template||template).cloneNode(true);card.classList.add('record-card');
     card.dataset.record=record.id;
     Object.assign(card.style,{left:(vertical?x:x+index*(width+gap))+'px',top:(vertical?prototype.bounds[1]+index*(height+gap):prototype.bounds[1])+'px',width:width+'px',height:height+'px'});
     const fields=new Map();
-    fields.set(prototype.id,card);
+    const activeNodes=variant?.nodes||nodes;
+    fields.set(variant?.seed.id||prototype.id,card);
     for(const element of card.querySelectorAll('[data-node]'))fields.set(element.dataset.node,element);
     const handle={
-      card,nodes,fields,
-      text(pattern,value){for(const n of nodes)if(n.type==='TEXT'&&pattern(n)){const e=fields.get(n.id);if(e)e.textContent=value??'';}},
+      card,nodes:activeNodes,fields,
+      text(pattern,value){for(const n of activeNodes)if(n.type==='TEXT'&&pattern(n)){const e=fields.get(n.id);if(e)e.textContent=value??'';}},
       on(pattern,fn){
-        const n=nodes.find(pattern);const e=n?fields.get(n.id):card;
+        const n=activeNodes.find(pattern);const e=n?fields.get(n.id):card;
         if(!e)return;
         e.setAttribute('role','button');e.tabIndex=0;e.style.cursor='pointer';
         e.addEventListener('click',event=>{event.stopPropagation();fn(record,index);});
