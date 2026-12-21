@@ -14,13 +14,15 @@ export async function login(route,epoch){
  if(auth.sent){
   const target=ui.model.nodes.find(n=>n.name==='Field / Phone Number'),element=target?ui.view.elements.get(target.id):null;
   if(element){
-   const original=await model('932:79');const host=document.createElement('div');const component=renderScene(host,original,{production:true});
-   component.scene.style.minHeight='0';component.scene.style.height='52px';component.scene.style.width='100%';element.replaceChildren(component.scene);
+   const original=await model('932:79');const host=document.createElement('div');host.className='flow-otp-host';
+   element.classList.add('flow-otp-field');element.classList.remove('native-border');element.replaceChildren(host);
+   const component=renderScene(host,original,{production:true});component.scene.classList.add('flow-otp-grid');
+   ui.view.children.push(component);
    const texts=original.nodes.filter(n=>n.type==='TEXT');
    const digits=[];
    for(const [index,node]of texts.entries()){
-    const digit=component.input(node.id,{value:auth.code[index]||'',onInput:value=>{auth.code=digits.map(e=>e.value).join('');if(value&&digits[index+1])digits[index+1].focus();}});
-    if(digit){digit.inputMode='numeric';digit.maxLength=1;digit.autocomplete=index===0?'one-time-code':'off';digit.setAttribute('aria-label','验证码第 '+(index+1)+' 位');digits.push(digit);}
+    const digit=component.input(node.id,{value:auth.code[index]||'',onInput:value=>{digits[index].value=value.replace(/\D/g,'').slice(0,1);auth.code=digits.map(e=>e.value).join('');if(digits[index].value&&digits[index+1])digits[index+1].focus();}});
+    if(digit){digit.addEventListener('keydown',event=>{if(event.key==='Backspace'&&!digit.value&&digits[index-1])digits[index-1].focus();});digit.inputMode='numeric';digit.maxLength=1;digit.autocomplete=index===0?'one-time-code':'off';digit.setAttribute('aria-label','验证码第 '+(index+1)+' 位');digits.push(digit);}
    }
    digits[0]?.addEventListener('paste',event=>{const value=event.clipboardData.getData('text').replace(/\D/g,'').slice(0,6);if(value.length>1){event.preventDefault();auth.code=value;digits.forEach((digit,index)=>digit.value=value[index]||'');digits.at(-1)?.focus();}});
   }

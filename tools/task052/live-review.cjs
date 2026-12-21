@@ -68,6 +68,23 @@ async function capture(page,name,selectors){
   }
   return;
  }
+ if(process.env.REVIEW_A_ONLY==='1'){
+  await login(A,'A');
+  for(const [width,height] of [[390,844],[320,640],[375,640],[430,900]]){
+   await A.setViewportSize({width,height});
+   await open(A,{page:'mail',tab:'sent'});await capture(A,`private-mail-${width}x${height}`,['.flow-mail-container','.flow-mail-tabs','.flow-record-strip','.flow-postcard','.flow-card-body','.flow-card-top','.flow-card-bottom','.flow-primary','[data-layer="Button / Secondary Navigation"]']);
+   if(await A.locator('.flow-record-strip').count()){
+    await A.locator('.flow-mail-container').evaluate(e=>e.scrollTop=e.scrollHeight);await A.locator('.flow-record-strip').evaluate(e=>e.scrollLeft=e.scrollWidth);await capture(A,`private-mail-long-${width}x${height}`,['.flow-mail-container','.flow-postcard','.flow-card-body','.flow-card-bottom','.flow-primary']);
+   }
+   await open(A,{page:'mail',tab:'received'});await A.waitForTimeout(900);await capture(A,`private-received-${width}x${height}`,['.flow-mail-tabs','.flow-record-strip','.flow-postcard','.flow-card-body','.flow-card-bottom','.flow-card-visual','.flow-primary']);
+   await open(A,{page:'mail',tab:'replied'});await capture(A,`private-replied-${width}x${height}`,['.flow-mail-tabs','.flow-record-strip','.flow-postcard','.flow-card-body','.flow-card-bottom','.flow-primary']);
+   await open(A,{page:'compose',region:'cn/shandong/qingdao/shinan'});await A.getByLabel('愿望正文').fill('TASK052 未保存确认测试');await A.getByRole('button',{name:'草稿箱'}).click();await A.waitForFunction(()=>document.querySelector('.scene')?.dataset.frame==='1059:2215');await capture(A,`private-confirm-${width}x${height}`,['.flow-confirm-dialog','.flow-confirm-title','.flow-confirm-body','.flow-confirm-dialog .flow-primary']);await A.getByRole('button',{name:'不保存，直接离开'}).click();await settled(A);
+   await open(A,{page:'earth',overlay:'display'});await capture(A,`private-earth-${width}x${height}`,['.flow-earth-sheet','.flow-earth-body','.flow-earth-option','.flow-earth-sheet .flow-primary']);
+   const checkbox=A.getByRole('button',{name:'允许展示主题与汇总数量',exact:true}).first();if(await checkbox.count())await checkbox.click();await settled(A);await capture(A,`private-earth-changed-${width}x${height}`,['.flow-earth-sheet','.flow-earth-body','.flow-earth-option','.flow-earth-sheet .flow-primary']);
+   // A checkbox toggle is only a local display draft. Never click Save in this visual review.
+  }
+  return;
+ }
  await Promise.all([login(A,'A'),login(B,'B')]);
  let ids;try{ids=JSON.parse(await fs.readFile(out+'/review-wishes.json','utf8'));}catch{}
  if(!ids){ids=[];for(const [label,text] of [['long','TASK052 验收长正文。'+('想再看看小时候常经过的街道、旧书店和候车站，尤其想知道今天的树荫与那时有什么不同。'.repeat(11))],['short','TASK052 验收愿望：想看看此刻的街道。'],['second','TASK052 验收光点：想看看远方的老街。']]){const response=await api(A,'POST','/wishes',{text:text.slice(0,490),region_code:'cn/shandong/qingdao/shinan',status:'published',request_id:crypto.randomUUID()});assert.ok([200,201].includes(response.status),JSON.stringify({status:response.status,error:response.error?.code}));ids.push({label,id:response.data.id});await fs.writeFile(out+'/review-wishes.json',JSON.stringify(ids,null,2));}}
@@ -90,5 +107,5 @@ async function capture(page,name,selectors){
   await open(A,{page:'earth',overlay:'display'});await capture(A,`earth-settings-${width}x${height}`,['.flow-earth-sheet','.flow-earth-body','.flow-earth-option','.flow-earth-sheet .flow-primary']);
  }
  }catch(error){console.log('FAIL',error.message);process.exitCode=1;for(const [name,p]of [['A',A],['B',B],['G',G]])await p.screenshot({path:out+'/actual/fail-'+name+'.png'}).catch(()=>{});}
- finally{await fs.writeFile(out+'/metrics/'+(process.env.REVIEW_PUBLIC_ONLY==='1'?'run-public.json':'run.json'),JSON.stringify({origin,records},null,2));await browser.close();}
+ finally{await fs.writeFile(out+'/metrics/'+(process.env.REVIEW_PUBLIC_ONLY==='1'?'run-public.json':process.env.REVIEW_A_ONLY==='1'?'run-private-A.json':'run.json'),JSON.stringify({origin,records},null,2));await browser.close();}
 })();

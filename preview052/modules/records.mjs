@@ -19,8 +19,9 @@ export function cardStrip(ui,{match,records,bind,gap=10,vertical=false}){
     // Preserve both actual native card variants. The selected card follows real photo data.
     variants=postcardRows?siblings.filter(n=>/^Card \/ Wish (Text|Summary)$/.test(n.name)).map(seed=>{
       const ids=new Set([seed.id]);for(const node of model.nodes)if(ids.has(node.parent))ids.add(node.id);
-      return {seed,nodes:model.nodes.filter(node=>ids.has(node.id)),template:ui.view.elements.get(seed.id).cloneNode(true)};
+      return {seed,nodes:model.nodes.filter(node=>ids.has(node.id)),styles:model.styles,template:ui.view.elements.get(seed.id).cloneNode(true)};
     }):[];
+    if(postcardRows)for(const variant of ui.postcardVariants||[])if(!variants.some(v=>v.seed.name===variant.seed.name))variants.push(variant);
     for(const sibling of siblings)ui.view.elements.get(sibling.id)?.remove();
     ui.stripTemplates.set(prototype.id,{template,container,variants});
   }
@@ -41,7 +42,7 @@ export function cardStrip(ui,{match,records,bind,gap=10,vertical=false}){
     fields.set(variant?.seed.id||prototype.id,card);
     for(const element of card.querySelectorAll('[data-node]'))fields.set(element.dataset.node,element);
     const handle={
-      card,nodes:activeNodes,fields,
+      card,nodes:activeNodes,styles:variant?.styles||model.styles,fields,
       text(pattern,value){for(const n of activeNodes)if(n.type==='TEXT'&&pattern(n)){const e=fields.get(n.id);if(e)e.textContent=value??'';}},
       on(pattern,fn){
         const n=activeNodes.find(pattern);const e=n?fields.get(n.id):card;

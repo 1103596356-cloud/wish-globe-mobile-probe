@@ -10,14 +10,18 @@ function loadTurnstile(){
 export async function captcha(ui,{onConfirm,onClose}){
  const source=await model('1058:297');if(!ui.view.scene.isConnected)return;
  const shell=document.createElement('div');shell.className='privacy-overlay';shell.setAttribute('role','dialog');shell.setAttribute('aria-modal','true');shell.setAttribute('aria-label','人机验证');
- const backdrop=document.createElement('div');backdrop.className='privacy-backdrop';shell.append(backdrop);const holder=document.createElement('div');holder.className='privacy-dialog';holder.style.height=source.height+'px';shell.append(holder);ui.view.scene.append(shell);
- const view=renderScene(holder,source,{production:true}),native=bindings(view,source);view.scene.style.minHeight=source.height+'px';view.scene.style.height=source.height+'px';
+ const backdrop=document.createElement('div');backdrop.className='privacy-backdrop';shell.append(backdrop);const holder=document.createElement('div');holder.className='privacy-dialog';holder.classList.add('flow-captcha-holder');shell.append(holder);ui.view.scene.append(shell);
+ const view=renderScene(holder,source,{production:true}),native=bindings(view,source);view.scene.classList.add('flow-captcha-component');
  native.label('SAVE DRAFT','PHONE VERIFICATION');native.label('保存这封愿望？','请完成人机验证');native.label('你还有未保存的内容。保存为草稿，下次可以继续编辑。','');native.label('保存草稿','验证并获取短信');native.label('不保存，直接离开','取消');native.label('点击弹层外部，继续编辑','');
- const primary=native.control(native.textNodes('保存草稿')[0]),secondary=native.control(native.textNodes('不保存，直接离开')[0]);const button=view.elements.get(primary.id),cancel=view.elements.get(secondary.id);button.style.top='190px';cancel.style.top='258px';button.setAttribute('aria-disabled','true');
- const target=document.createElement('div');Object.assign(target.style,{position:'absolute',left:'16px',right:'16px',top:'105px',width:'auto',height:'65px'});view.scene.append(target);
+ const primary=native.control(native.textNodes('保存草稿')[0]),secondary=native.control(native.textNodes('不保存，直接离开')[0]);const button=view.elements.get(primary.id),cancel=view.elements.get(secondary.id);button.setAttribute('aria-disabled','true');
+ for(const element of [button,cancel]){element.classList.add('flow-captcha-action');const label=element.querySelector('[data-layer="label"]');label?.classList.add('flow-captcha-action-label');}
+ for(const name of ['body','dismiss hint']){const node=source.nodes.find(n=>n.name===name);if(node)view.elements.get(node.id)?.remove();}
+ const target=document.createElement('div');target.className='flow-captcha-widget';button.before(target);
+ const size=holder.getBoundingClientRect().width-32>=300?'flexible':'compact';
+ target.classList.toggle('flow-captcha-compact',size==='compact');
  let token='',widget=null,closed=false;
  function close(){closed=true;token='';if(widget!==null)window.turnstile?.remove(widget);shell.remove();view.destroy();onClose?.();}
  backdrop.addEventListener('click',close);native.action('不保存，直接离开',close);
  native.action('保存草稿',()=>{if(!token||closed||runtime.busy)return;button.setAttribute('aria-disabled','true');onConfirm(token,close);token='';});
- try{const turnstile=await loadTurnstile();if(!shell.isConnected)return;widget=turnstile.render(target,{sitekey:window.MVP_BACKEND_TEST.captchaSiteKey,size:'flexible',theme:'dark',callback:value=>{token=value;button.setAttribute('aria-disabled','false');},'expired-callback':()=>{token='';button.setAttribute('aria-disabled','true');},'error-callback':()=>{token='';button.setAttribute('aria-disabled','true');feedback('人机验证暂不可用，请稍后重试');}});}catch{feedback('人机验证服务不可达，短信尚未发送');}
+ try{const turnstile=await loadTurnstile();if(!shell.isConnected)return;widget=turnstile.render(target,{sitekey:window.MVP_BACKEND_TEST.captchaSiteKey,size,theme:'dark',callback:value=>{token=value;button.setAttribute('aria-disabled','false');},'expired-callback':()=>{token='';button.setAttribute('aria-disabled','true');},'error-callback':()=>{token='';button.setAttribute('aria-disabled','true');feedback('人机验证暂不可用，请稍后重试');}});}catch{feedback('人机验证服务不可达，短信尚未发送');}
 }

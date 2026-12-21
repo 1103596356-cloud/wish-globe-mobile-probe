@@ -1,6 +1,7 @@
-import {runtime,draw,read,send,update,remove,editing,navigate,back,summary,regionPath,date,imageNodes,photo,api,caption,markRead,errorText,work,feedback} from './runtime.mjs';
+import {runtime,draw,model,read,send,update,remove,editing,navigate,back,summary,regionPath,date,imageNodes,photo,api,caption,markRead,errorText,work,feedback} from './runtime.mjs';
 import {nativeChoices} from './choices.mjs';
 import {cardStrip} from './records.mjs';
+import {renderScene} from './scene.mjs';
 import {replaceNamed,backdrop} from './forms.mjs';
 const enc=encodeURIComponent;
 export function bindTabs(ui){for(const [tab,text]of Object.entries({sent:'我寄出的',received:'我收到的',replied:'我回应的'}))ui.action([text,tab==='replied'?'我回过的':text],()=>{localStorage.setItem('mowink-review052-tab:'+runtime.user.id,tab);runtime.dirty=false;navigate({page:'mail',tab},{replace:true});});}
@@ -13,7 +14,7 @@ export function wishCards(ui,items,{tab='sent',onOpen}={}){
   card.text(n=>n.name==='eyebrow',(index+1).toString().padStart(2,'0')+' / '+(item.wish_deleted?'ARCHIVED':'A LETTER'));
   card.text(n=>n.name==='count',String(item.unread_count||0));
   card.text(n=>n.name==='status',tab==='sent'?(item.reply_count?'收到'+item.reply_count+'封回应　›':'等待回应　›'):item.is_recipient?((item.unread_count||!item.read_at)?'有新的回应　›':'查看回应　›'):item.thanked_at?(!item.accepted_at?'收到新感谢　›':'已收下感谢　›'):'已寄出回应　›');
-  for(const node of card.nodes)if(ui.model.styles[node.style]?.fills?.some(p=>p.type==='IMAGE')){const element=card.fields.get(node.id);if(!element)continue;for(const old of element.querySelectorAll(':scope > img'))old.remove();if(item.photo_id){const epoch=runtime.epoch;api.photo('/photos/'+item.photo_id).then(blob=>{if(epoch!==runtime.epoch||!element.isConnected)return;const url=URL.createObjectURL(blob);runtime.blobs.add(url);const img=Object.assign(document.createElement('img'),{src:url,className:'design-image',alt:'回柬照片预览'});Object.assign(img.style,{position:'absolute',inset:'0',pointerEvents:'none'});element.prepend(img);}).catch(()=>{});}}
+  for(const node of card.nodes)if(card.styles[node.style]?.fills?.some(p=>p.type==='IMAGE')){const element=card.fields.get(node.id);if(!element)continue;for(const old of element.querySelectorAll(':scope > img'))old.remove();if(item.photo_id){const epoch=runtime.epoch;api.photo('/photos/'+item.photo_id).then(blob=>{if(epoch!==runtime.epoch||!element.isConnected)return;const url=URL.createObjectURL(blob);runtime.blobs.add(url);const img=Object.assign(document.createElement('img'),{src:url,className:'design-image',alt:'回柬照片预览'});Object.assign(img.style,{position:'absolute',inset:'0',pointerEvents:'none'});element.prepend(img);}).catch(()=>{});}}
   card.on(()=>false,()=>onOpen?onOpen(item):navigate(tab==='sent'?{page:'own',wish:item.id,source:'mail'}:{page:'letter',reply:item.target_reply||item.id,source:'mail',tab}));
  }});
 }
@@ -25,6 +26,18 @@ export async function mail(route,epoch){
  const first=await read(endpoint+'&limit=20');while(first.meta.next_cursor){const next=await read(endpoint+'&limit=20&cursor='+enc(first.meta.next_cursor));if(epoch!==runtime.epoch)return;first.data.push(...next.data);first.meta=next.meta;}if(epoch!==runtime.epoch)return;
  let frame=tab==='sent'?(first.data.length?'1084:902':'1084:860'):tab==='received'?(first.data.length?(runtime.summary.received_unread?'1084:875':'1092:5032'):'1092:5057'):(first.data.length?(runtime.summary.thanks_unread?'1008:463':'1009:556'):'1092:5072');
  const ui=await draw(frame,{epoch});if(!ui)return;bindTabs(ui);
+ if(frame==='1092:5032'||frame==='1084:875'){
+  // These boards have only the photo example. Reuse the frozen text card for actual
+  // archive records with no retained photo; this avoids displaying a fabricated cover.
+  const reference=await model('1084:902');if(epoch!==runtime.epoch)return;
+  const seed=reference.nodes.find(node=>node.name==='Card / Wish Text');
+  const ids=new Set([seed.id]);for(const node of reference.nodes)if(ids.has(node.parent))ids.add(node.id);
+  const nodes=reference.nodes.filter(node=>ids.has(node.id));
+  const fragment={node:seed.id,width:seed.bounds[2],height:seed.bounds[3],styles:reference.styles,nodes:[{...seed,parent:null,bounds:[0,0,seed.bounds[2],seed.bounds[3]]},...nodes.slice(1)]};
+  const holder=document.createElement('div'),native=renderScene(holder,fragment,{production:false});
+  const template=native.scene.cloneNode(true);template.classList.remove('scene');template.classList.add('design-layer');template.dataset.node=seed.id;template.dataset.layer=seed.name;template.style.minHeight='0';native.destroy();
+  ui.postcardVariants=[{seed,nodes,styles:reference.styles,template}];
+ }
  let raw=first.data,items=tab==='sent'?raw:groupReplies(raw),cursor=first.meta.next_cursor,loading=false;
  if(tab==='sent'&&raw.some(item=>item.reply_count>0)){
   // Use the owner's existing authenticated reply list for cover photos. Never reuse the design sample image.
@@ -145,7 +158,7 @@ export async function letter(route,epoch){
  const all=(await read('/h5/replies?tab='+ (item.is_recipient?'received':'replied')+'&wish='+item.wish_id+'&limit=30')).data;
  if(epoch!==runtime.epoch)return;
  ui.label('共 3 封','共 '+all.length+' 封');
- cardStrip(ui,{match:/^Card \/ Earth Reply Thumbnail$/,records:all,gap:0,bind:(card,record)=>{card.on(()=>false,()=>navigate({...route,reply:record.id},{replace:true}));for(const node of card.nodes)if(ui.model.styles[node.style]?.fills?.some(p=>p.type==='IMAGE')){const element=card.fields.get(node.id);element?.replaceChildren();if(record.photo_id&&element)api.photo('/photos/'+record.photo_id).then(blob=>{if(epoch!==runtime.epoch||!element.isConnected)return;const url=URL.createObjectURL(blob);runtime.blobs.add(url);element.append(Object.assign(document.createElement('img'),{className:'design-image',src:url,alt:'回柬缩略图'}));}).catch(()=>{});}}});
+ cardStrip(ui,{match:/^Card \/ Earth Reply Thumbnail$/,records:all,gap:0,bind:(card,record)=>{card.on(()=>false,()=>navigate({...route,reply:record.id},{replace:true}));for(const node of card.nodes)if(card.styles[node.style]?.fills?.some(p=>p.type==='IMAGE')){const element=card.fields.get(node.id);element?.replaceChildren();if(record.photo_id&&element)api.photo('/photos/'+record.photo_id).then(blob=>{if(epoch!==runtime.epoch||!element.isConnected)return;const url=URL.createObjectURL(blob);runtime.blobs.add(url);element.append(Object.assign(document.createElement('img'),{className:'design-image',src:url,alt:'回柬缩略图'}));}).catch(()=>{});}}});
  const thumbnail=ui.model.nodes.find(n=>n.name==='回柬弹窗照片icon');if(thumbnail){const children=new Set([thumbnail.id]);for(const n of ui.model.nodes)if(children.has(n.parent))children.add(n.id);for(const n of imageNodes(ui))if(children.has(n.id)){if(item.photo_id)photo(ui,n,'/photos/'+item.photo_id,{epoch});else ui.view.elements.get(n.id)?.replaceChildren();}}if(thumbnail)ui.view.on(thumbnail.id,()=>{const index=all.findIndex(r=>r.id===item.id);const next=all[(index+1)%all.length];if(next)navigate({...route,reply:next.id},{replace:true});},'查看下一封回柬');
 }
 
