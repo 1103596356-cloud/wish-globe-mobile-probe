@@ -1,4 +1,5 @@
-import {layoutSearchRow,layoutMailCard} from './representative-layout.mjs';
+import {bindControl} from './interaction.mjs';
+import {layoutSearchRow,layoutMailCard,layoutNearbyRow} from './representative-layout.mjs';
 /** Clone only the frozen card subtree, retaining its geometry and internal layer hierarchy. */
 export function cardStrip(ui,{match,records,bind,gap=10,vertical=false}){
   const model=ui.model,prototype=model.nodes.find(n=>n.type==='INSTANCE'&&match.test(n.name));
@@ -28,7 +29,8 @@ export function cardStrip(ui,{match,records,bind,gap=10,vertical=false}){
   for(const child of container.querySelectorAll(':scope > .record-card,:scope > [data-strip-spacer]'))child.remove();
   container.classList.toggle('record-strip',!vertical);if(vertical){container.classList.add('design-scroll');container.style.overflowY='auto';container.style.overflowX='hidden';}
   const width=prototype.bounds[2],height=prototype.bounds[3],x=prototype.bounds[0];
-  const searchRows=prototype.name==='Row / Location Search Result';
+  const searchRows=prototype.name==='Row / Location Search Result',nearbyRows=prototype.name==='Row / Nearby Wish';
+  if(nearbyRows)container.classList.add('flow-near-track');
   if(postcardRows)container.classList.add('flow-record-strip');
   const cards=[];
   for(const [index,record] of records.entries()){
@@ -47,20 +49,20 @@ export function cardStrip(ui,{match,records,bind,gap=10,vertical=false}){
       on(pattern,fn){
         const n=activeNodes.find(pattern);const e=n?fields.get(n.id):card;
         if(!e)return;
-        e.setAttribute('role','button');e.tabIndex=0;e.style.cursor='pointer';
-        e.addEventListener('click',event=>{event.stopPropagation();fn(record,index);});
-        e.addEventListener('keydown',event=>{if(event.key==='Enter')fn(record,index);});
+        const label=n&&n.name==='Button / Delete Draft'?'删除草稿':e.getAttribute('aria-label')||record.display_name||record.text||record.wish_text||'打开记录';
+        bindControl(e,()=>fn(record,index),{label});
       }
     };
     container.append(card);bind(handle,record,index);
     if(searchRows)layoutSearchRow(card);
+    if(nearbyRows)layoutNearbyRow(card);
     if(postcardRows)layoutMailCard(card);
     cards.push(handle);
   }
   const full=Math.max(frozenWidth,x+records.length*(width+gap)-gap+x);
   // The existing strip is a viewport over native-positioned cards, not a replacement list.
   // Retain the width already resolved from the frozen responsive hierarchy.
-  if(searchRows||postcardRows)return {container,cards};
+  if(searchRows||nearbyRows||postcardRows)return {container,cards};
   const spacer=document.createElement('div');spacer.setAttribute('aria-hidden','true');spacer.dataset.stripSpacer='true';
   Object.assign(spacer.style,{position:'absolute',left:(vertical?0:full)+'px',top:(vertical?prototype.bounds[1]+records.length*(height+gap):0)+'px',width:'1px',height:'1px'});container.append(spacer);
   return {container,cards};

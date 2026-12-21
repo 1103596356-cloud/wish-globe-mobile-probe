@@ -1,4 +1,5 @@
 import {runtime,draw,catalog,editing,regionPath,key,navigate,back,read,send,update,api,imageNodes,errorText,work,feedback,photo} from './runtime.mjs';
+import {annotateInput} from './interaction.mjs';
 import {nativeChoices} from './choices.mjs';
 import {privacyRow} from './privacy.mjs';
 const enc=encodeURIComponent;
@@ -9,12 +10,12 @@ const termText=v=>v?v+'天':'永久开放';
 export function fieldIn(ui,name,options){
  const parent=ui.model.nodes.find(n=>n.name===name);if(!parent)return null;
  const child=ui.model.nodes.find(n=>n.parent===parent.id&&n.type==='TEXT');
- if(child)return ui.view.input(child.id,options);
+ if(child){const input=ui.view.input(child.id,options);if(options.multiline){const field=ui.view.elements.get(parent.id);field?.classList.add('flow-textarea-field');ui.view.elements.get(child.id)?.classList.add('flow-textarea-body');}return input;}
  const element=ui.view.elements.get(parent.id);if(!element)return null;
- const input=document.createElement('input');input.className='design-input';input.value=options.value||'';input.placeholder=options.placeholder||'';input.setAttribute('aria-label',options.label||name);input.addEventListener('input',()=>options.onInput?.(input.value));element.append(input);return input;
+ const input=document.createElement('input');input.className='design-input';input.value=options.value||'';input.placeholder=options.placeholder||'';input.setAttribute('aria-label',options.label||name);input.addEventListener('input',()=>options.onInput?.(input.value));annotateInput(input,parent.id);element.append(input);return input;
 }
 export function replaceNamed(ui,name,value){for(const n of ui.model.nodes)if(n.type==='TEXT'&&n.name===name)ui.view.text(n.id,value);}
-export function backdrop(ui,fn){for(const n of ui.model.nodes)if(/Backdrop|Scrim|Dimmer|遮罩/.test(n.name))ui.view.on(n.id,fn,'关闭浮层');}
+export function backdrop(ui,fn){ui.view.dismissModal=fn;const explicit=ui.model.nodes.filter(n=>/Backdrop|Scrim|Dimmer|遮罩/.test(n.name));const anonymous=ui.model.nodes.filter(n=>n.name==='Container'&&n.bounds[2]>=388&&n.bounds[3]>=840&&ui.model.styles[n.style].fills?.some(p=>p.type==='SOLID'&&p.opacity===.45));const top=[...explicit,...anonymous].at(-1);if(top){const e=ui.view.elements.get(top.id);if(e)e.dataset.modalBackdrop='true';ui.view.on(top.id,fn,'关闭浮层');}}
 export async function compose(route,epoch){
  await catalog();const form=route.overlay==='success'?runtime.submission?.form||editing('wish',route.wish):editing('wish',route.wish);runtime.activeForm=form;
  if(route.overlay==='success'&&!runtime.submission){const saved=(await read('/me/wishes/'+route.wish)).data;if(saved.status!=='published')throw {code:'FORBIDDEN'};Object.assign(form,saved,{loaded:true});}
@@ -73,7 +74,7 @@ export async function reply(route,epoch){
  const form=route.overlay==='success'&&runtime.submission?.id===route.reply?runtime.submission.form:editing('reply',route.wish);runtime.activeForm=form;
  const wish=(await read('/wishes?id='+enc(route.wish),{privateData:false})).data[0];
  if(route.overlay==='success'&&route.reply){const saved=(await read('/h5/reply/'+route.reply)).data;if(saved.is_recipient)throw {code:'FORBIDDEN'};Object.assign(form,{text:saved.text,taken_on:saved.taken_on,photoId:saved.photo_id,uploaded:true,completed:saved.id});}
- if(!wish&&!form.uncertain&&route.overlay!=='success'){await feedback('这封愿望已停止接收回应');return;}
+ if(!wish&&!form.uncertain&&route.overlay!=='success')throw {code:'WISH_NOT_RECEIVING',status:404};
  form.text??='';form.visibility??='private';
  const frames={photo:'862:2333',date:'862:2401',saving:'862:2470',success:'1091:1682'};
  const ui=await draw(frames[route.overlay]||(form.file?'862:2256':'862:2151'),{epoch});if(!ui)return;
@@ -81,7 +82,7 @@ export async function reply(route,epoch){
  fieldIn(ui,'Field / Reply Textarea',{value:form.text,multiline:true,onInput:value=>{form.text=value;runtime.dirty=true;form.modified=true;}})?.setAttribute('aria-label','回柬寄语');
  const dateInput=fieldIn(ui,'Field / Capture Date Inline',{value:form.taken_on,label:'拍摄日期',onInput:value=>{form.taken_on=value;runtime.dirty=true;form.modified=true;}});
  if(dateInput){dateInput.type='date';dateInput.min='1900-01-01';dateInput.max=today();dateInput.setAttribute('aria-label','拍摄日期');}
- const fileInput=document.createElement('input');fileInput.type='file';fileInput.accept='image/jpeg,image/png,image/webp';fileInput.hidden=true;fileInput.setAttribute('aria-label','选择照片');ui.view.scene.append(fileInput);
+ const fileInput=document.createElement('input');fileInput.type='file';fileInput.accept='image/jpeg,image/png,image/webp';fileInput.hidden=true;fileInput.setAttribute('aria-label','选择照片');fileInput.dataset.controlEvent='change';ui.view.scene.append(fileInput);
  fileInput.addEventListener('change',async()=>{
   const file=fileInput.files[0];if(!file)return;
   if(form.uncertain){feedback('请先核对上次提交结果');return;}
@@ -90,7 +91,13 @@ export async function reply(route,epoch){
   Object.assign(form,{file,photoId:null,prepared:null,uploaded:false,submitKey:null,signature:null});runtime.dirty=true;form.modified=true;navigate({...route,overlay:null},{replace:true,force:true});
  });
  ui.action(['＋ 更换照片','＋ 选择照片','选择照片'],()=>fileInput.click());
- await privacyRow(ui,form,route);
+ if(route.overlay!=='success'){
+  const section=ui.view.scene.querySelector('[data-layer="Section - 写一封回柬"]');
+  const field=ui.view.scene.querySelector('[data-layer="Field / Reply Textarea"]');
+  const content=section&&[...section.children].find(child=>child.contains(field));
+  if(content){content.classList.add('flow-reply-content','design-scroll');const footer=[...section.children].find(child=>child!==content&&child.querySelector('[data-layer="Button / Primary"]'));footer?.classList.add('flow-reply-footer');}
+  await privacyRow(ui,form,route);
+ }
  if(form.file){const node=imageNodes(ui).find(n=>n.bounds[2]>200);if(node){const element=ui.view.elements.get(node.id),url=URL.createObjectURL(form.file);runtime.blobs.add(url);element.replaceChildren(Object.assign(document.createElement('img'),{src:url,className:'design-image',alt:'所选照片，尚未寄出'}));}ui.label('示例照片 · 非已上传','本地已选择 · 尚未寄出');}
  ui.action(['给TA回应','寄出这封回柬'],()=>work(async()=>{
   if(!form.file&&!form.uploaded){navigate({...route,overlay:'photo'},{replace:true,force:true});return;}

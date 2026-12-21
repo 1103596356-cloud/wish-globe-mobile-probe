@@ -1,3 +1,4 @@
+import {bindControl} from './interaction.mjs';
 import {model} from './runtime.mjs';
 import {renderScene} from './scene.mjs';
 function subtree(source,root){const ids=new Set([root.id]);for(const node of source.nodes)if(ids.has(node.parent))ids.add(node.id);return {node:root.id,name:root.name,width:root.bounds[2],height:root.bounds[3],styles:source.styles,nodes:source.nodes.filter(n=>ids.has(n.id)).map(n=>n.id===root.id?{...n,parent:null,bounds:[0,0,n.bounds[2],n.bounds[3]]}:n)};}
@@ -11,6 +12,6 @@ export async function nativeChoices(ui,{options,selected,onSelect}){
  const selectedRoot=selectedSource.nodes.find(n=>n.name==='Choice / Layout Slot');
  const selectedModel=subtree(selectedSource,selectedRoot),plainModel=subtree(ui.model,plain.slot);
  for(const row of rows){ui.view.elements.get(row.slot.id)?.remove();const holder=document.createElement('div');holder.className='design-layer';Object.assign(holder.style,{left:(row.slot.bounds[0]+(row.slot.bounds[2]>340?14:0))+'px',top:row.slot.bounds[1]+'px',width:Math.min(340,row.slot.bounds[2])+'px',height:row.slot.bounds[3]+'px'});container.append(holder);
-  const source=Object.is(row.value,selected)?selectedModel:plainModel;const view=renderScene(holder,source,{production:true});view.scene.style.minHeight=source.height+'px';view.scene.style.height=source.height+'px';for(const node of source.nodes)if(node.type==='TEXT')view.text(node.id,row.label);holder.setAttribute('role','radio');holder.setAttribute('aria-checked',String(Object.is(row.value,selected)));holder.setAttribute('aria-label',row.label);holder.tabIndex=0;holder.addEventListener('click',()=>onSelect(row.value));holder.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();onSelect(row.value);}});
+  const source=Object.is(row.value,selected)?selectedModel:plainModel;const view=renderScene(holder,source,{production:true});view.scene.style.minHeight=source.height+'px';view.scene.style.height=source.height+'px';for(const node of source.nodes)if(node.type==='TEXT')view.text(node.id,row.label);holder.dataset.node=row.slot.id;holder.dataset.layer=row.button.name;holder.setAttribute('aria-checked',String(Object.is(row.value,selected)));bindControl(holder,()=>onSelect(row.value),{label:row.label,role:'radio'});
  }
 }

@@ -14,7 +14,7 @@ export function bindings(view,model){
     return node;
   }
   function control(node){
-    return ancestor(node,n=>/Button|按钮|Header \/ Back|Choice \/|Tabs? \/|Label -/.test(n.name));
+    return ancestor(node,n=>/Button|按钮|Header \/ (Back|Action)|Choice \/|Tab \/ Item|Label -|^Field \/ Search|^Row \/ Location Selection|^Display \/ (save|preview|selection)$|^Save \/ Primary$|^(Primary|Secondary) Action$/.test(n.name));
   }
   return {
     view,model,textNodes,ancestor,
@@ -37,6 +37,7 @@ export function bindings(view,model){
       if(!node)return null;
       return view.input(node.id,options);
     },
+    disabled(value,reason){for(const n of textNodes(value))view.disable(control(n).id,reason);},
     hide(pattern){
       for(const node of nodes)if(pattern.test(node.name))view.elements.get(node.id)?.remove();
     },

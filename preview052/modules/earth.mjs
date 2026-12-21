@@ -7,8 +7,9 @@ export async function earth(route,epoch){
   let state;
   try{state=(await read('/h5/earth')).data;}
   catch(error){
+    if(error.status===401||['LOGIN_REQUIRED','AUTH_SESSION_INVALID'].includes(error.code))throw error;
     const ui=await draw('1091:955',{epoch});if(!ui)return;
-    ui.action(['重新加载','重试','重新加载 ↗','重试 ↗'],()=>navigate(route,{replace:true}));return;
+    ui.action(['重新加载','重试','重新加载 ↗','重试 ↗'],()=>navigate(route,{replace:true}));ui.disabled('装扮我的星球','商业化本期未开放');const settings=ui.model.nodes.find(n=>n.name==='Icon Button / Earth Display');if(settings)ui.view.disable(settings.id,'需成功加载地球后编辑设置');return;
   }
   if(epoch!==runtime.epoch)return;
   let frame=state.counts.replies?'1091:641':'1091:581';
@@ -33,9 +34,7 @@ export async function earth(route,epoch){
   ui.layer(/^Icon Button \/ Earth Display$/,()=>{
     runtime.displayDraft={visible:state.visible,saved:state.visible};navigate({page:'earth',overlay:'display'});
   },'展示设置');
-  for(const label of ['装扮我的星球','我也想拥有这个主题']){
-    for(const n of ui.textNodes(label)){const control=ui.control(n),el=ui.view.elements.get(control.id);if(el){el.setAttribute('aria-disabled','true');el.setAttribute('title','暂未开放');}}
-  }
+  ui.disabled(['装扮我的星球','我也想拥有这个主题'],'商业化本期未开放');
   if(route.overlay==='display'){
     const selection=ui.model.nodes.find(n=>n.name==='Display / selection');
     if(selection){
@@ -55,7 +54,7 @@ export async function earth(route,epoch){
   }
   if(route.city){
     ui.action(['返回我的地球'],()=>navigate({page:'earth'},{replace:true}));
-    ui.action('展开回应详情',()=>navigate({page:'letter',reply:replies[0]?.id,source:'earth',city:route.city}));
+    if(replies[0])ui.action('展开回应详情',()=>navigate({page:'letter',reply:replies[0].id,source:'earth',city:route.city}));else ui.disabled('展开回应详情','暂无有效回应');
     const thumbnails=cardStrip(ui,{match:/Card \/ Earth Reply Thumbnail/,records:replies,bind:(card,item)=>{
       card.on(()=>false,()=>navigate({page:'letter',reply:item.id,source:'earth',city:route.city}));
       const image=card.nodes.find(n=>ui.model.styles[n.style]?.fills?.some(p=>p.type==='IMAGE'));
@@ -72,7 +71,7 @@ export async function earth(route,epoch){
 }
 function backdrop(ui,close){
   const n=ui.model.nodes.find(n=>/^Overlay \/ Earth Sheet Backdrop$/.test(n.name));
-  if(n)ui.view.on(n.id,close,'关闭浮层');
+  ui.view.dismissModal=close;if(n)ui.view.on(n.id,close,'关闭浮层');
 }
 async function preview(route,epoch,state,draft){
   const ui=await draw(draft.visible?'1091:1410':'1091:1455',{epoch});if(!ui)return;
@@ -86,12 +85,12 @@ async function other(route,epoch){
   try{data=(await read('/h5/public-earth/'+route.publication,{privateData:false})).data;}
   catch(error){
     const ui=await draw(error.status===404?'1091:1549':'1091:1641',{epoch});if(!ui)return;
-    ui.action(['重试','重新加载','重新加载 ↗','重试 ↗'],()=>navigate(route,{replace:true}));return;
+    ui.action(['重试','重新加载','重新加载 ↗','重试 ↗'],()=>navigate(route,{replace:true}));ui.action('去寄出愿望 ↗',()=>navigate({page:'compose'}));return;
   }
   const ui=await draw('1091:1500',{epoch});if(!ui)return;
   applyStatistics(ui,data.counts);
   globe(ui,{rows:[]});
-  ui.action('我也想拥有这个主题',()=>{});
+  ui.disabled('我也想拥有这个主题','商业化本期未开放');
 }
 async function loadCardPhoto(element,id,epoch){
   if(!element)return;

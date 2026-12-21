@@ -1,10 +1,12 @@
 import {runtime,model,navigate} from './runtime.mjs';
 import {renderScene} from './scene.mjs';
+import {bindControl} from './interaction.mjs';
 import {bindings} from './design-bindings.mjs';
 export async function privacyRow(ui,form,route){
  const source=await model('1013:70');if(!ui.view.scene.isConnected)return;
  const field=ui.model.nodes.find(n=>n.name==='Field / Reply Textarea');const element=field?ui.view.elements.get(field.id):null;if(!element)return;
- const holder=document.createElement('div');holder.className='design-layer';Object.assign(holder.style,{left:'0',top:'127px',width:'100%',height:'63px'});element.parentElement.append(holder);
+ const holder=document.createElement('div');holder.className='design-layer flow-privacy-row';Object.assign(holder.style,{left:'0',top:'127px',width:'100%',height:'63px'});element.parentElement.append(holder);
+ const content=holder.closest('.flow-reply-content');if(content){const spacer=document.createElement('div');spacer.className='flow-reply-spacer';const h=holder.getBoundingClientRect().bottom-content.getBoundingClientRect().top+content.scrollTop+20;spacer.style.top=Math.ceil(h)+'px';content.append(spacer);}
  const view=renderScene(holder,source,{production:true});view.scene.style.minHeight='63px';view.scene.style.height='63px';
  for(const n of source.nodes)if(n.type==='TEXT')view.text(n.id,n.name==='label'?'可见范围':n.name==='value'?(form.visibility==='public_authorized'?'已授权公开':'仅寄柬人可见'):n.text);
  view.on(source.nodes[0].id,()=>navigate({...route,overlay:'visibility'},{force:true}),'选择可见范围');
@@ -17,7 +19,7 @@ async function privacyOverlay(ui,form,route){
  const backdrop=document.createElement('div');backdrop.className='privacy-backdrop';shell.append(backdrop);
  const holder=document.createElement('div');holder.className=confirmation?'privacy-dialog':'privacy-sheet';holder.style.height=source.height+'px';shell.append(holder);ui.view.scene.append(shell);
  const view=renderScene(holder,source,{production:true});view.scene.style.minHeight=source.height+'px';view.scene.style.height=source.height+'px';const control=bindings(view,source);
- const close=()=>navigate({...route,overlay:null},{replace:true,force:true});backdrop.addEventListener('click',close);
+ const close=()=>navigate({...route,overlay:null},{replace:true,force:true});backdrop.dataset.modalBackdrop='true';bindControl(backdrop,close,{label:'关闭浮层'});
  if(route.overlay==='visibility'){
   control.label('是否继续接收回柬？','谁可以看这封回柬？');control.label('持续开放','仅寄柬人可见');control.label('暂停接收','明确授权后公开');
   control.action('持续开放',()=>{form.visibility='private';form.rights=false;runtime.dirty=true;close();});

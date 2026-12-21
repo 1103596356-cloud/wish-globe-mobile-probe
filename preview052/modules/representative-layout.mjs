@@ -1,5 +1,5 @@
 /** Phase-one components use intrinsic layout. The remaining screens retain the legacy renderer pending review. */
-const worldFrames = new Set(['850:135','850:214','850:260','850:325','850:982','850:1052','850:1124','850:1226']);
+const worldFrames = new Set(['850:135','850:214','850:260','850:325','850:982','850:1052','850:1124','850:1226','850:537']);
 const searchFrames = new Set(['850:372','850:843']);
 const authFrames = new Set(['862:3478','862:3530']);
 const mailFrames = new Set(['1084:902','1084:875','1092:5032','1008:463','1009:556','1084:860','1092:5057','1092:5072']);
@@ -51,6 +51,7 @@ function world(scene) {
   const footer=find(scene,'Footer');
   if(footer){
     footer.classList.add('flow-world-footer');
+    if(scene.dataset.frame==='850:537')footer.classList.add('flow-near-footer');
     for(const child of [...footer.children]){
       if(child.dataset.layer==='Button:margin'){flow(child,'flow-footer-action');const button=direct(child,'Button / Primary');flow(button,'flow-full-button',{height:'56px'});primary(button);}
       else {flow(child,'flow-footer-copy');for(const inner of child.children){flow(inner,'flow-text');for(const text of inner.children)flow(text,'flow-text');}}
@@ -105,6 +106,16 @@ export function layoutSearchRow(card) {
   flow(count,'flow-location-count',{width:'auto'});
   if(count)for(const leaf of count.children)flow(leaf,'flow-text',{width:'auto'});
 }
+
+export function layoutNearbyRow(card){
+  const icon=direct(card,'Icon Button / Location'),location=direct(card,'location'),wish=direct(card,'wish'),status=direct(card,'status'),chevron=direct(card,'chevron');
+  if(!icon||!location||!wish||!status||!chevron)return;
+  card.classList.add('flow-near-row');
+  const main=document.createElement('div');main.className='flow-near-copy';main.append(location,wish);
+  const tail=document.createElement('div');tail.className='flow-near-status';tail.append(status,chevron);
+  card.append(icon,main,tail);flow(icon,'flow-location-icon',{width:'37px',height:'37px'});flow(location,'flow-text');flow(wish,'flow-near-wish');flow(status,'flow-text',{width:'auto'});flow(chevron,'flow-text',{width:'auto'});
+}
+
 function auth(scene){
   const section=find(scene,'Section - 登录或注册'),form=find(scene,'Form');
   if(!section||!form)return;
@@ -196,4 +207,6 @@ export function applyRepresentativeLayout(scene){
   if(mailFrames.has(id))mailbox(scene);
   if(id==='1059:2215')dialogue(scene);
   if(earthFrames.has(id))earth(scene);
+  // Reuse button content centering for existing primary controls across active boards.
+  for(const button of scene.querySelectorAll('[data-layer="Button / Primary"]'))if(!button.classList.contains('flow-primary'))primary(button);
 }

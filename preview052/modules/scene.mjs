@@ -1,3 +1,4 @@
+import {bindControl,disableControl,annotateInput} from './interaction.mjs';
 import {applyRepresentativeLayout} from './representative-layout.mjs';
 const NS='http://www.w3.org/2000/svg';
 const textProperties=['fontFamily','fontWeight','fontSize','lineHeight','letterSpacing','color','textAlign','textTransform','textDecoration'];
@@ -10,7 +11,7 @@ function family(font){
   if(['PingFang SC'].includes(original))return '"Noto Sans SC",sans-serif';
   return JSON.stringify(original)+(['Noto Serif SC'].includes(original)?',serif':',sans-serif');
 }
-function fills(style,text=false){
+function fills(style,text=false,bounds=null){
   const paints=style.fills?.filter(p=>p.visible!==false)||[];
   const layers=[];
   for(const p of [...paints].reverse()){
@@ -21,11 +22,13 @@ function fills(style,text=false){
     }
     if(p.type==='GRADIENT_RADIAL'&&p.gradientStops){
       const [[a,c,e],[b,d,f]]=p.gradientTransform||[[1,0,0],[0,1,0]],det=a*d-b*c;
-      if(det){const ia=d/det,ic=-c/det,ib=-b/det,id=a/det,tx=-(ia*e+ic*f),ty=-(ib*e+id*f);const cx=ia*.5+ic*.5+tx,cy=ib*.5+id*.5+ty,rx=.5*Math.hypot(ia,ic),ry=.5*Math.hypot(ib,id);layers.push('radial-gradient(ellipse '+rx*100+'% '+ry*100+'% at '+cx*100+'% '+cy*100+'%,'+p.gradientStops.map(s=>cssColor(s.color)+' '+s.position*100+'%').join(',')+')');}
+      if(det){const ia=d/det,ic=-c/det,ib=-b/det,id=a/det,tx=-(ia*e+ic*f),ty=-(ib*e+id*f);const cx=ia*.5+ic*.5+tx,cy=ib*.5+id*.5+ty,rx=.5*Math.hypot(ia,ic),ry=.5*Math.hypot(ib,id);layers.push('radial-gradient(ellipse '+rx*100+'% '+ry*100+'% at '+cx*100+'% '+cy*100+'%,'+p.gradientStops.map(s=>cssColor(s.color,p.opacity??1)+' '+s.position*100+'%').join(',')+')');}
     }
     if(p.type==='GRADIENT_LINEAR'&&p.gradientStops){
-      const direction=p.gradientTransform?.[0]||[0,1,0];const angle=Math.atan2(direction[0],-direction[1])*180/Math.PI;
-      layers.push('linear-gradient('+angle+'deg,'+p.gradientStops.map(s=>cssColor(s.color)+' '+s.position*100+'%').join(',')+')');
+      const [a,c]=p.gradientTransform?.[0]||[0,1,0];
+      const width=bounds?.[2]||1,height=bounds?.[3]||1;
+      const angle=Math.atan2(a/width,-c/height)*180/Math.PI;
+      layers.push('linear-gradient('+angle+'deg,'+p.gradientStops.map(s=>cssColor(s.color,p.opacity??1)+' '+s.position*100+'%').join(',')+')');
     }
   }
   return text?{}:layers.length?{backgroundImage:layers.join(',')}:{};
@@ -35,8 +38,8 @@ function effectStyles(effects=[]){
   for(const effect of effects){
     if(effect.visible===false)continue;
     const type=effect.type;
-    if(type==='BACKGROUND_BLUR'){out.backdropFilter='blur('+effect.radius+'px)';out.webkitBackdropFilter=out.backdropFilter;}
-    if(type==='LAYER_BLUR')out.filter='blur('+effect.radius+'px)';
+    if(type==='BACKGROUND_BLUR'){out.backdropFilter='blur('+effect.radius/2+'px)';out.webkitBackdropFilter=out.backdropFilter;}
+    if(type==='LAYER_BLUR')out.filter='blur('+effect.radius/2+'px)';
     if(type==='DROP_SHADOW'||type==='INNER_SHADOW'){
       shadow.push((type==='INNER_SHADOW'?'inset ':'')+(effect.offset?.x||0)+'px '+(effect.offset?.y||0)+'px '+effect.radius+'px '+(effect.spread||0)+'px '+cssColor(effect.color));
     }
@@ -60,8 +63,9 @@ function fontStyle(style){
   };
 }
 function applyStyle(el,style,node){
-  const out={opacity:style.opacity??1,...fills(node.type==='TEXT'||node.vectorPaths?{}:style),...effectStyles(style.effects)};
-  if(node.type!=='TEXT'&&!node.vectorPaths&&style.fills?.some(p=>p.visible!==false&&(p.opacity??1)>0))out.pointerEvents='auto';
+  const out={opacity:style.opacity??1,...fills(node.type==='TEXT'||node.vectorPaths?{}:style,false,node.bounds),...effectStyles(style.effects)};
+  // Painted decorations stay transparent to hit testing; explicit controls and modal surfaces own pointers.
+  if(/^(Dialog \/|Sheet \/)/.test(node.name)&&!node.name.includes('Handle'))out.pointerEvents='auto';
   const stroke=style.strokes?.find(p=>p.visible!==false);
   if(stroke?.type==='SOLID'&&!node.vectorPaths){
     el.classList.add('native-border');el.style.setProperty('--native-stroke',paintColor(stroke));el.style.setProperty('--native-edges',(node.edges||Array(4).fill(style.strokeWeight??1)).map(n=>n+'px').join(' '));
@@ -113,7 +117,7 @@ export function renderScene(host,model,{production=true,assetManifest={},omitSys
   const root=model.nodes[0];
   const elements=new Map([[root.id,scene]]),models=new Map(model.nodes.map(n=>[n.id,n]));
   const omitted=new Set();
-  const images=[],handlers=new Map();
+  const images=[],lifetime=new AbortController();
   applyStyle(scene,model.styles[root.style],{...root,rotation:0});
   for(const node of model.nodes.slice(1)){
     if(omitted.has(node.parent)||omitSystem&&hiddenSystemLayers.test(node.name)){
@@ -185,25 +189,18 @@ export function renderScene(host,model,{production=true,assetManifest={},omitSys
   }
   const observer=new ResizeObserver(resize);observer.observe(host);resize();
   const result={
-    scene,elements,models,images,resize,children:[],
-    destroy(){for(const child of this.children)child.destroy();this.children=[];observer.disconnect();scene.remove();},
+    scene,elements,models,images,resize,children:[],signal:lifetime.signal,dismissModal:null,
+    destroy(){lifetime.abort();for(const child of this.children)child.destroy();this.children=[];observer.disconnect();scene.remove();},
     text(id,value){const element=elements.get(id);if(element)element.textContent=value??'';},
-    on(id,handler,label){
-      const element=elements.get(id);if(!element)return;
-      element.setAttribute('role','button');element.tabIndex=0;
-      if(label)element.setAttribute('aria-label',label);
-      element.style.cursor='pointer';
-      const previous=handlers.get(id);if(previous)element.removeEventListener('click',previous);
-      handlers.set(id,handler);element.addEventListener('click',handler);
-      if(!previous)element.addEventListener('keydown',event=>{if(event.target===element&&(event.key==='Enter'||event.key===' ')){event.preventDefault();handlers.get(id)?.(event);}});
-    },
+    on(id,handler,label){const element=elements.get(id);if(element&&!element.dataset.node)element.dataset.figmaControl=id;bindControl(element,handler,{label});},
+    disable(id,reason){disableControl(elements.get(id),reason);},
     input(id,{value='',multiline=false,placeholder='',onInput=()=>{}}={}){
       const element=elements.get(id);if(!element)return;
       const input=document.createElement(multiline?'textarea':'input');
       input.className='design-input';input.value=value;input.placeholder=placeholder;
       for(const property of textProperties)input.style[property]=element.style[property];
       input.addEventListener('input',()=>onInput(input.value));
-      element.replaceChildren(input);return input;
+      annotateInput(input,id);element.replaceChildren(input);return input;
     }
   };
   if(production)applyRepresentativeLayout(scene);
