@@ -59,8 +59,10 @@ export async function draw(id,{epoch=runtime.epoch}={}){
   if(runtime.pendingEpoch===epoch||runtime.busy){view.scene.inert=true;runtime.routeTiming&&(runtime.routeTiming.firstFrameMs??=Math.round(performance.now()-runtime.routeTiming.started));}
   view.scene.dataset.state=id;
   // All navigation controls retain their frozen layer positions.
-  runtime.ui.action(['‹','返回上一级'],back);
-  runtime.ui.layer(/^Header \/ Back$/,back,'返回');
+  runtime.ui.action('返回上一级',back);
+  // The same chevron glyph appears inside responder-profile rows; only native
+  // header back controls navigate backward. The profile row owns its chevron.
+  for(const node of scene.nodes)if(node.name==='Header / Back')view.on(node.id,back,'返回');
   runtime.ui.action(['回到世界','返回世界','继续看看世界','先去看看世界','作为陌生人回去看看'],()=>navigate({page:'world'}));
   runtime.ui.action(['看看我的地球','查看我的地球'],()=>navigate({page:'earth'}));
   runtime.ui.action(['我的信箱','查看我的信箱'],()=>navigate({page:'mail'}));
