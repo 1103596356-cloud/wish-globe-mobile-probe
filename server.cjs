@@ -59,6 +59,17 @@ function register052(directory) {
   }
 }
 register052('preview052');
+// Phase 1.2 is an independent candidate. Frozen assets and prior previews remain on their original URLs.
+function registerMotionPreview(directory) {
+  for (const item of fs.readdirSync(path.join(__dirname,directory), {withFileTypes:true})) {
+    const file=directory+'/'+item.name;
+    if (item.isDirectory()) registerMotionPreview(file);
+    else if (previewTypes.has(path.extname(file))) files.set('/h5-preview-05212/'+file.slice('preview05212/'.length),[file,previewTypes.get(path.extname(file))]);
+  }
+}
+registerMotionPreview('preview05212');
+files.set('/h5-preview-05212/',['preview05212/index.html','text/html; charset=utf-8']);
+
 const server=http.createServer(async(req,res)=>{
   res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');
   res.status=code=>{res.statusCode=code;return res;};
