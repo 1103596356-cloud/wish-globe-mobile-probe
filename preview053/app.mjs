@@ -1,4 +1,4 @@
-import {runtime,draw,navigate,catalog,errorText,beginPresentation,publishPresentation,resetMotionViews} from './modules/runtime.mjs';
+import {runtime,model,navigate,catalog,errorText,beginPresentation,publishPresentation,resetMotionViews} from './modules/runtime.mjs';
 import {createNavigation,route,clearPrivateNavigation} from './modules/navigation.mjs';
 import {currentUser,supabase,beginRouteRequests,invalidateIdentity,setDataIdentity} from './modules/session.mjs';
 import {world,search,near} from './modules/world.mjs';
@@ -72,7 +72,10 @@ supabase.auth.onAuthStateChange((event,session)=>{
   if(!initialized)return;
   if(event==='SIGNED_OUT'||runtime.user&&session?.user?.id!==runtime.user.id){clearPrivateState();runtime.epoch++;clearPrivateNavigation();render();}
 });
+// Start the most visited destination alongside the cold home render. The
+// same in-memory promise supplies navigation even while a download is in flight.
+if(route().page==='world')model('850:372').catch(()=>{});
 await render();initialized=true;
-const idle=window.requestIdleCallback||((fn)=>setTimeout(fn,500));idle(async()=>{const {model}=await import('./modules/runtime.mjs');for(const id of ['850:372','862:3478','850:1297','850:260','850:214','850:325','850:982']){if(document.visibilityState!=='visible')break;try{await model(id);}catch{}}});
+const idle=window.requestIdleCallback||((fn)=>setTimeout(fn,500));idle(async()=>{for(const id of ['850:372','862:3478','850:1297','850:260','850:214','850:325','850:982']){if(document.visibilityState!=='visible')break;try{await model(id);}catch{}}});
 let checking=false;async function checkUnread(){if(checking||!runtime.user||document.visibilityState!=='visible'||runtime.pendingEpoch)return;checking=true;try{const {summary}=await import('./modules/runtime.mjs');await summary();}catch{}finally{checking=false;}}
 setInterval(checkUnread,30000);document.addEventListener('visibilitychange',checkUnread);
