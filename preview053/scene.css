@@ -191,7 +191,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 /* The nearby tertiary action belongs to the original image frame and remains below the primary action. */
 .flow-world-footer.flow-near-footer{bottom:calc(max(32px,env(safe-area-inset-bottom)) + 54px)!important}
 .scene[data-frame="850:537"] [data-layer="Button / Tertiary"]{left:50%!important;top:auto!important;bottom:max(32px,env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important}
-.scene [data-layer="Icon Button / Locate Globe"][data-control-event]{z-index:2}
+.scene [data-layer="Icon Button / Locate Globe"][data-control-event]:not([data-modal-occluded]){z-index:2}
 
 /* Preserve the frozen composer proportions while allowing the approved privacy row to scroll above the sticky action. */
 .flow-textarea-field{pointer-events:auto!important;padding:9px 1px;display:flex;align-items:stretch}
