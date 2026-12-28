@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="dark">
+<title>MOWINK 05.4-A Component Lab</title>
+<link rel="stylesheet" href="./lab.css">
+</head>
+<body>
+<aside class="lab-tools" id="lab-tools" aria-label="Component Lab 控制面板">
+  <strong>Component Lab · CONTROLLED</strong>
+  <small>等待 G1 人工确认</small>
+  <label>场景 <select id="scenario">
+    <option value="single">S027 湖泊</option><option value="kyoto">S028 京都</option><option value="many">S029 多封／多张</option>
+    <option value="portrait">竖图 · 裁切待定</option><option value="square">方图 · 裁切待定</option><option value="wide">超宽图 · 裁切待定</option>
+    <option value="long">长正文</option><option value="missing">缺图</option><option value="empty">空信箱</option>
+    <option value="thanked">感谢状态 · 只读样例</option>
+  </select></label>
+  <label>网络 <select id="network"><option value="normal">正常</option><option value="slow">受控慢网</option><option value="offline">受控断网</option></select></label>
+  <div class="lab-controls"><button id="mail-scene">信箱</button><button id="reminder-scene">提醒</button><button id="cold">清空照片缓存</button></div>
+  <output id="lab-note" aria-live="polite"></output>
+</aside>
+<main id="app" aria-label="MOWINK 受控组件预览"></main>
+<script type="module" src="./lab.mjs"></script>
+</body>
+</html>

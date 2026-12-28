@@ -71,6 +71,8 @@ registerMotionPreview('preview05212','/h5-preview-05212/');
 files.set('/h5-preview-05212/',['preview05212/index.html','text/html; charset=utf-8']);
 registerMotionPreview('preview053','/h5-preview-053/');
 files.set('/h5-preview-053/',['preview053/index.html','text/html; charset=utf-8']);
+registerMotionPreview('lab054a','/h5-preview-054a/');
+files.set('/h5-preview-054a/',['lab054a/index.html','text/html; charset=utf-8']);
 
 const server=http.createServer(async(req,res)=>{
   res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');
